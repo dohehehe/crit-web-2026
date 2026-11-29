@@ -77,7 +77,6 @@
   transition: background 0.2s ease;
 }
 
-.videoFacade:hover .videoFacadeOverlay,
 .videoFacade:focus-visible .videoFacadeOverlay {
   background: rgba(0, 0, 0, 0.35);
 }
@@ -174,10 +173,6 @@
   text-decoration: none;
 }
 
-.authorLink:hover {
-  color: var(--crit-orange);
-}
-
 .date {
   font-family: Pretendard;
   font-weight: 500;
@@ -240,7 +235,6 @@
   text-decoration: none;
 }
 
-.asideLink:hover,
 .asideLink:focus-visible {
   text-decoration: underline;
   text-underline-offset: 35%;
@@ -310,7 +304,6 @@
   letter-spacing: 0%;
 }
 
-.authorNameItem a:hover,
 .authorNameItem a:focus-visible {
   color: var(--crit-orange);
 }
@@ -389,6 +382,25 @@
 .bannerImage {
   object-fit: cover;
   object-position: left top;
+}
+
+@media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
+  .videoFacade:hover .videoFacadeOverlay {
+    background: rgba(0, 0, 0, 0.35);
+  }
+
+  .authorLink:hover {
+    color: var(--crit-orange);
+  }
+
+  .asideLink:hover {
+    text-decoration: underline;
+    text-underline-offset: 35%;
+  }
+
+  .authorNameItem a:hover {
+    color: var(--crit-orange);
+  }
 }
 
 @media (max-width: var(--breakpoint-tablet)) {

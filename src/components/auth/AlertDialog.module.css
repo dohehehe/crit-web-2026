@@ -1,3 +1,5 @@
+@import "../../app/breakpoints.css";
+
 .overlay {
   position: fixed;
   inset: 0;
@@ -52,19 +54,21 @@
   cursor: pointer;
 }
 
-.button:hover,
-.cancelButton:hover {
-  border-color: var(--crit-orange);
-  color: var(--crit-orange);
-}
-
 .buttonPrimary {
   background: var(--crit-orange);
   border-color: var(--crit-orange);
   color: var(--white);
 }
 
-.buttonPrimary:hover {
-  opacity: 0.9;
-  color: var(--white);
+@media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
+  .button:hover,
+  .cancelButton:hover {
+    border-color: var(--crit-orange);
+    color: var(--crit-orange);
+  }
+
+  .buttonPrimary:hover {
+    opacity: 0.9;
+    color: var(--white);
+  }
 }

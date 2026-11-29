@@ -49,8 +49,10 @@
   white-space: nowrap;
 }
 
-.headerButton:hover {
-  color: var(--crit-orange);
+@media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
+  .headerButton:hover {
+    color: var(--crit-orange);
+  }
 }
 
 .body {

@@ -141,9 +141,14 @@
   flex-grow: 1;
 }
 
-.postLink:hover .postSeparator,
 .postLink:focus-visible .postSeparator {
   opacity: 1;
+}
+
+@media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
+  .postLink:hover .postSeparator {
+    opacity: 1;
+  }
 }
 
 .author {

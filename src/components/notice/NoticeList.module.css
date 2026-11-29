@@ -116,8 +116,10 @@
   background: none;
 }
 
-.pageLink:hover {
-  color: var(--crit-orange);
+@media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
+  .pageLink:hover {
+    color: var(--crit-orange);
+  }
 }
 
 .pageCurrent {
