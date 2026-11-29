@@ -8,9 +8,7 @@ export function ChannelFeaturedCard({ post }) {
     return null;
   }
 
-  const { title, description, thumbnailImg, thumbnailImgHover = "", category, keywords = [] } = post;
-  const hoverThumbnailImg =
-    typeof thumbnailImgHover === "string" ? thumbnailImgHover.trim() : "";
+  const { title, description, thumbnailImg, category, keywords = [] } = post;
   const trimmedDescription =
     typeof description === "string" ? description.trim() : "";
 
@@ -28,15 +26,6 @@ export function ChannelFeaturedCard({ post }) {
                 className={styles.thumbnailImage}
                 priority
               />
-              {hoverThumbnailImg ? (
-                <Image
-                  src={hoverThumbnailImg}
-                  alt=""
-                  width={0}
-                  height={0}
-                  className={styles.thumbnailHoverImage}
-                />
-              ) : null}
             </div>
           </div>
         ) : (

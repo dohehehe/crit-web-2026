@@ -29,6 +29,12 @@
 .thumbnail {
   position: relative;
   width: 100%;
+  filter: grayscale(100%);
+  transition: filter 0.3s ease-in-out;
+}
+
+.card:hover .thumbnail {
+  filter: grayscale(0%);
 }
 
 .thumbnailFrame {
@@ -46,21 +52,6 @@
   display: block;
   width: 100%;
   height: auto;
-}
-
-.thumbnailHoverImage {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-
-.card:hover .thumbnailHoverImage {
-  opacity: 1;
 }
 
 .body {
