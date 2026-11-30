@@ -21,8 +21,10 @@
   padding: 20px 40px 20px 70px;
 }
 
-.root a:hover {
-  color: var(--crit-orange);
+@media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
+  .root a:hover {
+    color: var(--crit-orange);
+  }
 }
 
 .root :global(.ce-toolbar) {
@@ -368,8 +370,10 @@
   text-decoration: none;
 }
 
-.root .footnoteBacklink:hover {
-  text-decoration: underline;
+@media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
+  .root .footnoteBacklink:hover {
+    text-decoration: underline;
+  }
 }
 
 .root :global(.footnote-ref),
@@ -389,10 +393,12 @@
   scroll-margin-top: 80px;
 }
 
-.root :global(.footnote-ref a:hover),
-.root :global(sup[data-tune="footnotes"] a:hover) {
-  text-decoration: none;
-  color: var(--crit-orange);
+@media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
+  .root :global(.footnote-ref a:hover),
+  .root :global(sup[data-tune="footnotes"] a:hover) {
+    text-decoration: none;
+    color: var(--crit-orange);
+  }
 }
 
 .root :global(.cdx-underline) {

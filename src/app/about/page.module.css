@@ -15,6 +15,7 @@
 .contents {
   flex-grow: 1;
   max-width: 800px;
+  margin: 0 auto;
 }
 
 .contentContainer {
@@ -28,6 +29,44 @@
 .asideSpacer {
   width: 260px;
   flex-shrink: 0;
+}
+
+@media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
+  .contentContainer {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    column-gap: 36px;
+    row-gap: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .contentContainer::before {
+    content: "";
+    grid-column: 1 / -1;
+    position: sticky;
+    top: var(--about-sticky-top, 60px);
+    z-index: 2;
+    align-self: start;
+    height: 1px;
+    border-top: 1px solid var(--black);
+    margin-bottom: 13px;
+    /* background:
+      linear-gradient(var(--black), var(--black)) top / 100% 1px no-repeat,
+      var(--white); */
+    pointer-events: none;
+  }
+
+  .aside {
+    position: sticky;
+    top: calc(var(--about-sticky-top, 60px) + 13px);
+    align-self: start;
+  }
+
+  .contentArticle {
+    grid-column: 2;
+    min-width: 0;
+  }
 }
 
 .asideList {
@@ -54,6 +93,7 @@
   display: flex;
   flex-direction: column;
   gap: 72px;
+  margin: 0 auto;
 }
 
 .section {
@@ -146,8 +186,16 @@
   text-transform: capitalize;
 }
 
-.authorLink:hover {
-  color: var(--crit-orange);
+@media (max-width: var(--breakpoint-tablet)) {
+  .main {
+    padding: 0 10px;
+  }
+}
+
+@media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
+  .authorLink:hover {
+    color: var(--crit-orange);
+  }
 }
 
 @media (max-width: var(--breakpoint-mobile)) {

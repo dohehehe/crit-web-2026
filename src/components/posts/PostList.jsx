@@ -21,6 +21,7 @@ export function PostList({
   showSectionLabel = false,
   showWorkshopDate = false,
   showChannelFeatured = false,
+  channelGrayscaleHover = false,
 }) {
   if (!posts?.length) {
     return <PreparingMessage />;
@@ -44,6 +45,7 @@ export function PostList({
               post={post}
               showSectionLabel={showSectionLabel}
               showWorkshopDate={showWorkshopDate}
+              channelGrayscaleHover={channelGrayscaleHover}
             />
           </li>
         ))}

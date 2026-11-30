@@ -19,15 +19,13 @@ export function PostCard({
   post,
   showSectionLabel = false,
   showWorkshopDate = false,
+  channelGrayscaleHover = false,
 }) {
-  const { title, thumbnailImg, thumbnailImgHover, category, section, keywords, date } = post;
+  const { title, thumbnailImg, category, section, keywords, date } = post;
   const sectionMode = section ? getSectionMode(section) : null;
   const isJournalSection = sectionMode === "journal";
   const isChannelSection = sectionMode === "channel";
-  const hoverThumbnailImg =
-    isChannelSection && typeof thumbnailImgHover === "string"
-      ? thumbnailImgHover.trim()
-      : "";
+  const useChannelGrayscaleHover = channelGrayscaleHover && isChannelSection;
   const showClosedLabel = isWorkshopClosed(post);
   const workshopDate = showWorkshopDate && date ? formatWorkshopDate(date) : null;
 
@@ -47,7 +45,7 @@ export function PostCard({
 
         {thumbnailImg ? (
           <div
-            className={`${styles.thumbnail} ${isJournalSection ? styles.thumbnailJournal : ""} ${hoverThumbnailImg ? styles.thumbnailHasHover : ""}`}
+            className={`${styles.thumbnail} ${isJournalSection ? styles.thumbnailJournal : ""} ${useChannelGrayscaleHover ? styles.thumbnailChannel : ""}`}
           >
             <Image
               src={thumbnailImg}
@@ -56,15 +54,6 @@ export function PostCard({
               height={0}
               className={styles.thumbnailImage}
             />
-            {hoverThumbnailImg ? (
-              <Image
-                src={hoverThumbnailImg}
-                alt=""
-                width={0}
-                height={0}
-                className={styles.thumbnailHoverImage}
-              />
-            ) : null}
             {isChannelSection ? null : (
               <span className={styles.hoverShape} aria-hidden="true" />
             )}

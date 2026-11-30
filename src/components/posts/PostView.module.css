@@ -77,7 +77,6 @@
   transition: background 0.2s ease;
 }
 
-.videoFacade:hover .videoFacadeOverlay,
 .videoFacade:focus-visible .videoFacadeOverlay {
   background: rgba(0, 0, 0, 0.35);
 }
@@ -174,16 +173,13 @@
   text-decoration: none;
 }
 
-.authorLink:hover {
-  color: var(--crit-orange);
-}
-
 .date {
   font-family: Pretendard;
   font-weight: 500;
   font-size: 17.5px;
   line-height: 16px;
   letter-spacing: 3%;
+  color: #999999;
 }
 
 .contents {
@@ -214,6 +210,12 @@
   border-top-color: var(--white);
 }
 
+:global(html.channelBackground) .date,
+:global(html:has([data-channel-section])) .date {
+  color: #8C8C8C;
+}
+
+
 .asideTitle {
   width: calc((100vw - 48px - 800px) / 2);
   line-height: 29px;
@@ -240,7 +242,6 @@
   text-decoration: none;
 }
 
-.asideLink:hover,
 .asideLink:focus-visible {
   text-decoration: underline;
   text-underline-offset: 35%;
@@ -310,7 +311,6 @@
   letter-spacing: 0%;
 }
 
-.authorNameItem a:hover,
 .authorNameItem a:focus-visible {
   color: var(--crit-orange);
 }
@@ -389,6 +389,25 @@
 .bannerImage {
   object-fit: cover;
   object-position: left top;
+}
+
+@media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
+  .videoFacade:hover .videoFacadeOverlay {
+    background: rgba(0, 0, 0, 0.35);
+  }
+
+  .authorLink:hover {
+    color: var(--crit-orange);
+  }
+
+  .asideLink:hover {
+    text-decoration: underline;
+    text-underline-offset: 35%;
+  }
+
+  .authorNameItem a:hover {
+    color: var(--crit-orange);
+  }
 }
 
 @media (max-width: var(--breakpoint-tablet)) {

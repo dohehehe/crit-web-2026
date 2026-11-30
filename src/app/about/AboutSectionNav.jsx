@@ -10,10 +10,30 @@ export function AboutSectionNav({ className, children }) {
     const nav = navRef.current;
     const main = nav?.closest("main");
     const mobileQuery = window.matchMedia(MOBILE_BREAKPOINT_QUERY);
+    const breakpoint =
+      getComputedStyle(document.documentElement)
+        .getPropertyValue("--breakpoint-mobile")
+        .trim() || "590px";
+    const stickyQuery = window.matchMedia(`(min-width: ${breakpoint})`);
 
     const update = () => {
       if (!nav) {
         return;
+      }
+
+      const header = document.querySelector("header");
+
+      if (stickyQuery.matches && header) {
+        const stickyTop = Number.parseFloat(getComputedStyle(header).top);
+        const offset =
+          header.offsetHeight + (Number.isFinite(stickyTop) ? stickyTop : 0);
+
+        document.documentElement.style.setProperty(
+          "--about-sticky-top",
+          `${Math.max(0, Math.round(offset))}px`,
+        );
+      } else {
+        document.documentElement.style.removeProperty("--about-sticky-top");
       }
 
       if (!mobileQuery.matches) {
@@ -42,14 +62,17 @@ export function AboutSectionNav({ className, children }) {
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     mobileQuery.addEventListener("change", update);
+    stickyQuery.addEventListener("change", update);
 
     return () => {
       observer.disconnect();
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
       mobileQuery.removeEventListener("change", update);
+      stickyQuery.removeEventListener("change", update);
       nav.style.top = "";
       main?.style.removeProperty("padding-top");
+      document.documentElement.style.removeProperty("--about-sticky-top");
     };
   }, []);
 

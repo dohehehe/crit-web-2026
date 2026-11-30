@@ -151,22 +151,22 @@ export function NavigationHeader({ children }) {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
-  const isJournalCrit = isJournalCritPath(pathname);
+  const isJournalPath = isJournalCritPath(pathname);
+  const isJournalIssue = isJournalCritOrangeBackgroundPath(pathname);
   const isChannel = isChannelPath(pathname);
-  const useIssueBackground = isJournalCritOrangeBackgroundPath(pathname);
   const headerRef = useRef(null);
-  const stickyTop = useJournalStickyTop(headerRef, isJournalCrit);
+  const stickyTop = useJournalStickyTop(headerRef, isJournalIssue);
 
-  useJournalMobileHeaderOffset(headerRef, isJournalCrit);
+  useJournalMobileHeaderOffset(headerRef, isJournalIssue);
 
   useLayoutEffect(() => {
     document.documentElement.classList.toggle(
       JOURNAL_ISSUE_BACKGROUND_CLASS,
-      useIssueBackground,
+      isJournalIssue,
     );
     document.body.classList.toggle(
       JOURNAL_ISSUE_BACKGROUND_CLASS,
-      useIssueBackground,
+      isJournalIssue,
     );
     document.documentElement.classList.toggle(
       CHANNEL_BACKGROUND_CLASS,
@@ -176,12 +176,12 @@ export function NavigationHeader({ children }) {
       CHANNEL_BACKGROUND_CLASS,
       isChannel,
     );
-  }, [useIssueBackground, isChannel]);
+  }, [isJournalIssue, isChannel]);
 
   useLayoutEffect(() => {
     const root = document.documentElement;
 
-    if (!isJournalCrit || stickyTop === null) {
+    if (!isJournalIssue || stickyTop === null) {
       root.style.removeProperty("--header-sticky-top");
       return undefined;
     }
@@ -191,12 +191,12 @@ export function NavigationHeader({ children }) {
     return () => {
       root.style.removeProperty("--header-sticky-top");
     };
-  }, [isJournalCrit, stickyTop]);
+  }, [isJournalIssue, stickyTop]);
 
   return (
     <header
       ref={headerRef}
-      className={`${styles.header}${isHome ? ` ${styles.headerHome}` : ""}${isJournalCrit ? ` ${styles.headerJournal}` : ""}${isJournalCrit ? ` ${styles.headerJournalTone}` : ""}${isChannel ? ` ${styles.headerChannel}` : ""}${isAdmin ? ` ${styles.headerAdmin}` : ""}`}
+      className={`${styles.header}${isHome ? ` ${styles.headerHome}` : ""}${isJournalIssue ? ` ${styles.headerJournal}` : ""}${isJournalPath ? ` ${styles.headerJournalTone}` : ""}${isChannel ? ` ${styles.headerChannel}` : ""}${isAdmin ? ` ${styles.headerAdmin}` : ""}`}
     >
       {children}
     </header>

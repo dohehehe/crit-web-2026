@@ -107,17 +107,20 @@
     font-size: 52px;
     line-height: 52px;
     letter-spacing: 0%;
+    /* font-weight: 500; */
   }
 
   .sectionList.menuOpen .labelEn,
   .sectionList.menuOpen .labelKr {
     font-size: 52px;
     line-height: 52px;
+    font-weight: 500;
     letter-spacing: 0%;
   }
 }
 
 @media (max-width: var(--breakpoint-tablet)) and (min-width: calc(var(--breakpoint-mobile) + 1px)) {
+
   .sectionList.menuOpen .labelEn,
   .sectionList.menuOpen .labelKr {
     position: static;

@@ -93,7 +93,7 @@ export function HomePostList({ initialPosts, initialHasMore, pageSize }) {
 
   return (
     <>
-      <PostList posts={posts} showSectionLabel />
+      <PostList posts={posts} showSectionLabel channelGrayscaleHover />
       {hasMore ? (
         <div ref={sentinelRef} className={styles.sentinel} aria-hidden="true" />
       ) : null}
