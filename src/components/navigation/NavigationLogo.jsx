@@ -4,13 +4,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CHANNEL_PATH_PREFIX, isChannelPath } from "@/lib/routes/channel";
-import { JOURNAL_CRIT_PATH_PREFIX, isJournalCritPath } from "@/lib/routes/journalCrit";
+import {
+  JOURNAL_CRIT_PATH_PREFIX,
+  isJournalCritOrangeBackgroundPath,
+} from "@/lib/routes/journalCrit";
 import { isPostDetailPath } from "@/lib/routes/posts";
 import styles from "@/components/navigation/Navigation.module.css";
 
 export function NavigationLogo() {
   const pathname = usePathname();
-  const isJournalCrit = isJournalCritPath(pathname);
+  const isJournalCrit = isJournalCritOrangeBackgroundPath(pathname);
   const isChannel = isChannelPath(pathname);
   const hideLogo = isPostDetailPath(pathname);
 
