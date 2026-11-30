@@ -179,6 +179,7 @@
   font-size: 17.5px;
   line-height: 16px;
   letter-spacing: 3%;
+  color: #999999;
 }
 
 .contents {
@@ -208,6 +209,12 @@
 :global(html:has([data-channel-section])) .asideItem {
   border-top-color: var(--white);
 }
+
+:global(html.channelBackground) .date,
+:global(html:has([data-channel-section])) .date {
+  color: #8C8C8C;
+}
+
 
 .asideTitle {
   width: calc((100vw - 48px - 800px) / 2);
