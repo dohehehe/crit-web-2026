@@ -55,6 +55,7 @@ export default async function SectionPage({ params }) {
         posts={posts}
         showWorkshopDate={sectionMode === "workshop"}
         showChannelFeatured={isChannelSection}
+        channelGrayscaleHover={isChannelSection}
       />
     </main>
   );

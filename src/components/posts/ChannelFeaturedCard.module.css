@@ -29,6 +29,7 @@
 .thumbnail {
   position: relative;
   width: 100%;
+  transition: filter 0.3s ease-in-out;
 }
 
 .thumbnailFrame {
@@ -46,21 +47,6 @@
   display: block;
   width: 100%;
   height: auto;
-}
-
-.thumbnailHoverImage {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-
-.card:hover .thumbnailHoverImage {
-  opacity: 1;
 }
 
 .body {
@@ -100,12 +86,6 @@
   text-decoration-thickness: 1px;
 }
 
-.category a:hover {
-  background: var(--crit-orange);
-  color: var(--white);
-  text-decoration: none;
-}
-
 .keyword a {
   position: relative;
   z-index: 1;
@@ -113,16 +93,32 @@
   text-decoration: none;
 }
 
-.keyword a:hover {
-  text-decoration-line: underline;
-  text-underline-offset: 35%;
-  text-decoration-thickness: 1px;
-}
-
 .description {
   margin: 0;
   margin-top: 26px;
   white-space: pre-line;
+}
+
+@media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
+  .thumbnail {
+    filter: grayscale(100%);
+  }
+
+  .card:hover .thumbnail {
+    filter: grayscale(0%);
+  }
+
+  .category a:hover {
+    background: var(--crit-orange);
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .keyword a:hover {
+    text-decoration-line: underline;
+    text-underline-offset: 35%;
+    text-decoration-thickness: 1px;
+  }
 }
 
 @media (max-width: var(--breakpoint-mobile)) {

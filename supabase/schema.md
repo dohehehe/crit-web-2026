@@ -159,7 +159,6 @@
 | `start_at` | timestamp with time zone | no |  |  |
 | `subtitle` | text | no |  |  |
 | `subtitle_en` | text | no |  |  |
-| `thumbnail_img_hover` | text | no |  |  |
 | `thumnail_img` | jsonb | no |  |  |
 | `title` | text | no |  |  |
 | `updated_at` | timestamp with time zone | no |  |  |

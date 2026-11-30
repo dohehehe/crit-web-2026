@@ -213,10 +213,10 @@
   .header {
     /* position: fixed; */
     left: 0;
-    top: var(--header-sticky-top, -76px);
+    top: var(--header-sticky-top, -68px);
     margin-left: 0;
     background: white;
-    padding-top: 14px;
+    padding-top: 6px;
     /* flex-direction: row; */
     /* padding-bottom: 10px; */
   }

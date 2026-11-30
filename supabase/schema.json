@@ -742,13 +742,6 @@
           "notes": []
         },
         {
-          "name": "thumbnail_img_hover",
-          "type": "text",
-          "required": false,
-          "default": null,
-          "notes": []
-        },
-        {
           "name": "thumnail_img",
           "type": "jsonb",
           "required": false,

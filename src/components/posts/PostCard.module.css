@@ -1,3 +1,5 @@
+@import "../../app/breakpoints.css";
+
 .cardLink {
   display: flex;
   flex-direction: column;
@@ -29,16 +31,13 @@
   background: var(--crit-orange);
 }
 
+.sectionJournal .sectionSlug,
+.sectionJournal .sectionName {
+  color: var(--black);
+}
+
 .sectionName {
   display: none;
-}
-
-.card:hover .sectionSlug {
-  display: none;
-}
-
-.card:hover .sectionName {
-  display: inline;
 }
 
 .thumbnail {
@@ -78,26 +77,6 @@
   }
 }
 
-.card:hover .hoverShape {
-  opacity: 1;
-}
-
-.thumbnailHoverImage {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-
-.card:hover .thumbnailHoverImage {
-  opacity: 1;
-}
-
 .thumbnailJournal .hoverShape::before {
   background: var(--crit-orange);
 }
@@ -114,14 +93,6 @@
   height: auto;
   filter: saturate(1);
   transition: filter 0.3s ease;
-}
-
-.card:hover .thumbnailImage {
-  filter: saturate(0);
-}
-
-.card:hover .thumbnailHasHover .thumbnailImage {
-  filter: none;
 }
 
 .meta {
@@ -174,8 +145,34 @@
   text-decoration: none;
 }
 
-.keyword a:hover {
-  text-decoration-line: underline;
-  text-underline-offset: 35%;
-  text-decoration-thickness: 1px;
+@media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
+  .card:hover .sectionSlug {
+    display: none;
+  }
+
+  .card:hover .sectionName {
+    display: inline;
+  }
+
+  .card:hover .hoverShape {
+    opacity: 1;
+  }
+
+  .card:hover .thumbnailImage {
+    filter: saturate(0);
+  }
+
+  .thumbnailChannel .thumbnailImage {
+    filter: saturate(0);
+  }
+
+  .card:hover .thumbnailChannel .thumbnailImage {
+    filter: saturate(1);
+  }
+
+  .keyword a:hover {
+    text-decoration-line: underline;
+    text-underline-offset: 35%;
+    text-decoration-thickness: 1px;
+  }
 }
