@@ -60,7 +60,7 @@ export default function FooterClient({ email, instagramHref, youtubeHref }) {
 
         <div className={styles.footerRightBottom}>
           <div className={styles.footerRightCopyright}>
-            <p>개인 정보 처리 방침</p>
+            <p><a href="/privacy">개인 정보 처리 방침</a></p>
             <p>이메일 무단 수집 거부</p>
           </div>
           {(instagramHref || youtubeHref) && (
