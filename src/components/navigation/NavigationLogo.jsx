@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CHANNEL_PATH_PREFIX, isChannelPath } from "@/lib/routes/channel";
+import { isChannelPath } from "@/lib/routes/channel";
 import {
   JOURNAL_CRIT_PATH_PREFIX,
   isJournalCritOrangeBackgroundPath,
@@ -19,9 +19,9 @@ export function NavigationLogo() {
 
   return (
     <Link
-      href={isJournalCrit ? JOURNAL_CRIT_PATH_PREFIX : isChannel ? CHANNEL_PATH_PREFIX : "/"}
+      href={isJournalCrit ? JOURNAL_CRIT_PATH_PREFIX : "/"}
       className={`${styles.logoLink}${isJournalCrit ? ` ${styles.logoLinkJournal}` : ""}${hideLogo ? ` ${styles.logoLinkDetailHidden}` : ""}`}
-      aria-label={isJournalCrit ? "Journal Crit" : isChannel ? "Channel" : "CRIT 홈"}
+      aria-label={isJournalCrit ? "Journal Crit" : "CRIT 홈"}
     >
       <span className={styles.logoStack}>
         <Image
