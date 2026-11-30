@@ -129,6 +129,9 @@
   font-weight: 600;
   line-height: 1.4;
   word-break: break-all;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .postSeparator {
@@ -228,23 +231,27 @@
   gap: 4px;
 }
 
+.title::after,
 .asideIssueTitle::after {
   content: "";
   display: inline-block;
   width: 18px;
   height: 24px;
-  margin-left: 0.3em;
   clip-path: polygon(100% 0, 100% 100%, 0 50%);
   background: currentColor;
   opacity: 0;
   transition: opacity 0.15s ease;
+
 }
 
+.postLink:focus-visible .title::after,
 .asideLink:focus-visible .asideIssueTitle::after {
   opacity: 1;
 }
 
 @media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
+
+  .postLink:hover .title::after,
   .asideLink:hover .asideIssueTitle::after {
     opacity: 1;
   }
@@ -357,6 +364,7 @@
   }
 
 
+  .title::after,
   .asideIssueTitle::after {
     display: none;
   }
