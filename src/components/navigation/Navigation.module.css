@@ -145,6 +145,10 @@
     padding-bottom: 0px;
   }
 
+  .header:has(.navContainer.open) {
+    top: 0;
+  }
+
   .navContainer {
     padding: 10px 0;
     padding-bottom: 5px;
@@ -156,6 +160,32 @@
     gap: 26px;
     padding-bottom: 20px;
     padding-top: 10px;
+    margin-top: calc(-1 * (6px + 129px + 10px));
+    background: var(--white);
+    color: var(--black);
+  }
+
+  .header:has(.navContainer.open) .logoLink {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .headerChannel .navContainer.open {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .headerJournalTone .navContainer.open {
+    background: var(--crit-orange);
+    color: var(--black);
+  }
+
+  .headerJournal .navContainer.open {
+    margin-top: calc(-1 * (6px + 12px + 10px) - 100% * 370 / 746);
+  }
+
+  .header:has(.logoLinkDetailHidden) .navContainer.open {
+    margin-top: -12px;
   }
 
   .navContainer.open .navActions {
@@ -210,18 +240,19 @@
     display: none;
   }
 
-  .header {
+  .header,
+  .header:has(.navContainer.open) {
     /* position: fixed; */
     left: 0;
     top: var(--header-sticky-top, -68px);
     margin-left: 0;
-    background: white;
     padding-top: 6px;
     /* flex-direction: row; */
     /* padding-bottom: 10px; */
   }
 
-  .headerHome {
+  .headerHome,
+  .headerHome:has(.navContainer.open) {
     position: fixed;
     top: 0;
     background: none;
@@ -255,13 +286,15 @@
     background: none;
   }
 
-  .navContainer.open {
+  .navContainer.open,
+  .header:has(.navContainer.open) .navContainer.open {
     width: 100vw;
     height: 100dvh;
     left: 0;
+    margin-top: 0;
     background: var(--white);
     padding: 10px;
-    overflow-y: auto;
+    overflow-y: hidden;
     overscroll-behavior: none;
   }
 
