@@ -6,11 +6,6 @@ const supabaseHostname = supabaseUrl ? new URL(supabaseUrl).hostname : null;
 
 const nextConfig = {
   reactCompiler: true,
-  experimental: {
-    // Middleware clones the request body. Next.js stops at 10MB unless this is raised.
-    // 52MB leaves room for a 50MB PDF plus the multipart wrapper.
-    proxyClientMaxBodySize: "52mb",
-  },
   images: {
     // Uploads are already stored as WebP. The loader would resize each one
     // again per width, and those runs are Vercel Image Transformations.

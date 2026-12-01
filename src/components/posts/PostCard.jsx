@@ -12,7 +12,7 @@ function formatWorkshopDate(value) {
     return value;
   }
 
-  return `${match[1]}.${match[2]}.${match[3]}`;
+  return `${match[1]}.${Number(match[2])}.${Number(match[3])}`;
 }
 
 export function PostCard({

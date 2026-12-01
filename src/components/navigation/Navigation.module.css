@@ -3,11 +3,11 @@
 .header {
   display: flex;
   flex-direction: column;
-  padding: 10px 24px;
+  padding: 12px 24px 10px;
   padding-bottom: 0px;
   /* width: 100vw; */
   position: sticky;
-  top: -145px;
+  top: -141px;
   z-index: 100;
   background: var(--white);
   transition: background-color 0.4s ease;
@@ -16,7 +16,7 @@
 }
 
 .headerJournal {
-  top: var(--header-sticky-top, -145px);
+  top: var(--header-sticky-top, -141px);
   transition: none;
 }
 
@@ -44,7 +44,7 @@
 }
 
 .logo {
-  height: auto;
+  /* height: auto; */
 }
 
 .logoDefault,
@@ -96,7 +96,8 @@
   gap: 12px;
   /* box-shadow: inset 0 0 10px 10px yellow; */
   position: relative;
-  padding: 12px 0;
+  /* padding: 12px 0; */
+  margin-bottom: 12px;
 }
 
 .navContent {
@@ -143,11 +144,25 @@
   .header {
     padding: 6px 10px;
     padding-bottom: 0px;
+    top: -126px;
+  }
+
+  .headerJournal {
+    top: calc(var(--header-sticky-top, -126px) + 6px);
+  }
+
+  .header:has(.navContainer.open) {
+    top: 0;
   }
 
   .navContainer {
-    padding: 10px 0;
-    padding-bottom: 5px;
+    padding: 1.5px 0;
+    margin-bottom: 6px;
+  }
+
+  .logo {
+    height: 120px;
+    width: auto;
   }
 
   .navContainer.open {
@@ -156,6 +171,32 @@
     gap: 26px;
     padding-bottom: 20px;
     padding-top: 10px;
+    margin-top: calc(-1 * (6px + 129px + 10px));
+    background: var(--white);
+    color: var(--black);
+  }
+
+  .header:has(.navContainer.open) .logoLink {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .headerChannel .navContainer.open {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .headerJournalTone .navContainer.open {
+    background: var(--crit-orange);
+    color: var(--black);
+  }
+
+  .headerJournal .navContainer.open {
+    margin-top: calc(-1 * (6px + 12px + 10px) - 100% * 370 / 746);
+  }
+
+  .header:has(.logoLinkDetailHidden) .navContainer.open {
+    margin-top: -12px;
   }
 
   .navContainer.open .navActions {
@@ -210,18 +251,19 @@
     display: none;
   }
 
-  .header {
+  .header,
+  .header:has(.navContainer.open) {
     /* position: fixed; */
     left: 0;
     top: var(--header-sticky-top, -68px);
     margin-left: 0;
-    background: white;
     padding-top: 6px;
     /* flex-direction: row; */
     /* padding-bottom: 10px; */
   }
 
-  .headerHome {
+  .headerHome,
+  .headerHome:has(.navContainer.open) {
     position: fixed;
     top: 0;
     background: none;
@@ -238,7 +280,10 @@
 
   .logo {
     width: 186px;
+    height: auto;
   }
+
+
 
   .logoJournal {
     display: block;
@@ -255,13 +300,15 @@
     background: none;
   }
 
-  .navContainer.open {
+  .navContainer.open,
+  .header:has(.navContainer.open) .navContainer.open {
     width: 100vw;
     height: 100dvh;
     left: 0;
+    margin-top: 0;
     background: var(--white);
     padding: 10px;
-    overflow-y: auto;
+    overflow-y: hidden;
     overscroll-behavior: none;
   }
 
