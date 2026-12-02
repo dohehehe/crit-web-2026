@@ -323,14 +323,14 @@
 .authorCardList {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 32px;
 }
 
 .authorCardLink {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   align-items: flex-start;
-  gap: 36px;
+  gap: 8px;
   color: inherit;
   text-decoration: none;
   font-weight: 400;
@@ -338,6 +338,22 @@
   line-height: 20px;
   letter-spacing: 0%;
 }
+
+.authorCardName {
+  font-weight: var(--tag-row-1201-weight);
+  font-style: var(--tag-row-1201-style);
+  font-size: var(--tag-row-1201-size);
+  line-height: var(--tag-row-1201-line-height);
+  letter-spacing: var(--tag-row-1201-letter-spacing);
+}
+
+
+.authorCardInfo {
+  display: flex;
+  flex-direction: row;
+  gap: 32px;
+}
+
 
 .authorCardImage {
   width: 100px;
@@ -350,6 +366,8 @@
   border-radius: 50%;
   border: solid 1.07px var(--gray-65);
 }
+
+
 
 .authorCardDescription {
   margin: 0;
@@ -580,6 +598,10 @@
     margin-top: 0;
   }
 
+  .authorCardList {
+    gap: 24px;
+  }
+
   .authorNameItem a {
     font-weight: 500;
     font-size: 22px;
@@ -589,6 +611,17 @@
 
 
   .authorCardLink {
+    gap: 12px;
+  }
+
+  .authorCardName {
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 24px;
+    letter-spacing: 0%;
+  }
+
+  .authorCardInfo {
     gap: 20px;
   }
 

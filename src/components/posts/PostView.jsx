@@ -53,27 +53,11 @@ function AuthorAside({ authors, locale }) {
 
   return (
     <div className={styles.authorContainer}>
-      <ul className={styles.authorNameList}>
-        {authors.map((author, index) => (
-          <li
-            key={author.id ?? `${author.name}-${index}`}
-            className={styles.authorNameItem}
-          >
-            {author.id ? (
-              <Link href={getAuthorPath(author)}>
-                {getAuthorDisplayName(author, locale)}
-              </Link>
-            ) : (
-              getAuthorDisplayName(author, locale)
-            )}
-          </li>
-        ))}
-      </ul>
       {cards.length > 0 ? (
         <ul className={styles.authorCardList}>
           {cards.map((author, index) => {
             const card = (
-              <>
+              <div className={styles.authorCardInfo}>
                 {author.imgUrl ? (
                   <Image
                     src={author.imgUrl}
@@ -82,13 +66,15 @@ function AuthorAside({ authors, locale }) {
                     height={100}
                     className={styles.authorCardImage}
                   />
-                ) : null}
+                ) : <div className={styles.authorCardImage}></div>}
                 {author.description ? (
+
                   <p className={`${styles.authorCardDescription}`}>
                     {author.description}
                   </p>
+
                 ) : null}
-              </>
+              </div>
             );
 
             return (
@@ -101,6 +87,7 @@ function AuthorAside({ authors, locale }) {
                     href={getAuthorPath(author)}
                     className={styles.authorCardLink}
                   >
+                    <div className={styles.authorCardName}> {getAuthorDisplayName(author, locale)} </div>
                     {card}
                   </Link>
                 ) : (
