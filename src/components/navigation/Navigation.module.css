@@ -306,7 +306,7 @@
     height: 100dvh;
     left: 0;
     margin-top: 0;
-    background: var(--white);
+    /* background: var(--white); */
     padding: 10px;
     overflow-y: hidden;
     overscroll-behavior: none;
