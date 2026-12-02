@@ -26,7 +26,7 @@
   flex-direction: row;
   gap: 4px;
   width: max-content;
-  min-height: 500px;
+  min-height: 550px;
 }
 
 .galleryItem {
@@ -40,12 +40,17 @@
 .galleryImage {
   display: block;
   width: auto;
-  height: 500px;
+  height: 550px;
   object-fit: contain;
 }
 
 .galleryItemCaption {
   display: block;
+  font-weight: var(--caption-1201-weight) !important;
+  font-style: var(--caption-1201-style) !important;
+  font-size: var(--caption-1201-size) !important;
+  line-height: var(--caption-1201-line-height) !important;
+  letter-spacing: var(--caption-1201-letter-spacing) !important;
   color: var(--black);
 }
 
@@ -56,6 +61,11 @@
 .galleryCaption {
   display: block;
   margin-top: 4px;
+  font-weight: var(--caption-1201-weight);
+  font-style: var(--caption-1201-style);
+  font-size: var(--caption-1201-size);
+  line-height: var(--caption-1201-line-height);
+  letter-spacing: var(--caption-1201-letter-spacing);
   color: var(--black);
 }
 
@@ -67,5 +77,15 @@
   .galleryImage {
     height: 200px;
     object-fit: cover;
+  }
+
+  .galleryItemCaption {
+    display: block;
+    font-weight: var(--caption-weight);
+    font-style: var(--caption-style);
+    font-size: var(--caption-size);
+    line-height: var(--caption-line-height);
+    letter-spacing: var(--caption-letter-spacing);
+    color: var(--black);
   }
 }

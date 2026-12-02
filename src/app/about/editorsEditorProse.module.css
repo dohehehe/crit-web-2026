@@ -67,11 +67,11 @@
 .paragraph {
   margin: 0;
   word-break: keep-all;
-  font-weight: var(--caption-new-weight);
-  font-style: var(--caption-new-style);
-  font-size: var(--caption-new-size);
-  line-height: var(--caption-new-line-height);
-  letter-spacing: var(--caption-new-letter-spacing);
+  font-weight: var(--body-19-5-1201-weight);
+  font-style: var(--body-19-5-1201-style);
+  font-size: var(--body-19-5-1201-size);
+  line-height: var(--body-19-5-1201-line-height);
+  letter-spacing: var(--body-19-5-1201-letter-spacing);
 }
 
 .root :global(.ce-paragraph),
@@ -333,6 +333,7 @@
 }
 
 @media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
+
   .root :global(.footnote-ref a:hover),
   .root :global(sup[data-tune="footnotes"] a:hover) {
     text-decoration: underline;
@@ -449,4 +450,16 @@
     width: 100%;
     margin: 0;
   }
+
+
+  .paragraph {
+    margin: 0;
+    word-break: keep-all;
+    font-weight: var(--mobile-body-16-weight);
+    font-style: var(--mobile-body-16-style);
+    font-size: var(--mobile-body-16-size);
+    line-height: var(--mobile-body-16-line-height);
+    letter-spacing: var(--mobile-body-16-letter-spacing);
+  }
+
 }

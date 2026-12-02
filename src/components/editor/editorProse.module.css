@@ -3,7 +3,8 @@
 .root {
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: 40px;
+  word-break: keep-all;
 }
 
 .rootCompact {
@@ -12,7 +13,6 @@
 
 .root>*:first-child {
   margin-top: 0;
-
 }
 
 .root :global(#editorjs),
@@ -21,39 +21,126 @@
   padding: 20px 40px 20px 70px;
 }
 
-@media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
-  .root a:hover {
-    color: var(--crit-orange);
-  }
-}
-
 .root :global(.ce-toolbar) {
   right: unset;
 }
 
+.root[data-locale="ko"] {
+  font-weight: var(--body-19-5-1201-weight);
+  font-style: var(--body-19-5-1201-style);
+  font-size: var(--body-19-5-1201-size);
+  line-height: var(--body-19-5-1201-line-height);
+  letter-spacing: var(--body-19-5-1201-letter-spacing);
+
+  &:global(b) {
+    font-weight: var(--body-19-5-bold-1201-weight);
+    font-style: var(--body-19-5-bold-1201-style);
+    font-size: var(--body-19-5-bold-1201-size);
+    line-height: var(--body-19-5-bold-1201-line-height);
+    letter-spacing: var(--body-19-5-bold-1201-letter-spacing);
+  }
+}
+
+.root[data-locale="en"] {
+  font-weight: var(--body-en-1201-weight);
+  font-style: var(--body-en-1201-style);
+  font-size: var(--body-en-1201-size);
+  line-height: var(--body-en-1201-line-height);
+  letter-spacing: var(--body-en-1201-letter-spacing);
+
+  &:global(b) {
+    font-weight: var(--body-en-bold-1201-weight);
+    font-style: var(--body-en-bold-1201-style);
+    font-size: var(--body-en-bold-1201-size);
+    line-height: var(--body-en-bold-1201-line-height);
+    letter-spacing: var(--body-en-bold-1201-letter-spacing);
+  }
+}
+
+.root[data-locale="ko"] :global([style*="Noto Serif KR"]) {
+  font-weight: var(--body-kr-serif-1201-weight);
+  font-style: var(--body-kr-serif-1201-style);
+  font-size: var(--body-kr-serif-1201-size);
+  line-height: var(--body-kr-serif-1201-line-height);
+  letter-spacing: var(--body-kr-serif-1201-letter-spacing);
+
+  &:global(b) {
+    font-weight: var(--body-kr-serif-bold-1201-weight);
+    font-style: var(--body-kr-serif-bold-1201-style);
+    font-size: var(--body-kr-serif-bold-1201-size);
+    line-height: var(--body-kr-serif-bold-1201-line-height);
+    letter-spacing: var(--body-kr-serif-bold-1201-letter-spacing);
+  }
+}
+
+.root[data-locale="en"] :global([style*="Libre Caslon Text"]) {
+  font-weight: var(--body-en-serif-1201-weight);
+  font-style: var(--body-en-serif-1201-style);
+  font-size: var(--body-en-serif-1201-size);
+  line-height: var(--body-en-serif-1201-line-height);
+  letter-spacing: var(--body-en-serif-1201-letter-spacing);
+}
+
+
 .root h2,
 .root :global(h2.ce-header) {
-  font-weight: 600;
-  font-size: 26px;
-  line-height: 36px;
-  letter-spacing: 0%;
-  margin-bottom: 0;
-  margin-top: 24px;
+  font-weight: var(--thumb-title-1201-weight);
+  font-style: var(--thumb-title-1201-style);
+  font-size: var(--thumb-title-1201-size);
+  line-height: var(--thumb-title-1201-line-height);
+  letter-spacing: var(--thumb-title-1201-letter-spacing);
+  margin-top: 26px;
+}
+
+.root h2 :global(*),
+.root :global(h2.ce-header *) {
+  font-weight: inherit !important;
 }
 
 .root h2:first-child {
+  margin-bottom: 0;
   margin-top: 0;
 }
 
 .root h3,
 .root :global(h3.ce-header) {
-  margin-bottom: -35px;
-  margin-top: 0px;
-  font-weight: 700;
-  font-size: 17.5px;
-  line-height: 29px;
-  letter-spacing: 4%;
+  margin-bottom: -40px;
+  font-weight: var(--body-19-5-bold-1201-weight);
+  font-style: var(--body-19-5-bold-1201-style);
+  font-size: var(--body-19-5-bold-1201-size);
+  line-height: var(--body-19-5-bold-1201-line-height);
+  letter-spacing: var(--body-19-5-bold-1201-letter-spacing);
 }
+
+.root h3 :global(*),
+.root :global(h3.ce-header *) {
+  font-weight: inherit !important;
+}
+
+.root[data-locale="ko"] :global(h3[style*="Noto Serif KR"]),
+.root[data-locale="ko"] :global(h3.ce-header[style*="Noto Serif KR"]),
+.root[data-locale="ko"] h3 :global([style*="Noto Serif KR"]),
+.root[data-locale="ko"] :global(h3.ce-header [style*="Noto Serif KR"]) {
+  margin-bottom: -40px;
+  font-weight: var(--body-kr-serif-bold-1201-weight);
+  font-style: var(--body-kr-serif-bold-1201-style);
+  font-size: var(--body-kr-serif-bold-1201-size);
+  line-height: var(--body-kr-serif-bold-1201-line-height);
+  letter-spacing: var(--body-kr-serif-bold-1201-letter-spacing);
+}
+
+
+
+.root[data-locale="en"] h3,
+.root[data-locale="en"] :global(h3.ce-header) {
+  margin-bottom: -40px;
+  font-weight: var(--body-en-bold-1201-weight);
+  font-style: var(--body-en-bold-1201-style);
+  font-size: var(--body-en-bold-1201-size);
+  line-height: var(--body-en-bold-1201-line-height);
+  letter-spacing: var(--body-en-bold-1201-letter-spacing);
+}
+
 
 .root h4,
 .root :global(h4.ce-header) {
@@ -66,27 +153,25 @@
 
 .header {
   margin: 0;
-  word-break: keep-all;
 }
 
-.root[data-locale="ko"] .paragraph,
+/* .root[data-locale="ko"] .paragraph,
 .root[data-locale="ko"] :global(.ce-paragraph),
 .root[data-locale="ko"] :global(.cdx-quote__text),
 .root[data-locale="ko"] :global(blockquote) {
   margin: 0;
-  word-break: keep-all;
-  font-weight: var(--p-new-weight);
-  font-style: var(--p-new-style);
-  font-size: var(--p-new-size);
-  line-height: var(--p-new-line-height);
-  letter-spacing: var(--p-new-letter-spacing);
+  font-weight: var(--body-19-5-1201-weight);
+  font-style: var(--body-19-5-1201-style);
+  font-size: var(--body-19-5-1201-size);
+  line-height: var(--body-19-5-1201-line-height);
+  letter-spacing: var(--body-19-5-1201-letter-spacing);
 
   &:global(b) {
-    font-weight: var(--p-new-bold-weight);
-    font-style: var(--p-new-bold-style);
-    font-size: var(--p-new-bold-size);
-    line-height: var(--p-new-bold-line-height);
-    letter-spacing: var(--p-new-bold-letter-spacing);
+    font-weight: var(--body-19-5-bold-1201-weight);
+    font-style: var(--body-19-5-bold-1201-style);
+    font-size: var(--body-19-5-bold-1201-size);
+    line-height: var(--body-19-5-bold-1201-line-height);
+    letter-spacing: var(--body-19-5-bold-1201-letter-spacing);
   }
 }
 
@@ -94,38 +179,23 @@
 .root[data-locale="en"] :global(.ce-paragraph),
 .root[data-locale="en"] :global(.cdx-quote__text),
 .root[data-locale="en"] :global(blockquote) {
-  margin: 0;
-  word-break: keep-all;
-  font-weight: var(--new-p-en-weight);
-  font-style: var(--new-p-en-style);
-  font-size: var(--new-p-en-size);
-  line-height: var(--new-p-en-line-height);
-  letter-spacing: var(--new-p-en-letter-spacing);
+  font-weight: var(--body-en-1201-weight);
+  font-style: var(--body-en-1201-style);
+  font-size: var(--body-en-1201-size);
+  line-height: var(--body-en-1201-line-height);
+  letter-spacing: var(--body-en-1201-letter-spacing);
 
   &:global(b) {
-    font-weight: 700;
-    font-style: bold;
+    font-weight: var(--body-en-bold-1201-weight);
+    font-style: var(--body-en-bold-1201-style);
+    font-size: var(--body-en-bold-1201-size);
+    line-height: var(--body-en-bold-1201-line-height);
+    letter-spacing: var(--body-en-bold-1201-letter-spacing);
   }
+} */
 
-  &:global(.image-gallery__item-caption),
-  &:global(.image-gallery__caption) {}
-}
 
-.root[data-locale="en"] :global(figcaption) {
-  font-weight: 400 !important;
-  font-size: 14px !important;
-  line-height: 18px !important;
-  letter-spacing: 0 !important;
-}
-
-.root[data-locale="ko"] :global([style*="Noto Serif KR"]) {
-  font-weight: var(--new-p-kr-weight);
-  font-style: var(--new-p-kr-style);
-  font-size: var(--new-p-kr-size);
-  line-height: var(--new-p-kr-line-height);
-  letter-spacing: var(--new-p-kr-letter-spacing);
-}
-
+/* 
 .root[data-locale="en"] :global([style*="Libre Caslon Text"]) {
   font-weight: var(--new-p-en-serif-weight);
   font-style: var(--new-p-en-serif-style);
@@ -133,16 +203,7 @@
   line-height: var(--new-p-en-serif-line-height);
   letter-spacing: var(--new-p-en-serif-letter-spacing);
 }
-
-
-
-
-.root :global(.ce-header),
-.root :global(.cdx-quote),
-.root :global(.cdx-quote__caption),
-.root :global(.cdx-list__item-content) {
-  word-break: keep-all;
-}
+ */
 
 .listBlock {
   margin: 0;
@@ -168,12 +229,6 @@
 .root :global(.cdx-list) {
   margin: 0;
   padding-left: 1.25em;
-  word-break: keep-all;
-  font-weight: var(--p-weight);
-  font-style: var(--p-style);
-  font-size: var(--p-size);
-  line-height: var(--p-line-height);
-  letter-spacing: var(--p-letter-spacing);
 }
 
 .checklist {
@@ -224,8 +279,7 @@
 .quote,
 .root :global(.cdx-quote) {
   margin: 0;
-  padding: 0 60px;
-  word-break: keep-all;
+  padding: 0 66px;
 }
 
 .paragraph[data-text-align="justify"],
@@ -244,17 +298,20 @@
 .quoteCaption,
 .root :global(.cdx-quote__caption) {
   display: block;
-  font-weight: var(--p-weight);
-  font-style: var(--p-style);
-  font-size: var(--p-size);
-  line-height: var(--p-line-height);
-  letter-spacing: var(--p-letter-spacing);
+  font-weight: var(--body-19-5-1201-weight);
+  font-style: var(--body-19-5-1201-style);
+  font-size: var(--body-19-5-1201-size);
+  line-height: var(--body-19-5-1201-line-height);
+  letter-spacing: var(--body-19-5-1201-letter-spacing);
 }
 
 .imageBlock {
   margin: 0;
   width: 100%;
   word-break: break-all;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .imagePortrait {
@@ -285,12 +342,11 @@
 .imageCaption,
 .root :global(.image-tool__caption) {
   display: block;
-  margin-top: 4px;
-  font-weight: var(--caption-weight);
-  font-style: var(--caption-style);
-  font-size: var(--caption-size);
-  line-height: var(--caption-line-height);
-  letter-spacing: var(--caption-letter-spacing);
+  font-weight: var(--caption-1201-weight);
+  font-style: var(--caption-1201-style);
+  font-size: var(--caption-1201-size);
+  line-height: var(--caption-1201-line-height);
+  letter-spacing: var(--caption-1201-letter-spacing);
   word-break: break-all;
 }
 
@@ -318,6 +374,7 @@
   font-size: var(--caption-size);
   line-height: var(--caption-line-height);
   letter-spacing: var(--caption-letter-spacing);
+  word-break: break-all;
 }
 
 .embed iframe,
@@ -338,11 +395,16 @@
 }
 
 .footnotesSection {
-  padding-top: 40px;
+  margin-top: 44px;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   word-break: break-all;
+  font-weight: var(--caption-1201-weight);
+  font-style: var(--caption-1201-style);
+  font-size: var(--caption-1201-size);
+  line-height: var(--caption-1201-line-height);
+  letter-spacing: var(--caption-1201-letter-spacing);
 }
 
 .footnoteItem {
@@ -351,29 +413,14 @@
   scroll-margin-top: 80px;
 }
 
-.root[data-locale="en"] .footnoteItem {
-  font-family: Pretendard;
-  font-weight: 400;
-  font-size: 14px;
-  line-height: 18px;
-  letter-spacing: 0%;
-}
-
 .footnoteMarker {
-  width: 24px;
+  width: 26.4px;
   flex-shrink: 0;
-  font-size: 14px;
 }
 
 .footnoteBacklink {
   color: inherit;
   text-decoration: none;
-}
-
-@media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
-  .root .footnoteBacklink:hover {
-    text-decoration: underline;
-  }
 }
 
 .root :global(.footnote-ref),
@@ -389,16 +436,12 @@
 .root :global(sup[data-tune="footnotes"] a) {
   color: inherit;
   text-decoration: none;
-  font-weight: 400;
+  font-weight: 600;
+  font-style: semi-bold;
+  font-size: 12px;
+  line-height: 12px;
+  letter-spacing: 0%;
   scroll-margin-top: 80px;
-}
-
-@media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
-  .root :global(.footnote-ref a:hover),
-  .root :global(sup[data-tune="footnotes"] a:hover) {
-    text-decoration: none;
-    color: var(--crit-orange);
-  }
 }
 
 .root :global(.cdx-underline) {
@@ -413,8 +456,6 @@
   color: var(--crit-orange);
   background: none;
 }
-
-
 
 .root :global(i),
 .root :global(em) {
@@ -473,61 +514,147 @@
   color: var(--gray-65);
 }
 
-@media (max-width: var(--breakpoint-mobile)) {
+@media (width > var(--breakpoint-mobile)) {
+  .root a:hover {
+    color: var(--crit-orange);
+  }
 
+  .root .footnoteBacklink:hover {
+    text-decoration: underline;
+  }
+
+  .root :global(.footnote-ref a:hover),
+  .root :global(sup[data-tune="footnotes"] a:hover) {
+    text-decoration: none;
+    color: var(--crit-orange);
+  }
+}
+
+@media (width <=var(--breakpoint-mobile)) {
   .root {
-    gap: 30px;
+    gap: 28px;
   }
 
   .quote,
   .root :global(.cdx-quote) {
-    margin: 0;
     padding: 0 8px 0 32px;
+  }
+
+  .root[data-locale="ko"] {
+    font-weight: var(--mobile-body-16-weight);
+    font-style: var(--mobile-body-16-style);
+    font-size: var(--mobile-body-16-size);
+    line-height: var(--mobile-body-16-line-height);
+    letter-spacing: var(--mobile-body-16-letter-spacing);
+
+    &:global(b) {
+      font-weight: var(--mobile-body-16-bold-weight);
+      font-style: var(--mobile-body-16-bold-style);
+      font-size: var(--mobile-body-16-bold-size);
+      line-height: var(--mobile-body-16-bold-line-height);
+      letter-spacing: var(--mobile-body-16-bold-letter-spacing);
+    }
+  }
+
+  .root[data-locale="en"] {
+    font-weight: var(--mobile-body-en-weight);
+    font-style: var(--mobile-body-en-style);
+    font-size: var(--mobile-body-en-size);
+    line-height: var(--mobile-body-en-line-height);
+    letter-spacing: var(--mobile-body-en-letter-spacing);
+
+    &:global(b) {
+      font-weight: var(--mobile-body-en-bold-weight);
+      font-style: var(--mobile-body-en-bold-style);
+      font-size: var(--mobile-body-en-bold-size);
+      line-height: var(--mobile-body-en-bold-line-height);
+      letter-spacing: var(--mobile-body-en-bold-letter-spacing);
+    }
   }
 
   .root h2,
   .root :global(h2.ce-header) {
-    margin-top: 30px;
+    margin-top: 32px;
+    font-weight: var(--thumb-title-weight);
+    font-style: var(--thumb-title-style);
+    font-size: var(--thumb-title-size);
+    line-height: var(--thumb-title-line-height);
+    letter-spacing: var(--thumb-title-letter-spacing);
+  }
+
+  .root[data-locale="en"] h2,
+  .root[data-locale="en"] :global(h2.ce-header) {
+    margin-top: 32px;
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 32px;
+    letter-spacing: 0%;
   }
 
   .root h3,
   .root :global(h3.ce-header) {
-    margin-top: 0px;
-    margin-bottom: -30px;
-    font-weight: 700;
-    font-size: 16px;
-    line-height: 24px;
-    letter-spacing: 4%;
+    margin-bottom: -28px;
+    font-weight: var(--mobile-body-16-bold-weight);
+    font-style: var(--mobile-body-16-bold-style);
+    font-size: var(--mobile-body-16-bold-size);
+    line-height: var(--mobile-body-16-bold-line-height);
+    letter-spacing: var(--mobile-body-16-bold-letter-spacing);
   }
+
+  .root[data-locale="en"] h3 {
+    margin-bottom: -28px;
+    font-weight: var(--mobile-body-en-bold-weight);
+    font-style: var(--mobile-body-en-bold-style);
+    font-size: var(--mobile-body-en-bold-size);
+    line-height: var(--mobile-body-en-bold-line-height);
+    letter-spacing: var(--mobile-body-en-bold-letter-spacing);
+  }
+
+  .root[data-locale="ko"] :global(h3[style*="Noto Serif KR"]),
+  .root[data-locale="ko"] :global(h3.ce-header[style*="Noto Serif KR"]),
+  .root[data-locale="ko"] h3 :global([style*="Noto Serif KR"]),
+  .root[data-locale="ko"] :global(h3.ce-header [style*="Noto Serif KR"]) {
+    margin-bottom: -40px;
+    font-weight: var(--body-kr-serif-bold-1201-weight);
+    font-style: var(--body-kr-serif-bold-1201-style);
+    font-size: var(--body-kr-serif-bold-1201-size);
+    line-height: var(--body-kr-serif-bold-1201-line-height);
+    letter-spacing: var(--body-kr-serif-bold-1201-letter-spacing);
+  }
+
+  .root[data-locale="en"] :global(h3[style*="Libre Caslon Text"]),
+  .root[data-locale="en"] :global(h3.ce-header[style*="Libre Caslon Text"]),
+  .root[data-locale="en"] h3 :global([style*="Libre Caslon Text"]),
+  .root[data-locale="en"] :global(h3.ce-header [style*="Libre Caslon Text"]) {
+    font-weight: 700;
+    font-style: bold;
+    font-size: var(--mobile-new-p-en-serif-size);
+    line-height: var(--mobile-new-p-en-serif-line-height);
+    letter-spacing: var(--mobile-new-p-en-serif-letter-spacing);
+  }
+
 
   .imagePortrait {
     width: 100%;
     margin: 0;
   }
 
-  .imageStretched {
-    width: 100%;
-    margin: 0;
-  }
-
-  .root[data-locale="ko"] .paragraph,
+  /* .root[data-locale="ko"] .paragraph,
   .root[data-locale="ko"] :global(.ce-paragraph),
   .root[data-locale="ko"] :global(.cdx-quote__text),
   .root[data-locale="ko"] :global(blockquote) {
-    margin: 0;
-    word-break: keep-all;
-    font-weight: var(--p-new-weight);
-    font-style: var(--p-new-style);
-    font-size: var(--p-size);
-    line-height: var(--p-line-height);
-    letter-spacing: var(--p-letter-spacing);
+    font-weight: var(--mobile-body-16-weight);
+    font-style: var(--mobile-body-16-style);
+    font-size: var(--mobile-body-16-size);
+    line-height: var(--mobile-body-16-line-height);
+    letter-spacing: var(--mobile-body-16-letter-spacing);
 
     &:global(b) {
-      font-weight: var(--p-new-bold-weight);
-      font-style: var(--p-new-bold-style);
-      font-size: var(--p-bold-size);
-      line-height: var(--p-bold-line-height);
-      letter-spacing: var(--p-bold-letter-spacing);
+      font-weight: var(--mobile-body-16-bold-weight);
+      font-style: var(--mobile-body-16-bold-style);
+      font-size: var(--mobile-body-16-bold-size);
+      line-height: var(--mobile-body-16-bold-line-height);
+      letter-spacing: var(--mobile-body-16-bold-letter-spacing);
     }
   }
 
@@ -535,24 +662,20 @@
   .root[data-locale="en"] :global(.ce-paragraph),
   .root[data-locale="en"] :global(.cdx-quote__text),
   .root[data-locale="en"] :global(blockquote) {
-    margin: 0;
-    word-break: keep-all;
-    font-weight: var(--mobile-new-p-en-weight);
-    font-style: var(--mobile-new-p-en-style);
-    font-size: var(--mobile-new-p-en-size);
-    line-height: var(--mobile-new-p-en-line-height);
-    letter-spacing: var(--mobile-new-p-en-letter-spacing);
+    font-weight: var(--mobile-body-en-weight);
+    font-style: var(--mobile-body-en-style);
+    font-size: var(--mobile-body-en-size);
+    line-height: var(--mobile-body-en-line-height);
+    letter-spacing: var(--mobile-body-en-letter-spacing);
 
     &:global(b) {
-      font-weight: 700;
-      font-style: bold;
+      font-weight: var(--mobile-body-en-bold-weight);
+      font-style: var(--mobile-body-en-bold-style);
+      font-size: var(--mobile-body-en-bold-size);
+      line-height: var(--mobile-body-en-bold-line-height);
+      letter-spacing: var(--mobile-body-en-bold-letter-spacing);
     }
-  }
-
-  .root[data-locale="en"] h3 {
-    line-height: 22px;
-    letter-spacing: 3%;
-  }
+  } */
 
   .root[data-locale="ko"] :global([style*="Noto Serif KR"]) {
     font-weight: var(--mobile-new-p-kr-weight);
@@ -562,6 +685,19 @@
     letter-spacing: var(--mobile-new-p-kr-letter-spacing);
   }
 
+  .root[data-locale="ko"] :global(h3[style*="Noto Serif KR"]),
+  .root[data-locale="ko"] :global(h3.ce-header[style*="Noto Serif KR"]),
+  .root[data-locale="ko"] h3 :global([style*="Noto Serif KR"]),
+  .root[data-locale="ko"] :global(h3.ce-header [style*="Noto Serif KR"]) {
+    margin-bottom: -28px;
+    font-weight: 700;
+    font-style: bold;
+    font-size: var(--mobile-new-p-kr-size);
+    line-height: var(--mobile-new-p-kr-line-height);
+    letter-spacing: var(--mobile-new-p-kr-letter-spacing);
+  }
+
+
   .root[data-locale="en"] :global([style*="Libre Caslon Text"]) {
     font-weight: var(--mobile-new-p-en-serif-weight);
     font-style: var(--mobile-new-p-en-serif-style);
@@ -570,6 +706,35 @@
     letter-spacing: var(--mobile-new-p-en-serif-letter-spacing);
   }
 
+  .imageCaption,
+  .root :global(.image-tool__caption) {
+    font-weight: var(--caption-weight);
+    font-style: var(--caption-style);
+    font-size: var(--caption-size);
+    line-height: var(--caption-line-height);
+    letter-spacing: var(--caption-letter-spacing);
+    color: var(--black);
+  }
 
+  .footnotesSection {
+    margin-top: 42px;
+    font-weight: var(--caption-weight);
+    font-style: var(--caption-style);
+    font-size: var(--caption-size);
+    line-height: var(--caption-line-height);
+    letter-spacing: var(--caption-letter-spacing);
+    gap: 3px;
+  }
 
+  .footnoteMarker {
+    width: 24px;
+  }
+
+  .root[data-locale="en"] .footnotesSection {
+    font-weight: var(--mobile-caption-en-weight);
+    font-style: var(--mobile-caption-en-style);
+    font-size: var(--mobile-caption-en-size);
+    line-height: var(--mobile-caption-en-line-height);
+    letter-spacing: var(--mobile-caption-en-letter-spacing);
+  }
 }

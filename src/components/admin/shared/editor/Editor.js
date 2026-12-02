@@ -15,7 +15,10 @@ import {
 } from "@/lib/editorjs/footnotesTune";
 import { normalizeEditorData } from "@/lib/editorjs/normalizeBlocks";
 import { attachImageOrientation } from "@/lib/editorjs/imageOrientation";
-import { BoldInlineTool } from "@/lib/editorjs/boldInlineTool";
+import {
+  attachHeadingBoldGuard,
+  BoldInlineTool,
+} from "@/lib/editorjs/boldInlineTool";
 import { attachRichTextPaste } from "@/lib/editorjs/normalizePastedHtml";
 import {
   TextAlignTool,
@@ -34,6 +37,7 @@ const INLINE_TOOLS = [
   "textStyle",
 ];
 const TEXT_INLINE_TOOLS = [...INLINE_TOOLS, "alignment"];
+const HEADER_INLINE_TOOLS = TEXT_INLINE_TOOLS.filter((tool) => tool !== "bold");
 
 const TEXT_STYLE_FONTS = {
   ko: [
@@ -667,6 +671,7 @@ const Editor = forwardRef(function Editor(
     let cancelled = false;
     let removePasteNormalizer = () => { };
     let removeImageOrientation = () => { };
+    let removeHeadingBoldGuard = () => { };
 
     const initEditor = async () => {
       try {
@@ -754,7 +759,7 @@ const Editor = forwardRef(function Editor(
             },
             header: {
               class: withBlockAlignment(Header),
-              inlineToolbar: TEXT_INLINE_TOOLS,
+              inlineToolbar: HEADER_INLINE_TOOLS,
               config: {
                 placeholder: "제목을 입력하세요",
                 levels: [2, 3, 4],
@@ -869,6 +874,7 @@ const Editor = forwardRef(function Editor(
         editorInstanceRef.current = editor;
         removePasteNormalizer = attachRichTextPaste(holder);
         removeImageOrientation = attachImageOrientation(holder);
+        removeHeadingBoldGuard = attachHeadingBoldGuard(holder);
       } catch (error) {
         console.error("Editor initialization failed:", error);
       }
@@ -881,6 +887,7 @@ const Editor = forwardRef(function Editor(
       clearTimeout(timer);
       removePasteNormalizer();
       removeImageOrientation();
+      removeHeadingBoldGuard();
 
       if (
         editorInstanceRef.current &&

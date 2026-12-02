@@ -2,18 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { getSectionMode } from "@/lib/admin/section-mode";
 import { isWorkshopClosed } from "@/lib/posts/isWorkshopClosed";
+import { formatPostDate } from "@/lib/posts/formatPostDate";
 import { getPostPath } from "@/lib/routes/posts";
 import styles from "./PostCard.module.css";
-
-function formatWorkshopDate(value) {
-  const match = String(value).match(/^(\d{4})-(\d{2})-(\d{2})/);
-
-  if (!match) {
-    return value;
-  }
-
-  return `${match[1]}.${Number(match[2])}.${Number(match[3])}`;
-}
 
 export function PostCard({
   post,
@@ -27,7 +18,7 @@ export function PostCard({
   const isChannelSection = sectionMode === "channel";
   const useChannelGrayscaleHover = channelGrayscaleHover && isChannelSection;
   const showClosedLabel = isWorkshopClosed(post);
-  const workshopDate = showWorkshopDate && date ? formatWorkshopDate(date) : null;
+  const workshopDate = showWorkshopDate && date ? formatPostDate(date) : null;
 
   return (
     <article className={styles.card}>

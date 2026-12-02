@@ -3,7 +3,7 @@
 .root {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 26px;
 }
 
 .rootCompact {
@@ -67,13 +67,11 @@
 .paragraph {
   margin: 0;
   word-break: keep-all;
-  font-family: Pretendard;
-  font-weight: 600;
-  font-style: SemiBold;
-  font-size: 22px;
-  line-height: 34px;
-  letter-spacing: 2%;
-  text-transform: capitalize;
+  font-weight: var(--title-lead-1201-weight);
+  font-style: var(--title-lead-1201-style);
+  font-size: var(--title-lead-1201-size);
+  line-height: var(--title-lead-1201-line-height);
+  letter-spacing: var(--title-lead-1201-letter-spacing);
 }
 
 .root :global(.ce-paragraph),
@@ -119,12 +117,11 @@
 .root :global(.cdx-list) {
   margin: 0;
   padding-left: 1.25em;
-  word-break: keep-all;
-  font-weight: var(--p-weight);
-  font-style: var(--p-style);
-  font-size: var(--p-size);
-  line-height: var(--p-line-height);
-  letter-spacing: var(--p-letter-spacing);
+  font-weight: var(--body-19-5-1201-weight);
+  font-style: var(--body-19-5-1201-style);
+  font-size: var(--body-19-5-1201-size);
+  line-height: var(--body-19-5-1201-line-height);
+  letter-spacing: var(--body-19-5-1201-letter-spacing);
 }
 
 .checklist {
@@ -335,6 +332,7 @@
 }
 
 @media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
+
   .root :global(.footnote-ref a:hover),
   .root :global(sup[data-tune="footnotes"] a:hover) {
     text-decoration: underline;
@@ -415,6 +413,9 @@
 }
 
 @media (max-width: var(--breakpoint-mobile)) {
+  .root {
+    gap: 16px;
+  }
 
   .quote,
   .root :global(.cdx-quote) {
@@ -450,5 +451,16 @@
   .imageStretched {
     width: 100%;
     margin: 0;
+  }
+
+  .list,
+  .root :global(.cdx-list) {
+    margin: 0;
+    padding-left: 1.25em;
+    font-weight: var(--mobile-body-16-weight);
+    font-style: var(--mobile-body-16-style);
+    font-size: var(--mobile-body-16-size);
+    line-height: var(--mobile-body-16-line-height);
+    letter-spacing: var(--mobile-body-16-letter-spacing);
   }
 }

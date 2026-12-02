@@ -16,7 +16,7 @@
 }
 
 .headerJournal {
-  top: var(--header-sticky-top, -141px);
+  top: calc(var(--header-sticky-top, -141px) + 10px);
   transition: none;
 }
 
@@ -153,6 +153,7 @@
 
   .header:has(.navContainer.open) {
     top: 0;
+    padding-top: 16px;
   }
 
   .navContainer {
@@ -193,6 +194,7 @@
 
   .headerJournal .navContainer.open {
     margin-top: calc(-1 * (6px + 12px + 10px) - 100% * 370 / 746);
+    padding-top: 1.5px;
   }
 
   .header:has(.logoLinkDetailHidden) .navContainer.open {
@@ -306,7 +308,7 @@
     height: 100dvh;
     left: 0;
     margin-top: 0;
-    background: var(--white);
+    /* background: var(--white); */
     padding: 10px;
     overflow-y: hidden;
     overscroll-behavior: none;
