@@ -314,6 +314,8 @@
     padding: 10px;
     overflow-y: hidden;
     overscroll-behavior: none;
+    margin-bottom: 0;
+    right: unset;
   }
 
   .headerChannel .navContainer.open {
