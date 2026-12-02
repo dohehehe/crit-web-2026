@@ -126,20 +126,52 @@ function resolveInlineStyle(textNode, root) {
   };
 }
 
-function wrapText(textNode, root) {
+const HEADING_TAGS = new Set(["h1", "h2", "h3", "h4", "h5", "h6"]);
+
+function pastedBlockTag(tag) {
+  if (tag === "h1" || tag === "h2") {
+    return "h2";
+  }
+
+  if (tag === "h3" || tag === "h4" || tag === "h5" || tag === "h6") {
+    return "h3";
+  }
+
+  return tag;
+}
+
+function nextPasteMode(tag, mode) {
+  if (HEADING_TAGS.has(tag)) {
+    return { bold: false, lockPlain: true };
+  }
+
+  if (mode.lockPlain) {
+    return mode;
+  }
+
+  if (tag === "p") {
+    return { bold: true, lockPlain: false };
+  }
+
+  if (BLOCK_TAGS.has(tag)) {
+    return { bold: false, lockPlain: false };
+  }
+
+  return mode;
+}
+
+function wrapText(textNode, root, mode) {
   if (!textNode.textContent) {
     return null;
   }
 
-  const style = resolveInlineStyle(textNode, root);
   let node = textNode.ownerDocument.createTextNode(textNode.textContent);
 
-  if (style.underline) {
-    const underline = textNode.ownerDocument.createElement("u");
-    underline.className = "cdx-underline";
-    underline.appendChild(node);
-    node = underline;
+  if (!mode.bold) {
+    return node;
   }
+
+  const style = resolveInlineStyle(textNode, root);
 
   if (style.italic) {
     const italic = textNode.ownerDocument.createElement("i");
@@ -153,19 +185,12 @@ function wrapText(textNode, root) {
     node = bold;
   }
 
-  if (style.color) {
-    const colored = textNode.ownerDocument.createElement("font");
-    colored.style.color = style.color;
-    colored.appendChild(node);
-    node = colored;
-  }
-
   return node;
 }
 
-function rebuildNode(node, root) {
+function rebuildNode(node, root, mode) {
   if (node.nodeType === Node.TEXT_NODE) {
-    return wrapText(node, root);
+    return wrapText(node, root, mode);
   }
 
   if (node.nodeType !== Node.ELEMENT_NODE) {
@@ -178,12 +203,12 @@ function rebuildNode(node, root) {
     return node.cloneNode();
   }
 
-  if (tag === "a" && node.getAttribute("href")) {
+  if (tag === "a" && mode.bold && node.getAttribute("href")) {
     const link = node.ownerDocument.createElement("a");
     link.setAttribute("href", node.getAttribute("href"));
 
     for (const child of node.childNodes) {
-      const next = rebuildNode(child, root);
+      const next = rebuildNode(child, root, mode);
       if (next) {
         link.append(next);
       }
@@ -192,11 +217,13 @@ function rebuildNode(node, root) {
     return link;
   }
 
+  const nextMode = nextPasteMode(tag, mode);
+
   if (BLOCK_TAGS.has(tag)) {
-    const block = node.ownerDocument.createElement(tag);
+    const block = node.ownerDocument.createElement(pastedBlockTag(tag));
 
     for (const child of node.childNodes) {
-      const next = rebuildNode(child, root);
+      const next = rebuildNode(child, root, nextMode);
       if (next) {
         block.append(next);
       }
@@ -208,7 +235,7 @@ function rebuildNode(node, root) {
   const fragment = node.ownerDocument.createDocumentFragment();
 
   for (const child of node.childNodes) {
-    const next = rebuildNode(child, root);
+    const next = rebuildNode(child, root, nextMode);
     if (next) {
       fragment.append(next);
     }
@@ -217,7 +244,7 @@ function rebuildNode(node, root) {
   return fragment;
 }
 
-const MERGEABLE_TAGS = new Set(["A", "B", "I", "U", "FONT"]);
+const MERGEABLE_TAGS = new Set(["A", "B", "I"]);
 
 function sameInlineElement(left, right) {
   if (left.nodeType !== Node.ELEMENT_NODE || right.nodeType !== Node.ELEMENT_NODE) {
@@ -273,16 +300,19 @@ function mergeAdjacent(element) {
   }
 }
 
-export function normalizePastedHtml(html) {
+export function normalizePastedHtml(html, { plain = false } = {}) {
   if (!html || !html.includes("<")) {
     return html;
   }
 
   const document = new DOMParser().parseFromString(html, "text/html");
   const holder = document.createElement("div");
+  const mode = plain
+    ? { bold: false, lockPlain: true }
+    : { bold: true, lockPlain: false };
 
   for (const child of document.body.childNodes) {
-    const next = rebuildNode(child, document.body);
+    const next = rebuildNode(child, document.body, mode);
     if (next) {
       holder.append(next);
     }
@@ -310,7 +340,13 @@ export function attachRichTextPaste(holder) {
       return;
     }
 
-    const normalized = normalizePastedHtml(html);
+    const target =
+      event.target instanceof Element ? event.target : event.target?.parentElement;
+    const intoHeading = Boolean(target?.closest("h2, h3"));
+    const hasBlocks = /<(p|h[1-6]|div|ul|ol|li|blockquote|table)\b/i.test(html);
+    const normalized = normalizePastedHtml(html, {
+      plain: intoHeading && !hasBlocks,
+    });
 
     if (!normalized || normalized === html) {
       return;
