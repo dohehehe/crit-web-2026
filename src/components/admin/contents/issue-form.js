@@ -7,9 +7,13 @@ import { useAdminQuery } from "@/hooks/use-admin-query";
 import { useApiMutation } from "@/hooks/use-api-mutation";
 import { useImageUpload } from "@/hooks/useImageUpload";
 import { contentsSectionHref } from "@/lib/admin/admin-routes";
-import { useIssueFileUpload } from "@/hooks/useIssueFileUpload";
 import { IssuePdfLink } from "@/components/issues/IssuePdfLink";
-import { issueFileName } from "@/lib/issueUpload/fileRef";
+import {
+  ISSUE_FILE_BUCKET,
+  ISSUE_FILE_FOLDER,
+} from "@/lib/issueUpload/constants";
+import { issueFileName, parseIssueStoragePath } from "@/lib/issueUpload/fileRef";
+import { getPublicSupabaseEnv } from "@/lib/supabase/env";
 import { normalizeBlocks } from "@/lib/editorjs/normalizeBlocks";
 import { fetchIssuePreviewRelated } from "@/lib/admin/fetchIssuePreviewRelated";
 import {
@@ -53,6 +57,45 @@ function emptyForm() {
   };
 }
 
+function issueFilePathFromInput(value) {
+  const trimmed = value.trim();
+
+  if (!trimmed) {
+    return { path: null, error: null };
+  }
+
+  const path = parseIssueStoragePath(trimmed);
+
+  if (!path) {
+    return {
+      path: null,
+      error: "Copy relative link로 복사한 issue/파일명.pdf 주소를 넣어 주세요.",
+    };
+  }
+
+  return { path, error: null };
+}
+
+function issueStorageDashboardUrl() {
+  const { url } = getPublicSupabaseEnv();
+
+  try {
+    const ref = new URL(url).hostname.split(".")[0];
+
+    if (!ref) {
+      return null;
+    }
+
+    const dashboardUrl = new URL(
+      `https://supabase.com/dashboard/project/${ref}/storage/files/buckets/${ISSUE_FILE_BUCKET}`
+    );
+    dashboardUrl.searchParams.set("path", ISSUE_FILE_FOLDER);
+    return dashboardUrl.toString();
+  } catch {
+    return null;
+  }
+}
+
 function issueToForm(issue) {
   return {
     title: issue.title ?? "",
@@ -68,7 +111,6 @@ function IssueFormFields({ mode, issueId, initialValues, initialDescription, lis
   const router = useRouter();
   const editorRef = useRef(null);
   const coverInputRef = useRef(null);
-  const fileInputRef = useRef(null);
   const isEdit = mode === "edit";
 
   const {
@@ -82,14 +124,12 @@ function IssueFormFields({ mode, issueId, initialValues, initialDescription, lis
     error: updateError,
   } = useApiMutation("PATCH");
   const { uploadImageToServer } = useImageUpload();
-  const { uploadIssueFileToServer } = useIssueFileUpload();
 
   const [form, setForm] = useState(initialValues);
   const [editorError, setEditorError] = useState(null);
   const [coverError, setCoverError] = useState(null);
   const [fileError, setFileError] = useState(null);
   const [isUploadingCover, setIsUploadingCover] = useState(false);
-  const [isUploadingFile, setIsUploadingFile] = useState(false);
   const [isPreviewing, setIsPreviewing] = useState(false);
 
   function updateField(name, value) {
@@ -123,31 +163,9 @@ function IssueFormFields({ mode, issueId, initialValues, initialDescription, lis
     }
   }
 
-  async function handleFileUpload(event) {
-    const file = event.target.files?.[0];
-
-    if (!file) {
-      return;
-    }
-
+  function updateFileUrl(value) {
     setFileError(null);
-    setIsUploadingFile(true);
-
-    try {
-      const result = await uploadIssueFileToServer(file);
-
-      if (result.success && result.file?.url) {
-        updateField("file_url", result.file.url);
-        return;
-      }
-
-      setFileError(result.error ?? "PDF 업로드에 실패했습니다.");
-    } catch (error) {
-      setFileError(error.message ?? "PDF 업로드에 실패했습니다.");
-    } finally {
-      setIsUploadingFile(false);
-      event.target.value = "";
-    }
+    updateField("file_url", value);
   }
 
   async function handlePreview() {
@@ -161,12 +179,19 @@ function IssueFormFields({ mode, issueId, initialValues, initialDescription, lis
 
       const savedData = await editorRef.current.save();
       const contents = serializeEditorContent(savedData);
+      const filePath = issueFilePathFromInput(form.file_url);
+
+      if (filePath.error) {
+        setFileError(filePath.error);
+        return;
+      }
+
       const { posts, otherIssues } = await fetchIssuePreviewRelated({
         issueId: isEdit ? issueId : null,
         issueNumber: form.issue_number,
       });
       const record = buildIssuePreviewRecord({
-        form,
+        form: { ...form, file_url: filePath.path ?? "" },
         contents,
         issueId,
         posts,
@@ -200,13 +225,20 @@ function IssueFormFields({ mode, issueId, initialValues, initialDescription, lis
       return;
     }
 
+    const filePath = issueFilePathFromInput(form.file_url);
+
+    if (filePath.error) {
+      setFileError(filePath.error);
+      return;
+    }
+
     const payload = {
       title: form.title.trim() || null,
       slug: form.slug.trim() || null,
       issue_number: form.issue_number.trim() || null,
       description,
       cover_img: form.cover_img.trim() || null,
-      file_url: form.file_url.trim() || null,
+      file_url: filePath.path,
       is_active: form.is_active,
     };
 
@@ -224,8 +256,10 @@ function IssueFormFields({ mode, issueId, initialValues, initialDescription, lis
   }
 
   const isSaving = isCreating || isUpdating;
-  const isBusy = isSaving || isPreviewing || isUploadingFile;
+  const isBusy = isSaving || isPreviewing;
   const submitError = createError ?? updateError;
+  const storageDashboardUrl = issueStorageDashboardUrl();
+  const parsedFilePath = parseIssueStoragePath(form.file_url);
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
@@ -319,39 +353,39 @@ function IssueFormFields({ mode, issueId, initialValues, initialDescription, lis
         <div className={styles.field}>
           <span className="caption">PDF 파일</span>
           <span className="caption gray-65">
-            PDF만 업로드할 수 있으며, 50MB를 넘을 수 없습니다.
+            file 버킷의 issue 폴더에 PDF를 올린 뒤, Copy relative link로 복사한
+            issue/파일명.pdf 주소를 붙여넣습니다.
           </span>
+          {storageDashboardUrl ? (
+            <a
+              className={`${styles.coverButton} caption`}
+              href={storageDashboardUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Storage에서 올리기
+            </a>
+          ) : null}
           <input
-            ref={fileInputRef}
-            className={styles.hiddenFileInput}
-            type="file"
-            accept="application/pdf,.pdf"
-            onChange={handleFileUpload}
+            className={styles.input}
+            type="text"
+            value={form.file_url}
+            onChange={(event) => updateFileUrl(event.target.value)}
+            placeholder="issue/파일명.pdf"
+            disabled={isBusy}
           />
-          <button
-            type="button"
-            className={`${styles.coverButton} caption`}
-            onClick={() => fileInputRef.current?.click()}
-            disabled={isUploadingFile || isBusy}
-          >
-            {isUploadingFile
-              ? "업로드 중…"
-              : form.file_url
-                ? "PDF 변경"
-                : "PDF 추가"}
-          </button>
-          {form.file_url ? (
+          {parsedFilePath ? (
             <div className={styles.fileRow}>
               <IssuePdfLink
-                fileUrl={form.file_url}
+                fileUrl={parsedFilePath}
                 className={`${styles.fileLink} caption`}
               >
-                {issueFileName(form.file_url)}
+                {issueFileName(parsedFilePath)}
               </IssuePdfLink>
               <button
                 type="button"
                 className={`${styles.fileRemove} caption`}
-                onClick={() => updateField("file_url", "")}
+                onClick={() => updateFileUrl("")}
                 disabled={isBusy}
               >
                 제거

@@ -26,6 +26,31 @@ export function toIssueStoragePath(originalName) {
   return `${ISSUE_FILE_FOLDER}/${base}`;
 }
 
+function storagePathFromDashboardUrl(value) {
+  let url;
+
+  try {
+    url = new URL(value);
+  } catch {
+    return null;
+  }
+
+  const bucketMatch = url.pathname.match(/\/storage\/files\/buckets\/([^/]+)\/?$/);
+
+  if (!bucketMatch || decodeURIComponent(bucketMatch[1]) !== ISSUE_FILE_BUCKET) {
+    return null;
+  }
+
+  const folder = url.searchParams.get("path")?.trim().replace(/^\/+|\/+$/g, "") ?? "";
+  const preview = url.searchParams.get("preview")?.trim().replace(/^\/+|\/+$/g, "") ?? "";
+
+  if (!folder || !preview || preview.includes("/")) {
+    return null;
+  }
+
+  return `${folder}/${preview}`.normalize("NFC");
+}
+
 function storagePathFromUrl(value) {
   const markers = [
     `/storage/v1/object/public/${ISSUE_FILE_BUCKET}/`,
@@ -61,7 +86,7 @@ export function parseIssueStoragePath(value) {
   const trimmed = value.trim();
   const path = trimmed.startsWith(`${ISSUE_FILE_FOLDER}/`)
     ? trimmed
-    : storagePathFromUrl(trimmed);
+    : storagePathFromDashboardUrl(trimmed) ?? storagePathFromUrl(trimmed);
 
   if (!path?.startsWith(`${ISSUE_FILE_FOLDER}/`)) {
     return null;
