@@ -18,12 +18,12 @@ export function JournalCritView({ issue, posts, otherIssues = [] }) {
       <article className={styles.article}>
         <header className={styles.header}>
           {issue.issueNumber ? (
-            <span className={`${styles.issueNumber} menu-EN`}>
+            <span className={styles.issueNumber}>
               Issue {issue.issueNumber}
             </span>
           ) : null}
           {issue.title ? (
-            <h1 className={`title-1 ${styles.title}`}>{issue.title}</h1>
+            <h1 className={styles.title}>{issue.title}</h1>
           ) : null}
         </header>
 
@@ -58,7 +58,7 @@ export function JournalCritView({ issue, posts, otherIssues = [] }) {
 
         {posts?.length ? (
           <section className={styles.posts} aria-label="이슈 게시물">
-            <h3 className={`tag-keyword ${styles.postsTitle}`}>Contents</h3>
+            <h3 className={styles.postsTitle}>Contents</h3>
             <ol className={styles.postList}>
               {posts.map((post) => (
                 <li key={post.id} className={styles.postItem}>
@@ -66,13 +66,11 @@ export function JournalCritView({ issue, posts, otherIssues = [] }) {
                     href={getPostPath(post, { issueNumber: issue.issueNumber })}
                     className={`${styles.postLink}`}
                   >
-                    {/* <hr className={styles.postSeparator} /> */}
-                    <span className={`${styles.title} thumb-title`}>
+                    <span className={styles.postTitle}>
                       {post.title}
                     </span>
-                    {/* <hr className={styles.postSeparator} /> */}
                     {formatAuthorNames(post) ? (
-                      <span className={`${styles.author} p`}>
+                      <span className={styles.author}>
                         {formatAuthorNames(post)}
                       </span>
                     ) : null}
@@ -86,7 +84,7 @@ export function JournalCritView({ issue, posts, otherIssues = [] }) {
 
       {otherIssues.length ? (
         <aside className={styles.aside} aria-label="다른 이슈">
-          <h3 className={`menu-en ${styles.asideHeading}`}>Other Issues</h3>
+          <h3 className={styles.asideHeading}>Other Issues</h3>
           <ol className={styles.asideList}>
             {otherIssues.map((otherIssue) => (
               <li key={otherIssue.id} className={styles.asideItem}>
@@ -95,12 +93,12 @@ export function JournalCritView({ issue, posts, otherIssues = [] }) {
                   className={styles.asideLink}
                 >
                   {otherIssue.issueNumber ? (
-                    <span className={`${styles.asideIssueNumber} tag-keyword`}>
+                    <span className={styles.asideIssueNumber}>
                       Issue {otherIssue.issueNumber}
                     </span>
                   ) : null}
                   {otherIssue.title ? (
-                    <span className={`${styles.asideIssueTitle} thumb-title`}>
+                    <span className={styles.asideIssueTitle}>
                       {otherIssue.title}
                     </span>
                   ) : null}

@@ -12,7 +12,7 @@
   --menu-en-weight: 600;
   --menu-en-style: semi-bold;
   --menu-en-size: 24px;
-  --menu-en-line-height: 24px;
+  --menu-en-line-height: 29px;
   --menu-en-letter-spacing: 0.02em;
 
   --menu-kr-weight: 700;
@@ -104,8 +104,8 @@
 
   --mobile-title-1-weight: 600;
   --mobile-title-1-style: semi-bold;
-  --mobile-title-1-size: 40px;
-  --mobile-title-1-line-height: 48px;
+  --mobile-title-1-size: 34px;
+  --mobile-title-1-line-height: 42px;
   --mobile-title-1-letter-spacing: 0.01em;
 
   --mobile-new-p-kr-weight: 400;
@@ -131,6 +131,114 @@
   --mobile-new-p-en-serif-size: 15.25px;
   --mobile-new-p-en-serif-line-height: 22px;
   --mobile-new-p-en-serif-letter-spacing: 0.015em;
+
+  --title-h1-1201-weight: 600;
+  --title-h1-1201-style: semi-bold;
+  --title-h1-1201-size: 57px;
+  --title-h1-1201-line-height: 68px;
+  --title-h1-1201-letter-spacing: 0.01em;
+
+  --title-section-1201-weight: 600;
+  --title-section-1201-style: semi-bold;
+  --title-section-1201-size: 57px;
+  --title-section-1201-line-height: 57px;
+  --title-section-1201-letter-spacing: 0.01em;
+
+  --title-lead-1201-weight: 600;
+  --title-lead-1201-style: semi-bold;
+  --title-lead-1201-size: 24px;
+  --title-lead-1201-line-height: 37px;
+  --title-lead-1201-letter-spacing: 0.02em;
+
+  --thumb-title-1201-weight: 600;
+  --thumb-title-1201-style: semi-bold;
+  --thumb-title-1201-size: 28.5px;
+  --thumb-title-1201-line-height: 40px;
+  --thumb-title-1201-letter-spacing: 0;
+
+  --body-19-5-1201-weight: 400;
+  --body-19-5-1201-style: regular;
+  --body-19-5-1201-size: 19.5px;
+  --body-19-5-1201-line-height: 32px;
+  --body-19-5-1201-letter-spacing: 0.02em;
+
+  --body-19-5-bold-1201-weight: 700;
+  --body-19-5-bold-1201-style: bold;
+  --body-19-5-bold-1201-size: 19.5px;
+  --body-19-5-bold-1201-line-height: 32px;
+  --body-19-5-bold-1201-letter-spacing: 0.02em;
+
+  --body-17-5-1201-weight: 400;
+  --body-17-5-1201-style: regular;
+  --body-17-5-1201-size: 17.5px;
+  --body-17-5-1201-line-height: 29px;
+  --body-17-5-1201-letter-spacing: 0.02em;
+
+  --caption-1201-weight: 400;
+  --caption-1201-style: regular;
+  --caption-1201-size: 15.5px;
+  --caption-1201-line-height: 22px;
+  --caption-1201-letter-spacing: 0.03em;
+
+  --tag-keyword-1201-weight: 500;
+  --tag-keyword-1201-style: normal;
+  --tag-keyword-1201-size: 17.5px;
+  --tag-keyword-1201-line-height: 18px;
+  --tag-keyword-1201-letter-spacing: 0.02em;
+
+  --menu-en-1201-weight: 600;
+  --menu-en-1201-style: semi-bold;
+  --menu-en-1201-size: 26.5px;
+  --menu-en-1201-line-height: 32px;
+  --menu-en-1201-letter-spacing: 0.02em;
+
+  --index-1201-weight: 600;
+  --index-1201-style: semi-bold;
+  --index-1201-size: 26.5px;
+  --index-1201-line-height: 26px;
+  --index-1201-letter-spacing: 0.02em;
+
+  --tag-row-1201-weight: 500;
+  --tag-row-1201-style: medium;
+  --tag-row-1201-size: 28.5px;
+  --tag-row-1201-line-height: 40px;
+  --tag-row-1201-letter-spacing: 0;
+
+  --body-en-1201-weight: 400;
+  --body-en-1201-style: regular;
+  --body-en-1201-size: 19.5px;
+  --body-en-1201-line-height: 26px;
+  --body-en-1201-letter-spacing: 0.02em;
+
+  --body-en-bold-1201-weight: 700;
+  --body-en-bold-1201-style: bold;
+  --body-en-bold-1201-size: 19.5px;
+  --body-en-bold-1201-line-height: 26px;
+  --body-en-bold-1201-letter-spacing: 0.02em;
+
+  --body-en-serif-1201-weight: 400;
+  --body-en-serif-1201-style: regular;
+  --body-en-serif-1201-size: 18.5px;
+  --body-en-serif-1201-line-height: 28px;
+  --body-en-serif-1201-letter-spacing: 0.02em;
+
+  --body-en-serif-bold-1201-weight: 700;
+  --body-en-serif-bold-1201-style: bold;
+  --body-en-serif-bold-1201-size: 18.5px;
+  --body-en-serif-bold-1201-line-height: 28px;
+  --body-en-serif-bold-1201-letter-spacing: 0.02em;
+
+  --mobile-body-16-weight: 400;
+  --mobile-body-16-style: regular;
+  --mobile-body-16-size: 16px;
+  --mobile-body-16-line-height: 26px;
+  --mobile-body-16-letter-spacing: 0.04em;
+
+  --mobile-body-16-bold-weight: 700;
+  --mobile-body-16-bold-style: bold;
+  --mobile-body-16-bold-size: 16px;
+  --mobile-body-16-bold-line-height: 26px;
+  --mobile-body-16-bold-letter-spacing: 0.04em;
 }
 
 /* Tablet (480px ~ 1020px): desktop typography applies until overrides are added */

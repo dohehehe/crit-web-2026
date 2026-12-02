@@ -12,19 +12,12 @@
 
 .root>*:first-child {
   margin-top: 0;
-
 }
 
 .root :global(#editorjs),
 .root :global(#post-editor-ko),
 .root :global(#post-editor-en) {
   padding: 20px 40px 20px 70px;
-}
-
-@media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
-  .root a:hover {
-    color: var(--crit-orange);
-  }
 }
 
 .root :global(.ce-toolbar) {
@@ -48,7 +41,7 @@
 .root h3,
 .root :global(h3.ce-header) {
   margin-bottom: -35px;
-  margin-top: 0px;
+  margin-top: 0;
   font-weight: 700;
   font-size: 17.5px;
   line-height: 29px;
@@ -75,18 +68,18 @@
 .root[data-locale="ko"] :global(blockquote) {
   margin: 0;
   word-break: keep-all;
-  font-weight: var(--p-new-weight);
-  font-style: var(--p-new-style);
-  font-size: var(--p-new-size);
-  line-height: var(--p-new-line-height);
-  letter-spacing: var(--p-new-letter-spacing);
+  font-weight: var(--body-19-5-1201-weight);
+  font-style: var(--body-19-5-1201-style);
+  font-size: var(--body-19-5-1201-size);
+  line-height: var(--body-19-5-1201-line-height);
+  letter-spacing: var(--body-19-5-1201-letter-spacing);
 
   &:global(b) {
-    font-weight: var(--p-new-bold-weight);
-    font-style: var(--p-new-bold-style);
-    font-size: var(--p-new-bold-size);
-    line-height: var(--p-new-bold-line-height);
-    letter-spacing: var(--p-new-bold-letter-spacing);
+    font-weight: var(--body-19-5-bold-1201-weight);
+    font-style: var(--body-19-5-bold-1201-style);
+    font-size: var(--body-19-5-bold-1201-size);
+    line-height: var(--body-19-5-bold-1201-line-height);
+    letter-spacing: var(--body-19-5-bold-1201-letter-spacing);
   }
 }
 
@@ -106,9 +99,6 @@
     font-weight: 700;
     font-style: bold;
   }
-
-  &:global(.image-gallery__item-caption),
-  &:global(.image-gallery__caption) {}
 }
 
 .root[data-locale="en"] :global(figcaption) {
@@ -133,9 +123,6 @@
   line-height: var(--new-p-en-serif-line-height);
   letter-spacing: var(--new-p-en-serif-letter-spacing);
 }
-
-
-
 
 .root :global(.ce-header),
 .root :global(.cdx-quote),
@@ -370,12 +357,6 @@
   text-decoration: none;
 }
 
-@media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
-  .root .footnoteBacklink:hover {
-    text-decoration: underline;
-  }
-}
-
 .root :global(.footnote-ref),
 .root :global(sup[data-tune="footnotes"]) {
   font-size: 12px;
@@ -393,14 +374,6 @@
   scroll-margin-top: 80px;
 }
 
-@media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
-  .root :global(.footnote-ref a:hover),
-  .root :global(sup[data-tune="footnotes"] a:hover) {
-    text-decoration: none;
-    color: var(--crit-orange);
-  }
-}
-
 .root :global(.cdx-underline) {
   text-decoration: underline;
   text-decoration-color: var(--crit-orange);
@@ -413,8 +386,6 @@
   color: var(--crit-orange);
   background: none;
 }
-
-
 
 .root :global(i),
 .root :global(em) {
@@ -473,15 +444,29 @@
   color: var(--gray-65);
 }
 
-@media (max-width: var(--breakpoint-mobile)) {
+@media (width > var(--breakpoint-mobile)) {
+  .root a:hover {
+    color: var(--crit-orange);
+  }
 
+  .root .footnoteBacklink:hover {
+    text-decoration: underline;
+  }
+
+  .root :global(.footnote-ref a:hover),
+  .root :global(sup[data-tune="footnotes"] a:hover) {
+    text-decoration: none;
+    color: var(--crit-orange);
+  }
+}
+
+@media (width <=var(--breakpoint-mobile)) {
   .root {
     gap: 30px;
   }
 
   .quote,
   .root :global(.cdx-quote) {
-    margin: 0;
     padding: 0 8px 0 32px;
   }
 
@@ -492,20 +477,17 @@
 
   .root h3,
   .root :global(h3.ce-header) {
-    margin-top: 0px;
     margin-bottom: -30px;
-    font-weight: 700;
     font-size: 16px;
     line-height: 24px;
-    letter-spacing: 4%;
+  }
+
+  .root[data-locale="en"] h3 {
+    line-height: 22px;
+    letter-spacing: 3%;
   }
 
   .imagePortrait {
-    width: 100%;
-    margin: 0;
-  }
-
-  .imageStretched {
     width: 100%;
     margin: 0;
   }
@@ -514,20 +496,18 @@
   .root[data-locale="ko"] :global(.ce-paragraph),
   .root[data-locale="ko"] :global(.cdx-quote__text),
   .root[data-locale="ko"] :global(blockquote) {
-    margin: 0;
-    word-break: keep-all;
-    font-weight: var(--p-new-weight);
-    font-style: var(--p-new-style);
-    font-size: var(--p-size);
-    line-height: var(--p-line-height);
-    letter-spacing: var(--p-letter-spacing);
+    font-weight: var(--mobile-body-16-weight);
+    font-style: var(--mobile-body-16-style);
+    font-size: var(--mobile-body-16-size);
+    line-height: var(--mobile-body-16-line-height);
+    letter-spacing: var(--mobile-body-16-letter-spacing);
 
     &:global(b) {
-      font-weight: var(--p-new-bold-weight);
-      font-style: var(--p-new-bold-style);
-      font-size: var(--p-bold-size);
-      line-height: var(--p-bold-line-height);
-      letter-spacing: var(--p-bold-letter-spacing);
+      font-weight: var(--mobile-body-16-bold-weight);
+      font-style: var(--mobile-body-16-bold-style);
+      font-size: var(--mobile-body-16-bold-size);
+      line-height: var(--mobile-body-16-bold-line-height);
+      letter-spacing: var(--mobile-body-16-bold-letter-spacing);
     }
   }
 
@@ -535,23 +515,11 @@
   .root[data-locale="en"] :global(.ce-paragraph),
   .root[data-locale="en"] :global(.cdx-quote__text),
   .root[data-locale="en"] :global(blockquote) {
-    margin: 0;
-    word-break: keep-all;
     font-weight: var(--mobile-new-p-en-weight);
     font-style: var(--mobile-new-p-en-style);
     font-size: var(--mobile-new-p-en-size);
     line-height: var(--mobile-new-p-en-line-height);
     letter-spacing: var(--mobile-new-p-en-letter-spacing);
-
-    &:global(b) {
-      font-weight: 700;
-      font-style: bold;
-    }
-  }
-
-  .root[data-locale="en"] h3 {
-    line-height: 22px;
-    letter-spacing: 3%;
   }
 
   .root[data-locale="ko"] :global([style*="Noto Serif KR"]) {
@@ -569,7 +537,4 @@
     line-height: var(--mobile-new-p-en-serif-line-height);
     letter-spacing: var(--mobile-new-p-en-serif-letter-spacing);
   }
-
-
-
 }
