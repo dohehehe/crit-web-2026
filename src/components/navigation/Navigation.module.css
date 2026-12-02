@@ -80,9 +80,7 @@
     display: none;
   }
 
-  .header:has(.logoLinkDetailHidden) .navContainer {
-    padding: 0px 0 12px;
-  }
+
 }
 
 .logoJournal {
@@ -154,6 +152,10 @@
   .header:has(.navContainer.open) {
     top: 0;
     padding-top: 16px;
+  }
+
+  .header:has(.logoLinkDetailHidden) .navContainer {
+    padding: 0px 0 12px;
   }
 
   .navContainer {
@@ -312,6 +314,8 @@
     padding: 10px;
     overflow-y: hidden;
     overscroll-behavior: none;
+    margin-bottom: 0;
+    right: unset;
   }
 
   .headerChannel .navContainer.open {

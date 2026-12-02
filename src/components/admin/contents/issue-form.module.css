@@ -121,6 +121,7 @@
   color: var(--black);
   cursor: pointer;
   font: inherit;
+  text-decoration: none;
 }
 
 .coverButton:hover:not(:disabled) {
