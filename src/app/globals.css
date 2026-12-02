@@ -7,6 +7,7 @@
   --white: rgba(255, 255, 255, 1);
   --black: rgba(0, 0, 0, 1);
   --gray-65: rgba(166, 166, 166, 1);
+  --gray-60: rgba(153, 153, 153, 1);
 
   /* Typography — desktop (> 1020px) */
   --menu-en-weight: 600;
@@ -90,7 +91,7 @@
   --footer-line-height: 20px;
   --footer-letter-spacing: 0;
 
-  --caption-weight: 500;
+  --caption-weight: 400;
   --caption-style: normal;
   --caption-size: 14px;
   --caption-line-height: 20px;
@@ -239,6 +240,36 @@
   --mobile-body-16-bold-size: 16px;
   --mobile-body-16-bold-line-height: 26px;
   --mobile-body-16-bold-letter-spacing: 0.04em;
+
+  --mobile-body-en-weight: 400;
+  --mobile-body-en-style: regular;
+  --mobile-body-en-size: 16px;
+  --mobile-body-en-line-height: 21px;
+  --mobile-body-en-letter-spacing: 0.03em;
+
+  --mobile-body-en-bold-weight: 700;
+  --mobile-body-en-bold-style: bold;
+  --mobile-body-en-bold-size: 16px;
+  --mobile-body-en-bold-line-height: 22px;
+  --mobile-body-en-bold-letter-spacing: 0.03em;
+
+  --mobile-caption-en-weight: 400;
+  --mobile-caption-en-style: regular;
+  --mobile-caption-en-size: 14px;
+  --mobile-caption-en-line-height: 18px;
+  --mobile-caption-en-letter-spacing: 0;
+
+  --body-kr-serif-1201-weight: 400;
+  --body-kr-serif-1201-style: regular;
+  --body-kr-serif-1201-size: 18px;
+  --body-kr-serif-1201-line-height: 32px;
+  --body-kr-serif-1201-letter-spacing: 0.02em;
+
+  --body-kr-serif-bold-1201-weight: 700;
+  --body-kr-serif-bold-1201-style: bold;
+  --body-kr-serif-bold-1201-size: 18px;
+  --body-kr-serif-bold-1201-line-height: 32px;
+  --body-kr-serif-bold-1201-letter-spacing: 0.02em;
 }
 
 /* Tablet (480px ~ 1020px): desktop typography applies until overrides are added */

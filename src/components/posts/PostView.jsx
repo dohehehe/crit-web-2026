@@ -16,6 +16,7 @@ import {
 } from "@/lib/posts/formatAuthorNames";
 import { getAuthorPath } from "@/lib/routes/authors";
 import { IssuePdfLink } from "@/components/issues/IssuePdfLink";
+import { formatPostDate } from "@/lib/posts/formatPostDate";
 import { getPostPath } from "@/lib/routes/posts";
 import styles from "./PostView.module.css";
 
@@ -217,7 +218,7 @@ export function PostView({ post, issue, issuePosts = [], banner = null }) {
             <div className={styles.langueSwitch}>
               <button
                 type="button"
-                className={`${styles.langueSwitchButton}${activeLocale === "ko"
+                className={`${styles.langueSwitchButtonKo}${activeLocale === "ko"
                   ? ` ${styles.langueSwitchButtonActive}`
                   : ""
                   }`}
@@ -228,7 +229,7 @@ export function PostView({ post, issue, issuePosts = [], banner = null }) {
               </button>
               <button
                 type="button"
-                className={`${styles.langueSwitchButton}${activeLocale === "en"
+                className={`${styles.langueSwitchButtonEn}${activeLocale === "en"
                   ? ` ${styles.langueSwitchButtonActive}`
                   : ""
                   }`}
@@ -240,20 +241,20 @@ export function PostView({ post, issue, issuePosts = [], banner = null }) {
             </div>
           ) : null}
           {title ? (
-            <h1 className={`title-1 ${styles.title}`}>{title}</h1>
+            <h1 className={styles.title}>{title}</h1>
           ) : null}
           {subtitle ? (
-            <h2 className={`thumb-title ${styles.subtitle}`}>{subtitle}</h2>
+            <h2 className={styles.subtitle}>{subtitle}</h2>
           ) : null}
           <div className={styles.infoContainer}>
             <PostAuthorNames
               post={post}
               locale={activeLocale}
-              className={`tag-keyword black ${styles.author}`}
+              className={styles.author}
             />
             {post.date ? (
-              <p className={`tag-keyword gray-65 ${styles.date}`}>
-                {post.date}
+              <p className={styles.date}>
+                {formatPostDate(post.date)}
               </p>
             ) : null}
           </div>
@@ -277,6 +278,24 @@ export function PostView({ post, issue, issuePosts = [], banner = null }) {
           </div>
         ) : null}
 
+        {authors.length > 0 ? (
+          <div className={styles.asideItem}>
+            <div className={`${styles.asideTitle} menu-en`}>
+              {authors.length > 1 ? "Authors" : "Author"}
+            </div>
+            <AuthorAside authors={authors} locale={activeLocale} />
+          </div>
+        ) : null}
+
+        {contributors.length > 0 ? (
+          <div className={styles.asideItem}>
+            <div className={`${styles.asideTitle} menu-en`}>
+              {contributors.length > 1 ? "Contributors" : "Contributor"}
+            </div>
+            <AuthorAside authors={contributors} locale={activeLocale} />
+          </div>
+        ) : null}
+
         {hasTags ? (
           <div className={`${styles.asideItem} menu-en`}>
             <div className={`${styles.asideTitle} menu-en`}>Tag</div>
@@ -297,24 +316,6 @@ export function PostView({ post, issue, issuePosts = [], banner = null }) {
                 </li>
               ))}
             </ul>
-          </div>
-        ) : null}
-
-        {authors.length > 0 ? (
-          <div className={styles.asideItem}>
-            <div className={`${styles.asideTitle} menu-en`}>
-              {authors.length > 1 ? "Authors" : "Author"}
-            </div>
-            <AuthorAside authors={authors} locale={activeLocale} />
-          </div>
-        ) : null}
-
-        {contributors.length > 0 ? (
-          <div className={styles.asideItem}>
-            <div className={`${styles.asideTitle} menu-en`}>
-              {contributors.length > 1 ? "Contributors" : "Contributor"}
-            </div>
-            <AuthorAside authors={contributors} locale={activeLocale} />
           </div>
         ) : null}
 
