@@ -3,7 +3,7 @@
 .root {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 32px;
 }
 
 .rootCompact {
@@ -67,11 +67,11 @@
 .paragraph {
   margin: 0;
   word-break: keep-all;
-  font-weight: var(--p-new-weight);
-  font-style: var(--p-new-style);
-  font-size: var(--p-new-size);
-  line-height: var(--p-new-line-height);
-  letter-spacing: var(--p-new-letter-spacing);
+  font-weight: var(--body-19-5-1201-weight);
+  font-style: var(--body-19-5-1201-style);
+  font-size: var(--body-19-5-1201-size);
+  line-height: var(--body-19-5-1201-line-height);
+  letter-spacing: var(--body-19-5-1201-letter-spacing);
 }
 
 .root :global(.ce-paragraph),
@@ -333,6 +333,7 @@
 }
 
 @media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
+
   .root :global(.footnote-ref a:hover),
   .root :global(sup[data-tune="footnotes"] a:hover) {
     text-decoration: underline;
@@ -414,6 +415,10 @@
 
 @media (max-width: var(--breakpoint-mobile)) {
 
+  .root {
+    gap: 26px;
+  }
+
   .quote,
   .root :global(.cdx-quote) {
     margin: 0;
@@ -430,12 +435,11 @@
   }
 
   .paragraph {
-    font-family: Pretendard;
-    font-weight: var(--p-new-weight);
-    font-style: var(--p-new-style);
-    font-size: var(--p-new-size);
-    line-height: var(--p-new-line-height);
-    letter-spacing: var(--p-new-letter-spacing);
+    font-weight: var(--mobile-body-16-weight);
+    font-style: var(--mobile-body-16-style);
+    font-size: var(--mobile-body-16-size);
+    line-height: var(--mobile-body-16-line-height);
+    letter-spacing: var(--mobile-body-16-letter-spacing);
   }
 
   .imagePortrait {
