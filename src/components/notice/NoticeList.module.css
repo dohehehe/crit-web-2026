@@ -153,14 +153,11 @@
 
   .title {
     white-space: normal;
-    font-family: Pretendard;
-    font-weight: 700;
-    font-style: Bold;
-    font-size: 22px;
-    leading-trim: NONE;
-    line-height: 29px;
-    letter-spacing: 0%;
-    text-transform: capitalize;
+    font-weight: var(--menu-kr-weight);
+    font-style: var(--menu-kr-style);
+    font-size: var(--menu-kr-size);
+    line-height: var(--menu-kr-line-height);
+    letter-spacing: var(--menu-kr-letter-spacing);
   }
 
   .body {

@@ -1,3 +1,5 @@
+import { isFixedHeadingElement } from "@/lib/editorjs/normalizeHeadingHtml";
+
 const BOLD_ICON =
   '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M9 12L9 7.1C9 7.04477 9.04477 7 9.1 7H10.4C11.5 7 14 7.1 14 9.5C14 9.5 14 12 11 12M9 12V16.8C9 16.9105 9.08954 17 9.2 17H12.5C14 17 15 16 15 14.5C15 11.7046 11 12 11 12M9 12H11"/></svg>';
 
@@ -174,7 +176,7 @@ export class BoldInlineTool {
           ? selection.getRangeAt(0)
           : null;
 
-    if (!current || current.collapsed) {
+    if (!current || current.collapsed || isFixedHeadingElement(current.startContainer)) {
       return;
     }
 
@@ -189,6 +191,12 @@ export class BoldInlineTool {
   checkState() {
     const selection = window.getSelection();
     const range = selection?.rangeCount ? selection.getRangeAt(0) : null;
+
+    if (isFixedHeadingElement(range?.startContainer)) {
+      this.button?.classList.remove("ce-inline-tool--active");
+      return false;
+    }
+
     const active = Boolean(range && !range.collapsed && entirelyBold(range));
 
     this.button?.classList.toggle("ce-inline-tool--active", active);
@@ -198,4 +206,32 @@ export class BoldInlineTool {
   get shortcut() {
     return "CMD+B";
   }
+}
+
+export function attachHeadingBoldGuard(holder) {
+  const onKeyDown = (event) => {
+    if (event.key.toLowerCase() !== "b" || event.altKey || event.shiftKey) {
+      return;
+    }
+
+    if (!(event.metaKey || event.ctrlKey)) {
+      return;
+    }
+
+    const selection = holder.ownerDocument.getSelection();
+    const anchor = selection?.anchorNode;
+
+    if (!isFixedHeadingElement(anchor)) {
+      return;
+    }
+
+    event.preventDefault();
+    event.stopPropagation();
+  };
+
+  holder.addEventListener("keydown", onKeyDown, true);
+
+  return () => {
+    holder.removeEventListener("keydown", onKeyDown, true);
+  };
 }

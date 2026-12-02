@@ -28,7 +28,7 @@ export function GallerySlider({ slides, blockCaptionHtml }) {
                   />
                   {itemCaptionHtml ? (
                     <figcaption
-                      className={`caption ${styles.galleryItemCaption}`}
+                      className={styles.galleryItemCaption}
                       dangerouslySetInnerHTML={{ __html: itemCaptionHtml }}
                     />
                   ) : null}
@@ -41,7 +41,7 @@ export function GallerySlider({ slides, blockCaptionHtml }) {
 
       {blockCaptionHtml ? (
         <figcaption
-          className={`caption ${styles.galleryCaption}`}
+          className={styles.galleryCaption}
           dangerouslySetInnerHTML={{ __html: blockCaptionHtml }}
         />
       ) : null}

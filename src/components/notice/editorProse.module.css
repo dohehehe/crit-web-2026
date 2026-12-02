@@ -333,6 +333,7 @@
 }
 
 @media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
+
   .root :global(.footnote-ref a:hover),
   .root :global(sup[data-tune="footnotes"] a:hover) {
     text-decoration: underline;
@@ -437,5 +438,13 @@
   .imageStretched {
     width: 100%;
     margin: 0;
+  }
+
+  .paragraph {
+    font-weight: var(--m-body-16-weight);
+    font-style: var(--m-body-16-style);
+    font-size: var(--m-body-16-size);
+    line-height: var(--m-body-16-line-height);
+    letter-spacing: var(--m-body-16-letter-spacing);
   }
 }

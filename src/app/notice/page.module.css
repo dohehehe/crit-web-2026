@@ -15,6 +15,6 @@
 
 @media (max-width: var(--breakpoint-mobile)) {
   .main {
-    padding: 24px 10px 0;
+    padding: 10px 10px 0;
   }
 }

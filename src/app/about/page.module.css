@@ -8,34 +8,34 @@
 
 .article {
   display: flex;
-  gap: 36px;
-  padding: 60px 0 80px;
+  gap: 40px;
+  padding: 66px 0 88px;
 }
 
 .contents {
   flex-grow: 1;
-  max-width: 800px;
+  max-width: 900px;
   margin: 0 auto;
 }
 
 .contentContainer {
   display: flex;
-  gap: 36px;
+  gap: 40px;
   padding-top: 12px;
   border-top: 1px solid var(--black);
 }
 
 .aside,
 .asideSpacer {
-  width: 260px;
+  width: 206px;
   flex-shrink: 0;
 }
 
 @media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
   .contentContainer {
     display: grid;
-    grid-template-columns: 260px minmax(0, 1fr);
-    column-gap: 36px;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 40px;
     row-gap: 0;
     padding-top: 0;
     border-top: 0;
@@ -50,7 +50,7 @@
     align-self: start;
     height: 1px;
     border-top: 1px solid var(--black);
-    margin-bottom: 13px;
+    margin-bottom: 12px;
     /* background:
       linear-gradient(var(--black), var(--black)) top / 100% 1px no-repeat,
       var(--white); */
@@ -58,6 +58,7 @@
   }
 
   .aside {
+    width: max-content;
     position: sticky;
     top: calc(var(--about-sticky-top, 60px) + 13px);
     align-self: start;
@@ -75,11 +76,12 @@
   gap: 4px;
   margin: 0;
   padding: 0;
+  font-weight: var(--index-1201-weight);
+  font-style: var(--index-1201-style);
+  font-size: var(--index-1201-size);
+  line-height: var(--index-1201-line-height);
+  letter-spacing: var(--index-1201-letter-spacing);
   list-style: none;
-  font-size: 24px;
-  line-height: 24px;
-  letter-spacing: 2%;
-  font-weight: 600;
 }
 
 .asideLink {
@@ -89,27 +91,28 @@
 
 .contentArticle {
   flex-grow: 1;
-  max-width: 800px;
+  max-width: 900px;
   display: flex;
   flex-direction: column;
-  gap: 72px;
+  gap: 80px;
   margin: 0 auto;
 }
 
 .section {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 36px;
   scroll-margin-top: 96px;
   padding-bottom: 14px;
 }
 
 .sectionTitle {
   margin: 0;
-  font-size: 52px;
-  line-height: 52px;
-  letter-spacing: 1%;
-  font-weight: 600;
+  font-weight: var(--title-section-1201-weight);
+  font-style: var(--title-section-1201-style);
+  font-size: var(--title-section-1201-size);
+  line-height: var(--title-section-1201-line-height);
+  letter-spacing: var(--title-section-1201-letter-spacing);
   word-break: break-all;
 }
 
@@ -128,7 +131,7 @@
 .editorList {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 32px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -137,20 +140,17 @@
 .editor {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .editorName {
   margin: 0;
   word-break: keep-all;
-  font-family: Pretendard;
-  font-weight: 500;
-  font-style: Medium;
-  font-size: 26px;
-  leading-trim: NONE;
-  line-height: 26px;
-  letter-spacing: 0%;
-  text-transform: capitalize;
+  font-weight: var(--tag-row-1201-weight);
+  font-style: var(--tag-row-1201-style);
+  font-size: var(--tag-row-1201-size);
+  line-height: var(--tag-row-1201-line-height);
+  letter-spacing: var(--tag-row-1201-letter-spacing);
 
 }
 
@@ -162,28 +162,25 @@
 .authors {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 36px;
   scroll-margin-top: 96px;
 }
 
 .authorList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .authorLink {
-  font-family: Pretendard;
-  font-weight: 500;
-  font-style: Medium;
-  font-size: 26px;
-  leading-trim: NONE;
-  line-height: 36px;
-  letter-spacing: 0%;
-  text-transform: capitalize;
+  font-weight: var(--tag-row-1201-weight);
+  font-style: var(--tag-row-1201-style);
+  font-size: var(--tag-row-1201-size);
+  line-height: var(--tag-row-1201-line-height);
+  letter-spacing: var(--tag-row-1201-letter-spacing);
 }
 
 @media (max-width: var(--breakpoint-tablet)) {
@@ -200,13 +197,16 @@
 
 @media (max-width: var(--breakpoint-mobile)) {
   .main {
-    padding: 40px 10px 0;
+    padding: 40px 10px 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
 
   .article {
     flex-direction: column;
     padding-top: 40px;
-    padding-bottom: 40px;
+    padding-bottom: 24px;
   }
 
   .contents {
@@ -270,22 +270,22 @@
   }
 
   .editor {
-    gap: 14px;
+    gap: 8px;
   }
 
   .editorName {
     font-family: Pretendard;
     font-weight: 500;
     font-style: Medium;
-    font-size: 26px;
-    leading-trim: NONE;
-    line-height: 26px;
+    font-size: 22px;
+    line-height: 24px;
     letter-spacing: 0%;
     text-transform: capitalize;
   }
 
   .authorList {
     gap: 12px;
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .authorLink {
