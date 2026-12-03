@@ -67,6 +67,17 @@
   color: var(--black);
 }
 
+.coverCaptionLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.coverCaptionLink:hover,
+.coverCaptionLink:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 35%;
+}
+
 .coverImage {
   display: block;
   width: 100%;

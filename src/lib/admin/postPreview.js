@@ -134,6 +134,7 @@ export function buildIssuePreviewRecord({
   issueId,
   posts = [],
   otherIssues = [],
+  coverAuthorId = "",
 }) {
   return {
     version: 1,
@@ -143,6 +144,7 @@ export function buildIssuePreviewRecord({
     issueNumber: form.issue_number,
     coverImg: form.cover_img,
     coverCaptionKr: form.cover_caption_kr ?? "",
+    coverAuthorId: coverAuthorId ?? "",
     fileUrl: form.file_url,
     contents,
     posts,
@@ -162,6 +164,7 @@ export function mapIssuePreviewRecordToJournalView(record) {
       issueNumber: record.issueNumber ?? "",
       coverImg: record.coverImg ?? "",
       coverCaptionKr: record.coverCaptionKr ?? "",
+      coverAuthorId: record.coverAuthorId ?? "",
       fileUrl: record.fileUrl ?? "",
       contents: record.contents ?? null,
     },

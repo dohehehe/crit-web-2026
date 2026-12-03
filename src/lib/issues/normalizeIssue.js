@@ -26,6 +26,7 @@ export function normalizeIssue(issue) {
     issueNumber: issue.issue_number ?? "",
     coverImg: cover.url,
     coverCaptionKr: cover.captionKr,
+    coverAuthorId: cover.authorId,
     contents: issue.description ?? null,
     fileUrl: issue.file_url ?? "",
   };

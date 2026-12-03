@@ -3,6 +3,7 @@ import Link from "next/link";
 import { EditorContent } from "@/components/editor/EditorContent";
 import { PreparingMessage } from "@/components/status/StatusMessage";
 import { formatAuthorNames } from "@/lib/posts/formatAuthorNames";
+import { getAuthorPath } from "@/lib/routes/authors";
 import { getJournalCritIssuePath } from "@/lib/routes/journalCrit";
 import { IssuePdfLink } from "@/components/issues/IssuePdfLink";
 import { getPostPath } from "@/lib/routes/posts";
@@ -16,6 +17,7 @@ export function JournalCritView({ issue, posts, otherIssues = [] }) {
 
   const orderedPosts = posts?.length ? sortPostsBySortOrder(posts) : [];
   const coverCaption = issue.coverCaptionKr?.trim() ?? "";
+  const coverAuthorId = issue.coverAuthorId?.trim() ?? "";
 
   return (
     <>
@@ -45,7 +47,16 @@ export function JournalCritView({ issue, posts, otherIssues = [] }) {
               />
               {coverCaption ? (
                 <figcaption className={`caption ${styles.coverCaption}`}>
-                  {coverCaption}
+                  {coverAuthorId ? (
+                    <Link
+                      href={getAuthorPath(coverAuthorId)}
+                      className={styles.coverCaptionLink}
+                    >
+                      {coverCaption}
+                    </Link>
+                  ) : (
+                    coverCaption
+                  )}
                 </figcaption>
               ) : null}
             </figure>

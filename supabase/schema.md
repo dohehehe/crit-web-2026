@@ -70,7 +70,7 @@
 
 | Column | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `cover_img` | jsonb | no |  | `{ url, caption_kr }` |
+| `cover_img` | jsonb | no |  | `{ url, caption_kr, author_id }` |
 | `created_at` | timestamp with time zone | yes | now() |  |
 | `description` | jsonb | no |  |  |
 | `file_url` | text | no |  |  |
