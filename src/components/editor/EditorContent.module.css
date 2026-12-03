@@ -57,11 +57,11 @@
   white-space: pre-line;
   word-break: normal;
   overflow-wrap: anywhere;
-  font-weight: var(--caption-1201-weight) !important;
-  font-style: var(--caption-1201-style) !important;
-  font-size: var(--caption-1201-size) !important;
-  line-height: var(--caption-1201-line-height) !important;
-  letter-spacing: var(--caption-1201-letter-spacing) !important;
+  font-weight: var(--caption-1201-weight);
+  font-style: var(--caption-1201-style);
+  font-size: var(--caption-1201-size);
+  line-height: var(--caption-1201-line-height);
+  letter-spacing: var(--caption-1201-letter-spacing);
   color: var(--black);
 }
 
