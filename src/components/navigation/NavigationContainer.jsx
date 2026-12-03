@@ -33,12 +33,6 @@ export function NavigationContainer({
     let lockedPath = "";
     let locked = false;
 
-    const visibleHeight = (rect, viewportHeight) => {
-      const start = Math.max(rect.top, 0);
-      const end = Math.min(rect.bottom, viewportHeight);
-      return Math.max(0, end - start);
-    };
-
     let placing = false;
 
     const placeNav = () => {
@@ -48,33 +42,72 @@ export function NavigationContainer({
 
       placing = true;
 
+      const header = nav.closest("header");
       const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
 
-      nav.style.bottom = "auto";
+      if (header) {
+        header.style.position = "fixed";
+        header.style.left = "0px";
+        header.style.right = "0px";
+        header.style.bottom = "auto";
+        header.style.width = "100%";
+        header.style.margin = "0px";
+        header.style.padding = "0px";
+        header.style.zIndex = "200";
+        header.style.top = "0px";
+        header.style.height = `${viewportHeight}px`;
+
+        let offset = header.getBoundingClientRect().top;
+
+        if (Math.abs(offset) > 0.5) {
+          header.style.top = `${-offset}px`;
+          offset = header.getBoundingClientRect().top;
+
+          if (Math.abs(offset) > 0.5) {
+            header.style.top = `${(parseFloat(header.style.top) || 0) - offset}px`;
+          }
+        }
+      }
+
+      nav.style.position = "absolute";
       nav.style.top = "0px";
-      nav.style.height = "100svh";
-      const topAnchored = nav.getBoundingClientRect();
-
-      nav.style.top = "auto";
+      nav.style.right = "0px";
       nav.style.bottom = "0px";
-      const bottomAnchored = nav.getBoundingClientRect();
-      const anchorToBottom = visibleHeight(bottomAnchored, viewportHeight) > visibleHeight(topAnchored, viewportHeight);
-      const top = anchorToBottom ? Math.max(0, bottomAnchored.top - topAnchored.top) : 0;
-
-      nav.style.bottom = "";
-      nav.style.top = `${top}px`;
-      nav.style.height = `${(anchorToBottom ? bottomAnchored : topAnchored).height}px`;
+      nav.style.left = "0px";
+      nav.style.width = "100%";
+      nav.style.height = "100%";
+      nav.style.marginTop = "0px";
       placing = false;
     };
 
     const clearNavFrame = () => {
+      const header = nav?.closest("header");
+
+      if (header) {
+        header.style.position = "";
+        header.style.top = "";
+        header.style.right = "";
+        header.style.bottom = "";
+        header.style.left = "";
+        header.style.width = "";
+        header.style.height = "";
+        header.style.margin = "";
+        header.style.padding = "";
+        header.style.zIndex = "";
+      }
+
       if (!nav) {
         return;
       }
 
+      nav.style.position = "";
       nav.style.top = "";
+      nav.style.right = "";
       nav.style.bottom = "";
+      nav.style.left = "";
+      nav.style.width = "";
       nav.style.height = "";
+      nav.style.marginTop = "";
     };
 
     const lock = () => {
@@ -85,6 +118,11 @@ export function NavigationContainer({
       lockedScrollY = window.scrollY;
       lockedPath = window.location.pathname;
       html.style.overflow = "hidden";
+      body.style.position = "fixed";
+      body.style.top = `-${lockedScrollY}px`;
+      body.style.left = "0px";
+      body.style.right = "0px";
+      body.style.width = "100%";
       body.style.overflow = "hidden";
       body.style.overscrollBehavior = "none";
       locked = true;
@@ -96,6 +134,11 @@ export function NavigationContainer({
       }
 
       html.style.overflow = "";
+      body.style.position = "";
+      body.style.top = "";
+      body.style.left = "";
+      body.style.right = "";
+      body.style.width = "";
       body.style.overflow = "";
       body.style.overscrollBehavior = "";
       const previousScrollBehavior = html.style.scrollBehavior;
