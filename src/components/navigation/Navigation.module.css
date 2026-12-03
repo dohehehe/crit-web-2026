@@ -160,7 +160,7 @@
 
   .navContainer {
     padding: 1.5px 0;
-    margin-bottom: 12px;
+    margin-bottom: 0px;
   }
 
   .navContainer.open {
@@ -305,7 +305,8 @@
     margin-right: 10px; */
   }
 
-  .navContainer {
+  .navContainer,
+  .header:has(.logoLinkDetailHidden) .navContainer {
     position: fixed;
     top: 0;
     right: 0;
