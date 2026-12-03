@@ -342,6 +342,7 @@
 .imageCaption,
 .root :global(.image-tool__caption) {
   display: block;
+  white-space: pre-line;
   font-weight: var(--caption-1201-weight);
   font-style: var(--caption-1201-style);
   font-size: var(--caption-1201-size);

@@ -6,8 +6,16 @@
   color: var(--black);
 }
 
-.wrapper :global(.image-tool__caption) {
+.wrapper :global(.image-tool--caption) {
+  padding-bottom: 0;
+}
+
+.wrapper :global(.image-tool__caption),
+.wrapper :global(.image-gallery__caption),
+.wrapper :global(.image-gallery__item-caption) {
   position: static !important;
+  height: auto;
+  white-space: pre-line;
 }
 
 .loading {

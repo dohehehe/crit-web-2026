@@ -1,3 +1,5 @@
+import { applyExternalLinkAttributes } from "@/lib/editorjs/renderEditorHtml";
+
 const BLOCK_TAGS = new Set([
   "p",
   "div",
@@ -206,6 +208,7 @@ function rebuildNode(node, root, mode) {
   if (tag === "a" && mode.bold && node.getAttribute("href")) {
     const link = node.ownerDocument.createElement("a");
     link.setAttribute("href", node.getAttribute("href"));
+    applyExternalLinkAttributes(link);
 
     for (const child of node.childNodes) {
       const next = rebuildNode(child, root, mode);

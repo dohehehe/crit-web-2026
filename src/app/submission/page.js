@@ -3,7 +3,8 @@ import { getEditorParagraphPlainText } from "@/lib/editorjs/getEditorParagraphPl
 import { getSubmissionText } from "@/lib/info/getSiteInfo";
 import { buildPageMetadata } from "@/lib/seo/buildPageMetadata";
 import { truncatePlainText } from "@/lib/text/truncatePlainText";
-import styles from "./page.module.css";
+import styles from "@/components/auth/AuthForm.module.css";
+import proseStyles from "@/app/subscription/subscriptionEditorProse.module.css";
 
 export const revalidate = 60;
 
@@ -24,18 +25,21 @@ export default async function SubmissionPage() {
   const submissionText = await getSubmissionText();
 
   return (
-    <main className={styles.main}>
-      <article className={styles.article}>
-        {submissionText ? (
-          <section className={styles.contents}>
-            <EditorContent contents={submissionText} />
-          </section>
-        ) : (
-          <p className={`${styles.empty} caption gray-65`}>
-            표시할 내용이 없습니다.
-          </p>
-        )}
-      </article>
+    <main>
+      <div className={styles.page}>
+        <header className={`${styles.header} ${styles.subscriptionHeader}`}>
+          <h1 className={`menu-kr ${styles.subscriptionTitle}`}>투고 안내</h1>
+          {submissionText ? (
+            <EditorContent
+              contents={submissionText}
+              compact
+              proseStyles={proseStyles}
+            />
+          ) : (
+            <p className="caption gray-65">표시할 내용이 없습니다.</p>
+          )}
+        </header>
+      </div>
     </main>
   );
 }

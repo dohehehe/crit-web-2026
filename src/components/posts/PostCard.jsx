@@ -25,7 +25,7 @@ export function PostCard({
       <Link href={getPostPath(post)} className={styles.cardLink}>
         {showSectionLabel && section?.slug ? (
           <span
-            className={`${styles.section} ${isJournalSection ? styles.sectionJournal : ""} tag-keyword white`}
+            className={`${styles.section} ${isJournalSection ? styles.sectionJournal : ""} white`}
           >
             <span className={styles.sectionSlug}>{section.slug}</span>
             {section.name ? (
@@ -61,7 +61,7 @@ export function PostCard({
 
         {title ? (
           <h2
-            className={`${styles.title} thumb-title${showClosedLabel ? ` ${styles.titleClosed}` : ""}`}
+            className={`${styles.title} ${showClosedLabel ? ` ${styles.titleClosed}` : ""}`}
           >
             {title}
           </h2>
@@ -74,7 +74,7 @@ export function PostCard({
         ) : null}
         <ul className={styles.keywords} aria-label="키워드">
           {category?.name ? (
-            <li className={`${styles.category} tag-category`}>
+            <li className={styles.category}>
               {category.id ? (
                 <Link href={`/search?tag=category-${category.id}`}>
                   {category.name}
@@ -88,7 +88,7 @@ export function PostCard({
             ? keywords.map((keyword) => (
               <li
                 key={keyword.id ?? keyword.name}
-                className={`tag-keyword ${styles.keyword}`}
+                className={styles.keyword}
               >
                 {keyword.id ? (
                   <Link href={`/search?tag=${keyword.id}`}>{keyword.name}</Link>

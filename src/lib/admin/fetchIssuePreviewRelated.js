@@ -22,6 +22,7 @@ function mapPostForPreview(post) {
     id: post.id,
     title: post.title ?? "",
     slug: post.slug ?? "",
+    sort_order: post.sort_order ?? null,
     author: authors[0] ?? null,
     authors,
     contributors,

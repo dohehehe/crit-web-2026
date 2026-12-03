@@ -7,6 +7,10 @@ import { useAdminQuery } from "@/hooks/use-admin-query";
 import { useApiMutation } from "@/hooks/use-api-mutation";
 import { useImageUpload } from "@/hooks/useImageUpload";
 import { contentsSectionHref } from "@/lib/admin/admin-routes";
+import {
+  parseCoverImage,
+  serializeCoverImage,
+} from "@/lib/issues/coverImage";
 import { IssuePdfLink } from "@/components/issues/IssuePdfLink";
 import {
   ISSUE_FILE_BUCKET,
@@ -20,6 +24,8 @@ import {
   buildIssuePreviewRecord,
   writePostPreviewRecord,
 } from "@/lib/admin/postPreview";
+import { findOrCreateAuthor } from "@/lib/authors/findOrCreateAuthor";
+import { AuthorInput } from "@/components/admin/shared/author/AuthorInput";
 import EditorClient from "@/components/admin/shared/editor/EditorClient";
 import styles from "@/components/admin/contents/issue-form.module.css";
 
@@ -52,6 +58,7 @@ function emptyForm() {
     slug: "",
     issue_number: "",
     cover_img: "",
+    cover_caption_kr: "",
     file_url: "",
     is_active: false,
   };
@@ -97,17 +104,28 @@ function issueStorageDashboardUrl() {
 }
 
 function issueToForm(issue) {
+  const cover = parseCoverImage(issue.cover_img);
+
   return {
     title: issue.title ?? "",
     slug: issue.slug ?? "",
     issue_number: issue.issue_number ?? "",
-    cover_img: issue.cover_img ?? "",
+    cover_img: cover.url,
+    cover_caption_kr: cover.captionKr,
     file_url: issue.file_url ?? "",
     is_active: Boolean(issue.is_active),
   };
 }
 
-function IssueFormFields({ mode, issueId, initialValues, initialDescription, listHref }) {
+function IssueFormFields({
+  mode,
+  issueId,
+  initialValues,
+  initialDescription,
+  initialCoverAuthor,
+  coverAuthorLoadError,
+  listHref,
+}) {
   const router = useRouter();
   const editorRef = useRef(null);
   const coverInputRef = useRef(null);
@@ -126,6 +144,7 @@ function IssueFormFields({ mode, issueId, initialValues, initialDescription, lis
   const { uploadImageToServer } = useImageUpload();
 
   const [form, setForm] = useState(initialValues);
+  const [coverAuthor, setCoverAuthor] = useState(initialCoverAuthor);
   const [editorError, setEditorError] = useState(null);
   const [coverError, setCoverError] = useState(null);
   const [fileError, setFileError] = useState(null);
@@ -163,6 +182,24 @@ function IssueFormFields({ mode, issueId, initialValues, initialDescription, lis
     }
   }
 
+  function updateCoverAuthor(nextAuthors) {
+    setCoverAuthor(nextAuthors.at(-1) ?? null);
+  }
+
+  async function resolveCoverAuthorId() {
+    const name = coverAuthor?.name?.trim() ?? "";
+
+    if (!name) {
+      return null;
+    }
+
+    if (coverAuthor.id) {
+      return coverAuthor.id;
+    }
+
+    return findOrCreateAuthor(name);
+  }
+
   function updateFileUrl(value) {
     setFileError(null);
     updateField("file_url", value);
@@ -196,6 +233,7 @@ function IssueFormFields({ mode, issueId, initialValues, initialDescription, lis
         issueId,
         posts,
         otherIssues,
+        coverAuthorId: coverAuthor?.id ?? "",
       });
 
       writePostPreviewRecord(record);
@@ -232,12 +270,25 @@ function IssueFormFields({ mode, issueId, initialValues, initialDescription, lis
       return;
     }
 
+    let coverAuthorId = null;
+
+    try {
+      coverAuthorId = await resolveCoverAuthorId();
+    } catch (error) {
+      setCoverError(error.message ?? "기여자를 저장하지 못했습니다.");
+      return;
+    }
+
     const payload = {
       title: form.title.trim() || null,
       slug: form.slug.trim() || null,
       issue_number: form.issue_number.trim() || null,
       description,
-      cover_img: form.cover_img.trim() || null,
+      cover_img: serializeCoverImage({
+        url: form.cover_img,
+        captionKr: form.cover_caption_kr,
+        authorId: coverAuthorId ?? "",
+      }),
       file_url: filePath.path,
       is_active: form.is_active,
     };
@@ -345,6 +396,32 @@ function IssueFormFields({ mode, issueId, initialValues, initialDescription, lis
               className={styles.coverPreview}
             />
           ) : null}
+          <label className={styles.field}>
+            <span className="caption">캡션</span>
+            <input
+              className={styles.input}
+              type="text"
+              value={form.cover_caption_kr}
+              onChange={(event) =>
+                updateField("cover_caption_kr", event.target.value)
+              }
+              disabled={isBusy}
+            />
+          </label>
+          <div className={styles.field}>
+            <span className="caption">연결할 기여자</span>
+            <AuthorInput
+              value={coverAuthor ? [coverAuthor] : []}
+              onChange={updateCoverAuthor}
+              disabled={isBusy}
+              placeholder="기여자 검색..."
+              createGuide="새 기여자는 Enter 두 번으로 등록"
+              createGuideDetail="(조합 확정 → 기여자 추가)"
+            />
+            {coverAuthorLoadError ? (
+              <p className={`${styles.error} caption`}>{coverAuthorLoadError}</p>
+            ) : null}
+          </div>
           {coverError && (
             <p className={`${styles.error} caption`}>{coverError}</p>
           )}
@@ -451,7 +528,18 @@ export function IssueForm({ mode, issueId, sectionId }) {
     enabled: isEdit && Boolean(issueId),
   });
 
-  if (isEdit && issueLoading) {
+  const coverAuthorId = parseCoverImage(issueData?.cover_img).authorId;
+  const {
+    data: coverAuthorData,
+    error: coverAuthorError,
+  } = useAdminQuery(coverAuthorId ? `authors/${coverAuthorId}` : "", {
+    params: { select: "id,name" },
+    enabled: Boolean(coverAuthorId),
+  });
+  const coverAuthorPending =
+    Boolean(coverAuthorId) && !coverAuthorData && !coverAuthorError;
+
+  if ((isEdit && issueLoading) || coverAuthorPending) {
     return (
       <p className={`${styles.status} caption gray-65`}>이슈 불러오는 중…</p>
     );
@@ -473,6 +561,12 @@ export function IssueForm({ mode, issueId, sectionId }) {
   const initialDescription = isEdit
     ? parseDescription(issueData.description)
     : null;
+  const initialCoverAuthor = coverAuthorData?.id
+    ? {
+        id: coverAuthorData.id,
+        name: coverAuthorData.name?.trim() || "이름 없음",
+      }
+    : null;
   const formKey = isEdit ? issueId : "new";
 
   return (
@@ -482,6 +576,12 @@ export function IssueForm({ mode, issueId, sectionId }) {
       issueId={issueId}
       initialValues={initialValues}
       initialDescription={initialDescription}
+      initialCoverAuthor={initialCoverAuthor}
+      coverAuthorLoadError={
+        coverAuthorError
+          ? `연결된 기여자를 불러오지 못했습니다: ${coverAuthorError.message}`
+          : null
+      }
       listHref={contentsSectionHref(sectionId)}
     />
   );

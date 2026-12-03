@@ -3,15 +3,21 @@ import Link from "next/link";
 import { EditorContent } from "@/components/editor/EditorContent";
 import { PreparingMessage } from "@/components/status/StatusMessage";
 import { formatAuthorNames } from "@/lib/posts/formatAuthorNames";
+import { getAuthorPath } from "@/lib/routes/authors";
 import { getJournalCritIssuePath } from "@/lib/routes/journalCrit";
 import { IssuePdfLink } from "@/components/issues/IssuePdfLink";
 import { getPostPath } from "@/lib/routes/posts";
+import { sortPostsBySortOrder } from "@/lib/admin/sortPostsBySortOrder";
 import styles from "./JournalCritView.module.css";
 
 export function JournalCritView({ issue, posts, otherIssues = [] }) {
   if (!issue) {
     return <PreparingMessage />;
   }
+
+  const orderedPosts = posts?.length ? sortPostsBySortOrder(posts) : [];
+  const coverCaption = issue.coverCaptionKr?.trim() ?? "";
+  const coverAuthorId = issue.coverAuthorId?.trim() ?? "";
 
   return (
     <>
@@ -29,17 +35,31 @@ export function JournalCritView({ issue, posts, otherIssues = [] }) {
 
         <section className={styles.media}>
           {issue.coverImg ? (
-            <div className={styles.cover}>
+            <figure className={styles.cover}>
               <Image
                 src={issue.coverImg}
-                alt={issue.title ?? ""}
+                alt={coverCaption ? "" : (issue.title ?? "")}
                 width={0}
                 height={0}
                 className={styles.coverImage}
                 style={{ width: "100%", height: "auto" }}
                 priority
               />
-            </div>
+              {coverCaption ? (
+                <figcaption className={`caption ${styles.coverCaption}`}>
+                  {coverAuthorId ? (
+                    <Link
+                      href={getAuthorPath(coverAuthorId)}
+                      className={styles.coverCaptionLink}
+                    >
+                      {coverCaption}
+                    </Link>
+                  ) : (
+                    coverCaption
+                  )}
+                </figcaption>
+              ) : null}
+            </figure>
           ) : null}
           {issue.fileUrl ? (
             <div className={styles.download}>
@@ -56,11 +76,11 @@ export function JournalCritView({ issue, posts, otherIssues = [] }) {
           </section>
         ) : null}
 
-        {posts?.length ? (
+        {orderedPosts.length ? (
           <section className={styles.posts} aria-label="이슈 게시물">
             <h3 className={styles.postsTitle}>Contents</h3>
             <ol className={styles.postList}>
-              {posts.map((post) => (
+              {orderedPosts.map((post) => (
                 <li key={post.id} className={styles.postItem}>
                   <Link
                     href={getPostPath(post, { issueNumber: issue.issueNumber })}

@@ -222,7 +222,7 @@
 
 
 .asideTitle {
-  width: calc((100vw - 48px - 800px) / 2);
+  width: calc((100vw - 48px - 900px) / 2);
   line-height: 29px;
 }
 
@@ -263,7 +263,7 @@
   display: flex;
   list-style: none;
   gap: 10px 20px;
-  max-width: 800px;
+  max-width: 900px;
   flex-grow: 1;
   flex-wrap: wrap;
 }
@@ -286,7 +286,7 @@
 }
 
 .authorContainer {
-  max-width: 800px;
+  max-width: 900px;
   flex-grow: 1;
   display: flex;
   flex-direction: column;
@@ -433,7 +433,7 @@
   }
 }
 
-@media (max-width: var(--breakpoint-tablet)) {
+@media (max-width: 1255px) {
 
   .aside {
     margin: 0 -10px;
@@ -445,12 +445,14 @@
     gap: 0;
     padding-left: 10px;
     padding-right: 10px;
+    align-items: center;
     /* max-width: 800px;
     margin: 0 auto; */
   }
 
   .asideTitle {
     width: 100%;
+    max-width: 900px;
   }
 
   .tagList,
@@ -460,6 +462,7 @@
 
   .tagList {
     flex-wrap: wrap;
+    width: 100%;
   }
 
   .issuePostList {
