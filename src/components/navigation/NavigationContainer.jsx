@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { useNavigationMenu } from "@/components/navigation/NavigationMenuContext";
 import styles from "@/components/navigation/Navigation.module.css";
 import { InfoNav } from "@/components/navigation/info/InfoNav";
@@ -18,7 +18,7 @@ export function NavigationContainer({
   const isNavOpen = isOpen || isSearchOpen;
   const navRef = useRef(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!isNavOpen) {
       return undefined;
     }
@@ -28,9 +28,54 @@ export function NavigationContainer({
     );
     const body = document.body;
     const html = document.documentElement;
+    const nav = navRef.current;
     let lockedScrollY = 0;
     let lockedPath = "";
     let locked = false;
+
+    const visibleHeight = (rect, viewportHeight) => {
+      const start = Math.max(rect.top, 0);
+      const end = Math.min(rect.bottom, viewportHeight);
+      return Math.max(0, end - start);
+    };
+
+    let placing = false;
+
+    const placeNav = () => {
+      if (placing || !nav || !media.matches) {
+        return;
+      }
+
+      placing = true;
+
+      const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+
+      nav.style.bottom = "auto";
+      nav.style.top = "0px";
+      nav.style.height = "100svh";
+      const topAnchored = nav.getBoundingClientRect();
+
+      nav.style.top = "auto";
+      nav.style.bottom = "0px";
+      const bottomAnchored = nav.getBoundingClientRect();
+      const anchorToBottom = visibleHeight(bottomAnchored, viewportHeight) > visibleHeight(topAnchored, viewportHeight);
+      const top = anchorToBottom ? Math.max(0, bottomAnchored.top - topAnchored.top) : 0;
+
+      nav.style.bottom = "";
+      nav.style.top = `${top}px`;
+      nav.style.height = `${(anchorToBottom ? bottomAnchored : topAnchored).height}px`;
+      placing = false;
+    };
+
+    const clearNavFrame = () => {
+      if (!nav) {
+        return;
+      }
+
+      nav.style.top = "";
+      nav.style.bottom = "";
+      nav.style.height = "";
+    };
 
     const lock = () => {
       if (locked || !media.matches) {
@@ -39,12 +84,9 @@ export function NavigationContainer({
 
       lockedScrollY = window.scrollY;
       lockedPath = window.location.pathname;
-      body.style.position = "fixed";
-      body.style.top = `-${lockedScrollY}px`;
-      body.style.left = "0";
-      body.style.right = "0";
-      body.style.width = "100%";
+      html.style.overflow = "hidden";
       body.style.overflow = "hidden";
+      body.style.overscrollBehavior = "none";
       locked = true;
     };
 
@@ -53,16 +95,18 @@ export function NavigationContainer({
         return;
       }
 
-      body.style.position = "";
-      body.style.top = "";
-      body.style.left = "";
-      body.style.right = "";
-      body.style.width = "";
+      html.style.overflow = "";
       body.style.overflow = "";
+      body.style.overscrollBehavior = "";
       const previousScrollBehavior = html.style.scrollBehavior;
       html.style.scrollBehavior = "auto";
       const samePage = window.location.pathname === lockedPath;
-      window.scrollTo(0, samePage ? lockedScrollY : 0);
+      const target = samePage ? lockedScrollY : 0;
+
+      if (window.scrollY !== target) {
+        window.scrollTo(0, target);
+      }
+
       html.style.scrollBehavior = previousScrollBehavior;
       locked = false;
     };
@@ -80,20 +124,29 @@ export function NavigationContainer({
     const onMediaChange = () => {
       if (media.matches) {
         lock();
+        placeNav();
         document.addEventListener("touchmove", onTouchMove, { passive: false });
         return;
       }
 
       document.removeEventListener("touchmove", onTouchMove);
+      clearNavFrame();
       unlock();
     };
 
     onMediaChange();
     media.addEventListener("change", onMediaChange);
+    window.visualViewport?.addEventListener("resize", placeNav);
+    window.visualViewport?.addEventListener("scroll", placeNav);
+    window.addEventListener("resize", placeNav);
 
     return () => {
       media.removeEventListener("change", onMediaChange);
       document.removeEventListener("touchmove", onTouchMove);
+      window.visualViewport?.removeEventListener("resize", placeNav);
+      window.visualViewport?.removeEventListener("scroll", placeNav);
+      window.removeEventListener("resize", placeNav);
+      clearNavFrame();
       unlock();
     };
   }, [isNavOpen]);
