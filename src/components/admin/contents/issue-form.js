@@ -7,6 +7,10 @@ import { useAdminQuery } from "@/hooks/use-admin-query";
 import { useApiMutation } from "@/hooks/use-api-mutation";
 import { useImageUpload } from "@/hooks/useImageUpload";
 import { contentsSectionHref } from "@/lib/admin/admin-routes";
+import {
+  parseCoverImage,
+  serializeCoverImage,
+} from "@/lib/issues/coverImage";
 import { IssuePdfLink } from "@/components/issues/IssuePdfLink";
 import {
   ISSUE_FILE_BUCKET,
@@ -52,6 +56,7 @@ function emptyForm() {
     slug: "",
     issue_number: "",
     cover_img: "",
+    cover_caption_kr: "",
     file_url: "",
     is_active: false,
   };
@@ -97,11 +102,14 @@ function issueStorageDashboardUrl() {
 }
 
 function issueToForm(issue) {
+  const cover = parseCoverImage(issue.cover_img);
+
   return {
     title: issue.title ?? "",
     slug: issue.slug ?? "",
     issue_number: issue.issue_number ?? "",
-    cover_img: issue.cover_img ?? "",
+    cover_img: cover.url,
+    cover_caption_kr: cover.captionKr,
     file_url: issue.file_url ?? "",
     is_active: Boolean(issue.is_active),
   };
@@ -237,7 +245,10 @@ function IssueFormFields({ mode, issueId, initialValues, initialDescription, lis
       slug: form.slug.trim() || null,
       issue_number: form.issue_number.trim() || null,
       description,
-      cover_img: form.cover_img.trim() || null,
+      cover_img: serializeCoverImage({
+        url: form.cover_img,
+        captionKr: form.cover_caption_kr,
+      }),
       file_url: filePath.path,
       is_active: form.is_active,
     };
@@ -345,6 +356,18 @@ function IssueFormFields({ mode, issueId, initialValues, initialDescription, lis
               className={styles.coverPreview}
             />
           ) : null}
+          <label className={styles.field}>
+            <span className="caption">캡션</span>
+            <input
+              className={styles.input}
+              type="text"
+              value={form.cover_caption_kr}
+              onChange={(event) =>
+                updateField("cover_caption_kr", event.target.value)
+              }
+              disabled={isBusy}
+            />
+          </label>
           {coverError && (
             <p className={`${styles.error} caption`}>{coverError}</p>
           )}

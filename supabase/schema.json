@@ -296,7 +296,7 @@
       "columns": [
         {
           "name": "cover_img",
-          "type": "text",
+          "type": "jsonb",
           "required": false,
           "default": null,
           "notes": []

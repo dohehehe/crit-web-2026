@@ -15,6 +15,7 @@ export function JournalCritView({ issue, posts, otherIssues = [] }) {
   }
 
   const orderedPosts = posts?.length ? sortPostsBySortOrder(posts) : [];
+  const coverCaption = issue.coverCaptionKr?.trim() ?? "";
 
   return (
     <>
@@ -32,17 +33,22 @@ export function JournalCritView({ issue, posts, otherIssues = [] }) {
 
         <section className={styles.media}>
           {issue.coverImg ? (
-            <div className={styles.cover}>
+            <figure className={styles.cover}>
               <Image
                 src={issue.coverImg}
-                alt={issue.title ?? ""}
+                alt={coverCaption ? "" : (issue.title ?? "")}
                 width={0}
                 height={0}
                 className={styles.coverImage}
                 style={{ width: "100%", height: "auto" }}
                 priority
               />
-            </div>
+              {coverCaption ? (
+                <figcaption className={`caption ${styles.coverCaption}`}>
+                  {coverCaption}
+                </figcaption>
+              ) : null}
+            </figure>
           ) : null}
           {issue.fileUrl ? (
             <div className={styles.download}>

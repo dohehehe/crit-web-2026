@@ -1,3 +1,4 @@
+import { getCoverImageUrl } from "@/lib/issues/coverImage";
 import { getThumbnailUrl } from "@/lib/posts/thumbnail";
 import { extractContentImageUrl } from "@/lib/seo/extractContentImageUrl";
 import {
@@ -43,7 +44,10 @@ export function resolveAuthorShareImage(author) {
 
 export function resolveIssueShareImage(issue) {
   return (
-    firstNonEmpty(issue?.coverImg, issue?.cover_img) ??
+    firstNonEmpty(
+      getCoverImageUrl(issue?.coverImg),
+      getCoverImageUrl(issue?.cover_img),
+    ) ??
     extractContentImageUrl(issue?.contents ?? issue?.description)
   );
 }
