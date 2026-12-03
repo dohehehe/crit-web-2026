@@ -6,12 +6,15 @@ import { formatAuthorNames } from "@/lib/posts/formatAuthorNames";
 import { getJournalCritIssuePath } from "@/lib/routes/journalCrit";
 import { IssuePdfLink } from "@/components/issues/IssuePdfLink";
 import { getPostPath } from "@/lib/routes/posts";
+import { sortPostsBySortOrder } from "@/lib/admin/sortPostsBySortOrder";
 import styles from "./JournalCritView.module.css";
 
 export function JournalCritView({ issue, posts, otherIssues = [] }) {
   if (!issue) {
     return <PreparingMessage />;
   }
+
+  const orderedPosts = posts?.length ? sortPostsBySortOrder(posts) : [];
 
   return (
     <>
@@ -56,11 +59,11 @@ export function JournalCritView({ issue, posts, otherIssues = [] }) {
           </section>
         ) : null}
 
-        {posts?.length ? (
+        {orderedPosts.length ? (
           <section className={styles.posts} aria-label="이슈 게시물">
             <h3 className={styles.postsTitle}>Contents</h3>
             <ol className={styles.postList}>
-              {posts.map((post) => (
+              {orderedPosts.map((post) => (
                 <li key={post.id} className={styles.postItem}>
                   <Link
                     href={getPostPath(post, { issueNumber: issue.issueNumber })}
