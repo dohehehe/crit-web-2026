@@ -19,6 +19,19 @@ export function isJournalCritPostPath(pathname) {
   return segments.length >= 2;
 }
 
+export function isJournalCritIssuePath(pathname) {
+  if (!isJournalCritPath(pathname)) {
+    return false;
+  }
+
+  const segments = pathname
+    .slice(JOURNAL_CRIT_PATH_PREFIX.length)
+    .split("/")
+    .filter(Boolean);
+
+  return segments.length === 1;
+}
+
 export function isJournalCritOrangeBackgroundPath(pathname) {
   return isJournalCritPath(pathname) && !isJournalCritPostPath(pathname);
 }

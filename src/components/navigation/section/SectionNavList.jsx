@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useNavigationMenu } from "@/components/navigation/NavigationMenuContext";
 import { useScrolled } from "@/hooks/useScrolled";
+import { isJournalCritIssuePath } from "@/lib/routes/journalCrit";
 import { isPostDetailPath } from "@/lib/routes/posts";
 import { getSectionHref, isSectionHrefActive } from "@/lib/sections/getSectionHref";
 import styles from "@/components/navigation/section/SectionNav.module.css";
@@ -25,8 +26,10 @@ export function SectionNavList({ sections }) {
   const isScrolled = useScrolled(HEADER_SCROLL_THRESHOLD);
   const isHomeActive = pathname === HOME_HREF;
   const isDetail = isPostDetailPath(pathname);
-  const showHome = isScrolled || isOpen || isDetail;
-  const homeDetailOnly = isDetail && !isScrolled && !isOpen;
+  const isJournalIssue = isJournalCritIssuePath(pathname);
+  const showHomeFromStart = isDetail || isJournalIssue;
+  const showHome = isScrolled || isOpen || showHomeFromStart;
+  const homeDetailOnly = showHomeFromStart && !isScrolled && !isOpen;
 
   return (
     <div

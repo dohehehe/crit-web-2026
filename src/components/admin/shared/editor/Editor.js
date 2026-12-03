@@ -14,12 +14,17 @@ import {
   scheduleGlobalFootnoteRenumber,
 } from "@/lib/editorjs/footnotesTune";
 import { normalizeEditorData } from "@/lib/editorjs/normalizeBlocks";
+import {
+  attachCaptionLineBreaks,
+  normalizeCaptionHtml,
+} from "@/lib/editorjs/captionBreaks";
 import { attachImageOrientation } from "@/lib/editorjs/imageOrientation";
 import {
   attachHeadingBoldGuard,
   BoldInlineTool,
 } from "@/lib/editorjs/boldInlineTool";
 import { attachRichTextPaste } from "@/lib/editorjs/normalizePastedHtml";
+import { annotateEditorAnchors } from "@/lib/editorjs/renderEditorHtml";
 import {
   TextAlignTool,
   withBlockAlignment,
@@ -672,6 +677,7 @@ const Editor = forwardRef(function Editor(
     let removePasteNormalizer = () => { };
     let removeImageOrientation = () => { };
     let removeHeadingBoldGuard = () => { };
+    let removeCaptionLineBreaks = () => { };
 
     const initEditor = async () => {
       try {
@@ -716,6 +722,26 @@ const Editor = forwardRef(function Editor(
 
         if (cancelled) {
           return;
+        }
+
+        class ImageToolWithCaptionBreaks extends ImageTool {
+          static get sanitize() {
+            return {
+              caption: {
+                br: true,
+              },
+            };
+          }
+
+          save() {
+            const data = super.save();
+
+            if (data && typeof data.caption === "string") {
+              data.caption = normalizeCaptionHtml(data.caption);
+            }
+
+            return data;
+          }
         }
 
         const imageUploader = createEditorImageUploader((file) =>
@@ -826,7 +852,7 @@ const Editor = forwardRef(function Editor(
               },
             },
             image: {
-              class: ImageTool,
+              class: ImageToolWithCaptionBreaks,
               inlineToolbar: INLINE_TOOLS,
               config: {
                 captionPlaceholder: "이미지 설명을 입력하세요",
@@ -853,6 +879,8 @@ const Editor = forwardRef(function Editor(
           inlineToolbar: TEXT_INLINE_TOOLS,
           data: normalizeEditorData(initialDataRef.current),
           onChange: (_api, event) => {
+            annotateEditorAnchors(holder);
+
             const events = Array.isArray(event) ? event : [event];
             const shouldRenumber = events.some(({ type }) =>
               ["block-moved", "block-added", "block-removed"].includes(type),
@@ -872,9 +900,11 @@ const Editor = forwardRef(function Editor(
         }
 
         editorInstanceRef.current = editor;
+        annotateEditorAnchors(holder);
         removePasteNormalizer = attachRichTextPaste(holder);
         removeImageOrientation = attachImageOrientation(holder);
         removeHeadingBoldGuard = attachHeadingBoldGuard(holder);
+        removeCaptionLineBreaks = attachCaptionLineBreaks(holder);
       } catch (error) {
         console.error("Editor initialization failed:", error);
       }
@@ -888,6 +918,7 @@ const Editor = forwardRef(function Editor(
       removePasteNormalizer();
       removeImageOrientation();
       removeHeadingBoldGuard();
+      removeCaptionLineBreaks();
 
       if (
         editorInstanceRef.current &&

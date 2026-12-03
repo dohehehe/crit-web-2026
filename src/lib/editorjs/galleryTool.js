@@ -1,3 +1,5 @@
+import { normalizeCaptionHtml } from "@/lib/editorjs/captionBreaks";
+
 const ITEM_CAPTION_SELECTOR = "[data-gallery-item-caption]";
 const TRASH_BUTTON_SELECTOR = ".image-gallery__image-trash";
 
@@ -104,6 +106,14 @@ export async function loadGalleryTool() {
   }
 
   class GalleryTool extends BaseGalleryTool {
+    static get sanitize() {
+      return {
+        caption: {
+          br: true,
+        },
+      };
+    }
+
     constructor(options) {
       super(options);
       this.editorBlock = options.block;
@@ -161,12 +171,13 @@ export async function loadGalleryTool() {
       const data = super.save();
       const items = Array.from(this.ui.nodes.itemsContainer.children);
 
+      data.caption = normalizeCaptionHtml(data.caption ?? "");
       data.files = data.files.map((file, index) => {
         const captionNode = items[index]?.querySelector(ITEM_CAPTION_SELECTOR);
 
         return {
           ...file,
-          caption: captionNode?.innerHTML?.trim() ?? "",
+          caption: normalizeCaptionHtml(captionNode?.innerHTML?.trim() ?? ""),
         };
       });
 

@@ -175,6 +175,124 @@ function isAllowedTag(token) {
   return ALLOWED_TAGS.has(match[1].toLowerCase());
 }
 
+const NON_NAVIGATING_SCHEME = /^(?:mailto|tel|sms|javascript|data):/i;
+
+function readAttribute(attrs, name) {
+  const pattern = new RegExp(
+    `(?:^|\\s)${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'=<>\`]+))`,
+    "i",
+  );
+  const match = pattern.exec(attrs);
+
+  if (!match) {
+    return null;
+  }
+
+  return match[1] ?? match[2] ?? match[3] ?? "";
+}
+
+function setAttribute(attrs, name, value) {
+  const pattern = new RegExp(
+    `(^|\\s)${name}\\s*=\\s*(?:"[^"]*"|'[^']*'|[^\\s"'=<>\`]+)`,
+    "i",
+  );
+  const replacement = `$1${name}="${value}"`;
+
+  if (pattern.test(attrs)) {
+    return attrs.replace(pattern, replacement);
+  }
+
+  return `${attrs} ${name}="${value}"`;
+}
+
+function externalRel(current) {
+  const parts = String(current ?? "")
+    .split(/\s+/)
+    .filter(Boolean);
+  const seen = new Set();
+  const list = [];
+
+  for (const part of [...parts, "noopener", "noreferrer"]) {
+    const key = part.toLowerCase();
+
+    if (seen.has(key)) {
+      continue;
+    }
+
+    seen.add(key);
+    list.push(part);
+  }
+
+  return list.join(" ");
+}
+
+export function linkOpensInNewTab(href) {
+  const value = decodeEntities(String(href ?? "")).trim();
+
+  if (!value || value.startsWith("#")) {
+    return false;
+  }
+
+  if (NON_NAVIGATING_SCHEME.test(value)) {
+    return false;
+  }
+
+  return true;
+}
+
+function annotateAnchorToken(token) {
+  const match = /^<([a-zA-Z][a-zA-Z0-9]*)\b([^<>]*)>$/.exec(token);
+
+  if (!match || match[1].toLowerCase() !== "a") {
+    return token;
+  }
+
+  const selfClosing = /\/\s*$/.test(match[2]);
+  const attrs = match[2].replace(/\/\s*$/, "");
+  const href = readAttribute(attrs, "href");
+
+  if (href == null || !linkOpensInNewTab(href)) {
+    return token;
+  }
+
+  let next = setAttribute(attrs, "target", "_blank");
+  next = setAttribute(next, "rel", externalRel(readAttribute(next, "rel")));
+
+  return selfClosing ? `<${match[1]}${next} />` : `<${match[1]}${next}>`;
+}
+
+export function applyExternalLinkAttributes(anchor) {
+  if (!anchor || String(anchor.tagName).toUpperCase() !== "A") {
+    return;
+  }
+
+  const href = anchor.getAttribute("href");
+
+  if (!linkOpensInNewTab(href)) {
+    return;
+  }
+
+  if (anchor.getAttribute("target") !== "_blank") {
+    anchor.setAttribute("target", "_blank");
+  }
+
+  const rel = externalRel(anchor.getAttribute("rel"));
+
+  if (anchor.getAttribute("rel") !== rel) {
+    anchor.setAttribute("rel", rel);
+  }
+}
+
+export function annotateEditorAnchors(root) {
+  if (!root?.querySelectorAll) {
+    return;
+  }
+
+  root.querySelectorAll("a[href]").forEach((anchor) => {
+    applyExternalLinkAttributes(anchor);
+  });
+}
+
 export function renderEditorHtml(html) {
   if (!html) {
     return "";
@@ -203,7 +321,7 @@ export function renderEditorHtml(html) {
     const token = value.slice(open, close + 1);
 
     if (isAllowedTag(token)) {
-      result += token;
+      result += annotateAnchorToken(token);
     } else {
       result += renderText(token);
     }

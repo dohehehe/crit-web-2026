@@ -66,7 +66,7 @@
 .sectionLink[aria-current="page"] .labelEn,
 .sectionLink:focus-visible .labelEn {
   position: absolute;
-  top: 0;
+  bottom: 0;
   left: 0;
   opacity: 0;
   pointer-events: none;
@@ -124,7 +124,7 @@
   .sectionList.menuOpen .labelEn,
   .sectionList.menuOpen .labelKr {
     position: static;
-    top: auto;
+    bottom: auto;
     left: auto;
     grid-area: 1 / 1;
   }

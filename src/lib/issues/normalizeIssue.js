@@ -1,3 +1,5 @@
+import { parseCoverImage } from "@/lib/issues/coverImage";
+
 export function normalizeIssueSummary(issue) {
   if (!issue) {
     return null;
@@ -15,12 +17,16 @@ export function normalizeIssue(issue) {
     return null;
   }
 
+  const cover = parseCoverImage(issue.cover_img);
+
   return {
     id: issue.id,
     title: issue.title ?? "",
     slug: issue.slug ?? "",
     issueNumber: issue.issue_number ?? "",
-    coverImg: issue.cover_img?.trim() ?? "",
+    coverImg: cover.url,
+    coverCaptionKr: cover.captionKr,
+    coverAuthorId: cover.authorId,
     contents: issue.description ?? null,
     fileUrl: issue.file_url ?? "",
   };
