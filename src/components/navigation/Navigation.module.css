@@ -295,6 +295,12 @@
     padding-top: 8px;
   }
 
+
+  .navActions {
+    margin-top: 6px;
+    margin-right: 10px;
+  }
+
   .navContainer {
     position: fixed;
     top: 0;
@@ -303,6 +309,8 @@
     padding: 5px 10px;
     background: none;
   }
+
+
 
   .navContainer.open,
   .header:has(.navContainer.open) .navContainer.open {
@@ -325,6 +333,8 @@
     top: 10px;
     right: 10px;
     z-index: 100;
+    margin-top: 0;
+    margin-right: 0;
   }
 
   .headerChannel .navContainer.open {
