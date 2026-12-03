@@ -3,7 +3,7 @@
 .cardLink {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   color: inherit;
   text-decoration: none;
 }
@@ -25,6 +25,11 @@
   z-index: 10;
   padding: 5px 8px 4px 7px;
   background: var(--black);
+  font-weight: var(--tag-keyword-1201-weight);
+  font-style: var(--tag-keyword-1201-style);
+  font-size: var(--tag-keyword-1201-size);
+  line-height: var(--tag-keyword-1201-line-height);
+  letter-spacing: var(--tag-keyword-1201-letter-spacing);
 }
 
 .sectionJournal {
@@ -104,6 +109,11 @@
 .title {
   margin: 0;
   word-break: break-all;
+  font-weight: var(--thumb-title-1201-weight);
+  font-style: var(--thumb-title-1201-style);
+  font-size: var(--thumb-title-1201-size);
+  line-height: var(--thumb-title-1201-line-height);
+  letter-spacing: var(--thumb-title-1201-letter-spacing);
 }
 
 .titleClosed::before {
@@ -120,7 +130,7 @@
 .keywords {
   display: flex;
   flex-wrap: wrap;
-  gap: 9px 6px;
+  gap: 8px 10px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -134,15 +144,14 @@
   text-decoration-thickness: 1px;
 }
 
-/* .category a:hover {
-  background: var(--crit-orange);
-  color: var(--white);
-  text-decoration: none;
-} */
-
+.category a,
 .keyword a {
   color: inherit;
-  text-decoration: none;
+  font-weight: var(--tag-keyword-1201-weight);
+  font-style: var(--tag-keyword-1201-style);
+  font-size: var(--tag-keyword-1201-size);
+  line-height: var(--tag-keyword-1201-line-height);
+  letter-spacing: var(--tag-keyword-1201-letter-spacing);
 }
 
 @media (min-width: calc(var(--breakpoint-mobile) + 1px)) {

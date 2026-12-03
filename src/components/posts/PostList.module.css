@@ -7,12 +7,13 @@
 
 .list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
-  column-gap: 10px;
-  row-gap: 32px;
+  grid-template-columns: repeat(auto-fill, minmax(390px, 1fr));
+  column-gap: 12px;
+  row-gap: 36px;
   width: 100%;
   list-style: none;
   /* padding-bottom: 10px; */
+  /* box-shadow: inset 0 0 10px 10px red; */
 }
 
 .list>li {
@@ -26,21 +27,19 @@
 /* Tablet keeps two columns. A narrow tablet card falls under 350px so the row still fills. */
 @media (max-width: var(--breakpoint-tablet)) {
   .list {
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
   }
 }
 
-@media (min-width: 900px) and (max-width: 1000px) {
+@media (min-width: 600px) and (max-width: 1000px) {
   .list {
-    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
   }
 }
 
 @media (max-width: var(--breakpoint-mobile)) {
   .list {
     row-gap: 40px;
-    display: flex;
-    flex-direction: column;
-    flex-wrap: wrap;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 600px));
   }
 }
