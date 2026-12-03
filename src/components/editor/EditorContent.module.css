@@ -33,20 +33,30 @@
 .galleryItem {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 4px;
   margin: 0;
   flex-shrink: 0;
+  width: fit-content;
 }
 
 .galleryImage {
   display: block;
   width: auto;
   height: 550px;
+  max-width: none;
+  flex-shrink: 0;
   object-fit: contain;
 }
 
 .galleryItemCaption {
   display: block;
+  box-sizing: border-box;
+  width: 0;
+  min-width: 100%;
+  white-space: pre-line;
+  word-break: normal;
+  overflow-wrap: anywhere;
   font-weight: var(--caption-1201-weight) !important;
   font-style: var(--caption-1201-style) !important;
   font-size: var(--caption-1201-size) !important;
@@ -61,6 +71,7 @@
 
 .galleryCaption {
   display: block;
+  white-space: pre-line;
   margin-top: 4px;
   font-weight: var(--caption-1201-weight);
   font-style: var(--caption-1201-style);

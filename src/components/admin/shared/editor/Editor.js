@@ -14,6 +14,10 @@ import {
   scheduleGlobalFootnoteRenumber,
 } from "@/lib/editorjs/footnotesTune";
 import { normalizeEditorData } from "@/lib/editorjs/normalizeBlocks";
+import {
+  attachCaptionLineBreaks,
+  normalizeCaptionHtml,
+} from "@/lib/editorjs/captionBreaks";
 import { attachImageOrientation } from "@/lib/editorjs/imageOrientation";
 import {
   attachHeadingBoldGuard,
@@ -672,6 +676,7 @@ const Editor = forwardRef(function Editor(
     let removePasteNormalizer = () => { };
     let removeImageOrientation = () => { };
     let removeHeadingBoldGuard = () => { };
+    let removeCaptionLineBreaks = () => { };
 
     const initEditor = async () => {
       try {
@@ -716,6 +721,26 @@ const Editor = forwardRef(function Editor(
 
         if (cancelled) {
           return;
+        }
+
+        class ImageToolWithCaptionBreaks extends ImageTool {
+          static get sanitize() {
+            return {
+              caption: {
+                br: true,
+              },
+            };
+          }
+
+          save() {
+            const data = super.save();
+
+            if (data && typeof data.caption === "string") {
+              data.caption = normalizeCaptionHtml(data.caption);
+            }
+
+            return data;
+          }
         }
 
         const imageUploader = createEditorImageUploader((file) =>
@@ -826,7 +851,7 @@ const Editor = forwardRef(function Editor(
               },
             },
             image: {
-              class: ImageTool,
+              class: ImageToolWithCaptionBreaks,
               inlineToolbar: INLINE_TOOLS,
               config: {
                 captionPlaceholder: "이미지 설명을 입력하세요",
@@ -875,6 +900,7 @@ const Editor = forwardRef(function Editor(
         removePasteNormalizer = attachRichTextPaste(holder);
         removeImageOrientation = attachImageOrientation(holder);
         removeHeadingBoldGuard = attachHeadingBoldGuard(holder);
+        removeCaptionLineBreaks = attachCaptionLineBreaks(holder);
       } catch (error) {
         console.error("Editor initialization failed:", error);
       }
@@ -888,6 +914,7 @@ const Editor = forwardRef(function Editor(
       removePasteNormalizer();
       removeImageOrientation();
       removeHeadingBoldGuard();
+      removeCaptionLineBreaks();
 
       if (
         editorInstanceRef.current &&
