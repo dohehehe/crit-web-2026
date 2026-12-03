@@ -24,6 +24,7 @@ import {
   BoldInlineTool,
 } from "@/lib/editorjs/boldInlineTool";
 import { attachRichTextPaste } from "@/lib/editorjs/normalizePastedHtml";
+import { annotateEditorAnchors } from "@/lib/editorjs/renderEditorHtml";
 import {
   TextAlignTool,
   withBlockAlignment,
@@ -878,6 +879,8 @@ const Editor = forwardRef(function Editor(
           inlineToolbar: TEXT_INLINE_TOOLS,
           data: normalizeEditorData(initialDataRef.current),
           onChange: (_api, event) => {
+            annotateEditorAnchors(holder);
+
             const events = Array.isArray(event) ? event : [event];
             const shouldRenumber = events.some(({ type }) =>
               ["block-moved", "block-added", "block-removed"].includes(type),
@@ -897,6 +900,7 @@ const Editor = forwardRef(function Editor(
         }
 
         editorInstanceRef.current = editor;
+        annotateEditorAnchors(holder);
         removePasteNormalizer = attachRichTextPaste(holder);
         removeImageOrientation = attachImageOrientation(holder);
         removeHeadingBoldGuard = attachHeadingBoldGuard(holder);
