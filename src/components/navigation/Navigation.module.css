@@ -160,7 +160,11 @@
 
   .navContainer {
     padding: 1.5px 0;
-    margin-bottom: 6px;
+    margin-bottom: 12px;
+  }
+
+  .navContainer.open {
+    margin-bottom: 10px;
   }
 
   .logo {
@@ -200,7 +204,7 @@
   }
 
   .header:has(.logoLinkDetailHidden) .navContainer.open {
-    margin-top: -12px;
+    margin-top: -4px;
   }
 
   .navContainer.open .navActions {
@@ -297,8 +301,8 @@
 
 
   .navActions {
-    margin-top: 6px;
-    margin-right: 10px;
+    /* margin-top: 6px;
+    margin-right: 10px; */
   }
 
   .navContainer {
