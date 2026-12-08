@@ -145,11 +145,11 @@
 .editorName {
   margin: 0;
   word-break: keep-all;
-  font-weight: var(--tag-row-1201-weight);
-  font-style: var(--tag-row-1201-style);
-  font-size: var(--tag-row-1201-size);
-  line-height: var(--tag-row-1201-line-height);
-  letter-spacing: var(--tag-row-1201-letter-spacing);
+  font-weight: var(--body-19-5-bold-1201-weight);
+  font-style: var(--body-19-5-bold-1201-style);
+  font-size: var(--body-19-5-bold-1201-size);
+  line-height: var(--body-19-5-bold-1201-line-height);
+  letter-spacing: var(--body-19-5-bold-1201-letter-spacing);
 
 }
 
@@ -175,11 +175,11 @@
 }
 
 .authorLink {
-  font-weight: var(--tag-row-1201-weight);
-  font-style: var(--tag-row-1201-style);
-  font-size: var(--tag-row-1201-size);
-  line-height: var(--tag-row-1201-line-height);
-  letter-spacing: var(--tag-row-1201-letter-spacing);
+  font-weight: var(--body-19-5-bold-1201-weight);
+  font-style: var(--body-19-5-bold-1201-style);
+  font-size: var(--body-19-5-bold-1201-size);
+  line-height: var(--body-19-5-bold-1201-line-height);
+  letter-spacing: var(--body-19-5-bold-1201-letter-spacing);
 }
 
 @media (max-width: var(--breakpoint-tablet)) {
@@ -268,24 +268,20 @@
   }
 
   .editorName {
-    font-family: Pretendard;
-    font-weight: 500;
-    font-style: Medium;
-    font-size: 22px;
-    line-height: 24px;
-    letter-spacing: 0%;
-    text-transform: capitalize;
+    font-weight: var(--mobile-body-16-bold-weight);
+    font-style: var(--mobile-body-16-bold-style);
+    font-size: var(--mobile-body-16-bold-size);
+    line-height: var(--mobile-body-16-bold-line-height);
+    letter-spacing: var(--mobile-body-16-bold-letter-spacing);
   }
 
 
   .authorLink {
-    font-family: Pretendard;
-    font-weight: 500;
-    font-style: Medium;
-    font-size: 22px;
-    line-height: 24px;
-    letter-spacing: 0%;
-    text-transform: capitalize;
+    font-weight: var(--mobile-body-16-bold-weight);
+    font-style: var(--mobile-body-16-bold-style);
+    font-size: var(--mobile-body-16-bold-size);
+    line-height: var(--mobile-body-16-bold-line-height);
+    letter-spacing: var(--mobile-body-16-bold-letter-spacing);
   }
 
 }
