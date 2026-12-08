@@ -140,7 +140,6 @@
 .editor {
   display: flex;
   flex-direction: column;
-  gap: 10px;
 }
 
 .editorName {
@@ -243,7 +242,6 @@
     font-weight: 600;
     font-style: SemiBold;
     font-size: 17.5px;
-    leading-trim: NONE;
     line-height: 17.5px;
     letter-spacing: 2%;
 
@@ -269,10 +267,6 @@
     gap: 28px;
   }
 
-  .editor {
-    gap: 8px;
-  }
-
   .editorName {
     font-family: Pretendard;
     font-weight: 500;
@@ -293,7 +287,6 @@
     font-weight: 500;
     font-style: Medium;
     font-size: 22px;
-    leading-trim: NONE;
     line-height: 24px;
     letter-spacing: 0%;
     text-transform: capitalize;
