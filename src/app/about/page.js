@@ -137,6 +137,23 @@ export default async function AboutPage() {
               </ul>
             </section>
           ) : null}
+
+          <section
+            className={styles.creditsSection}
+            aria-labelledby="about-credits-heading"
+          >
+            <h2 id="about-credits-heading" className={styles.creditsTitle}>
+              Credits
+            </h2>
+            <ul className={styles.creditsList}>
+              <li className={styles.creditsItem}>
+                <a href="https://frontdoor.kr/" target="_blank" title="Design: front-door">Design: front-door</a>
+              </li>
+              <li className={styles.creditsItem}>
+                <a href="https://www.linkedin.com/in/dohee-kwak-521650172/" target="_blank" title="Web Development: Dohee Kwak">Web Development: Dohee Kwak</a>
+              </li>
+            </ul>
+          </section>
         </article>
       </div>
 
