@@ -166,9 +166,9 @@
 }
 
 .authorList {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -277,10 +277,6 @@
     text-transform: capitalize;
   }
 
-  .authorList {
-    gap: 12px;
-    grid-template-columns: repeat(2, 1fr);
-  }
 
   .authorLink {
     font-family: Pretendard;
