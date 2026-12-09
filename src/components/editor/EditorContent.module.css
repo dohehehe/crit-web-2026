@@ -15,6 +15,8 @@
   scrollbar-width: none;
   -ms-overflow-style: none;
   position: relative;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 .galleryViewport::-webkit-scrollbar {
@@ -63,6 +65,8 @@
   line-height: var(--caption-1201-line-height);
   letter-spacing: var(--caption-1201-letter-spacing);
   color: var(--black);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 .galleryItem:first-child .galleryItemCaption {
@@ -103,13 +107,19 @@
     color: var(--black);
   }
 
-  .galleryItemCaption {
-    display: block;
+  .galleryItemCaption,
+  .galleryItemCaption :global(*) {
     font-weight: var(--caption-weight) !important;
     font-style: var(--caption-style) !important;
     font-size: var(--caption-size) !important;
     line-height: var(--caption-line-height) !important;
     letter-spacing: var(--caption-letter-spacing) !important;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  .galleryItemCaption {
+    display: block;
     color: var(--black);
   }
 
