@@ -175,4 +175,9 @@
   .infoPanel.open {
     gap: 36px;
   }
+
+  .infoPanel.open .labelEn,
+  .infoPanel.open .labelKr {
+    transition: none;
+  }
 }
