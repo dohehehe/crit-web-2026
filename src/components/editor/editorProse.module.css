@@ -316,6 +316,8 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 .imagePortrait {
@@ -353,6 +355,8 @@
   line-height: var(--caption-1201-line-height);
   letter-spacing: var(--caption-1201-letter-spacing);
   word-break: break-all;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 .root :global(.image-tool__caption[contenteditable="true"]:empty::before) {
@@ -712,12 +716,20 @@
   }
 
   .imageCaption,
-  .root :global(.image-tool__caption) {
+  .imageCaption :global(*),
+  .root :global(.image-tool__caption),
+  .root :global(.image-tool__caption *) {
     font-weight: var(--caption-weight) !important;
     font-style: var(--caption-style) !important;
     font-size: var(--caption-size) !important;
     line-height: var(--caption-line-height) !important;
     letter-spacing: var(--caption-letter-spacing) !important;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  .imageCaption,
+  .root :global(.image-tool__caption) {
     color: var(--black);
   }
 
