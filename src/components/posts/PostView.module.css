@@ -21,12 +21,12 @@
 }
 
 .thumbnailCaption {
-  margin: 4px 0 0 10px;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 20px;
-  letter-spacing: 0%;
-  margin-bottom: 20px;
+  margin: 4px 0 22px 8px;
+  font-weight: var(--caption-1201-weight);
+  font-style: var(--caption-1201-style);
+  font-size: var(--caption-1201-size);
+  line-height: var(--caption-1201-line-height);
+  letter-spacing: var(--caption-1201-letter-spacing);
 }
 
 .thumbnailCaptionWithSwitch {
@@ -487,10 +487,15 @@
 
   .thumbnailCaption {
     margin-bottom: 16px;
+    font-weight: var(--caption-weight);
+    font-style: var(--caption-style);
+    font-size: var(--caption-size);
+    line-height: var(--caption-line-height);
+    letter-spacing: var(--caption-letter-spacing);
   }
 
   .thumbnailCaptionWithSwitch {
-    margin-bottom: 23px;
+    margin-bottom: 27px;
   }
 
   .header {
