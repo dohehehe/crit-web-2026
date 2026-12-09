@@ -9,7 +9,11 @@ function SubmitButton() {
   const { pending } = useFormStatus();
 
   return (
-    <button type="submit" className={`tag-keyword ${styles.submit}`} disabled={pending}>
+    <button
+      type="submit"
+      className={`${styles.button} ${styles.submit}`}
+      disabled={pending}
+    >
       {pending ? "전송 중…" : "재설정 링크 보내기"}
     </button>
   );
@@ -21,7 +25,7 @@ export function ForgotPasswordForm({ onBack }) {
   return (
     <div className={styles.forgotPanel}>
       <header className={styles.header}>
-        <h2 className="menu-kr">비밀번호 찾기</h2>
+        <h2 className={styles.title}>비밀번호 찾기</h2>
         <p className="p gray-65">
           가입한 이메일로 비밀번호 재설정 링크를 보내 드립니다.
         </p>
@@ -29,7 +33,7 @@ export function ForgotPasswordForm({ onBack }) {
 
       <form className={styles.form} action={formAction}>
         <label className={styles.field}>
-          <span className="caption">이메일</span>
+          <span className={styles.fieldTitle}>이메일</span>
           <input
             className={styles.input}
             type="email"
@@ -40,20 +44,24 @@ export function ForgotPasswordForm({ onBack }) {
         </label>
 
         {state?.error ? (
-          <p className={`p ${styles.error}`} role="alert">
+          <p className={styles.error} role="alert">
             {state.error}
           </p>
         ) : null}
 
         {state?.success ? (
-          <p className={`p ${styles.success}`} role="status">
+          <p className={styles.success} role="status">
             {state.success}
           </p>
         ) : null}
 
         <div className={styles.actions}>
           <SubmitButton />
-          <button type="button" className={`tag-keyword ${styles.textButton}`} onClick={onBack}>
+          <button
+            type="button"
+            className={`${styles.button} ${styles.textButton}`}
+            onClick={onBack}
+          >
             로그인으로 돌아가기
           </button>
         </div>

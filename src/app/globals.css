@@ -282,6 +282,12 @@
   --body-kr-serif-bold-1201-size: 18px;
   --body-kr-serif-bold-1201-line-height: 32px;
   --body-kr-serif-bold-1201-letter-spacing: 0.02em;
+
+  --tag-category-1201-weight: 500;
+  --tag-category-1201-style: normal;
+  --tag-category-1201-size: 17.5px;
+  --tag-category-1201-line-height: 18px;
+  --tag-category-1201-letter-spacing: 0.03em;
 }
 
 /* Tablet (480px ~ 1020px): desktop typography applies until overrides are added */
