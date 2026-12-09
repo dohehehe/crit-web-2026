@@ -17,6 +17,8 @@ export function NavigationContainer({
   const { isOpen, isSearchOpen } = useNavigationMenu();
   const isNavOpen = isOpen || isSearchOpen;
   const navRef = useRef(null);
+  const isSearchOpenRef = useRef(isSearchOpen);
+  isSearchOpenRef.current = isSearchOpen;
 
   useLayoutEffect(() => {
     if (!isNavOpen) {
@@ -34,10 +36,18 @@ export function NavigationContainer({
     let locked = false;
 
     let placing = false;
+    let menuPinned = false;
     const frameHeight = window.innerHeight;
+    const previousScrollBehavior = html.style.scrollBehavior;
 
     const placeNav = () => {
       if (placing || !nav || !media.matches) {
+        return;
+      }
+
+      const searchActive = isSearchOpenRef.current;
+
+      if (!searchActive && menuPinned) {
         return;
       }
 
@@ -45,8 +55,8 @@ export function NavigationContainer({
 
       const header = nav.closest("header");
       const viewport = window.visualViewport;
-      const offsetTop = viewport?.offsetTop ?? 0;
-      const offsetLeft = viewport?.offsetLeft ?? 0;
+      const offsetTop = searchActive ? (viewport?.offsetTop ?? 0) : 0;
+      const offsetLeft = searchActive ? (viewport?.offsetLeft ?? 0) : 0;
 
       if (header) {
         header.style.position = "fixed";
@@ -69,6 +79,7 @@ export function NavigationContainer({
       nav.style.width = "100%";
       nav.style.height = "100%";
       nav.style.marginTop = "0px";
+      menuPinned = !searchActive;
       placing = false;
     };
 
@@ -109,6 +120,7 @@ export function NavigationContainer({
 
       lockedScrollY = window.scrollY;
       lockedPath = window.location.pathname;
+      html.style.scrollBehavior = "auto";
       html.style.overflow = "hidden";
       body.style.position = "fixed";
       body.style.top = `-${lockedScrollY}px`;
@@ -133,7 +145,6 @@ export function NavigationContainer({
       body.style.width = "";
       body.style.overflow = "";
       body.style.overscrollBehavior = "";
-      const previousScrollBehavior = html.style.scrollBehavior;
       html.style.scrollBehavior = "auto";
       const samePage = window.location.pathname === lockedPath;
       const target = samePage ? lockedScrollY : 0;
