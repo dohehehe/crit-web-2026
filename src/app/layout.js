@@ -12,6 +12,12 @@ import { SiteAnalytics } from "@/components/analytics/SiteAnalytics";
 import { GoogleAnalytics } from '@next/third-parties/google';
 import "./globals.css";
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  interactiveWidget: "overlays-content",
+};
+
 export const metadata = {
   metadataBase: getMetadataBaseUrl(),
   title: SITE_NAME,

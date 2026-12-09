@@ -34,6 +34,7 @@ export function NavigationContainer({
     let locked = false;
 
     let placing = false;
+    const frameHeight = window.innerHeight;
 
     const placeNav = () => {
       if (placing || !nav || !media.matches) {
@@ -43,30 +44,21 @@ export function NavigationContainer({
       placing = true;
 
       const header = nav.closest("header");
-      const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+      const viewport = window.visualViewport;
+      const offsetTop = viewport?.offsetTop ?? 0;
+      const offsetLeft = viewport?.offsetLeft ?? 0;
 
       if (header) {
         header.style.position = "fixed";
-        header.style.left = "0px";
-        header.style.right = "0px";
+        header.style.right = "auto";
         header.style.bottom = "auto";
         header.style.width = "100%";
         header.style.margin = "0px";
         header.style.padding = "0px";
         header.style.zIndex = "200";
-        header.style.top = "0px";
-        header.style.height = `${viewportHeight}px`;
-
-        let offset = header.getBoundingClientRect().top;
-
-        if (Math.abs(offset) > 0.5) {
-          header.style.top = `${-offset}px`;
-          offset = header.getBoundingClientRect().top;
-
-          if (Math.abs(offset) > 0.5) {
-            header.style.top = `${(parseFloat(header.style.top) || 0) - offset}px`;
-          }
-        }
+        header.style.left = `${offsetLeft}px`;
+        header.style.top = `${offsetTop}px`;
+        header.style.height = `${frameHeight}px`;
       }
 
       nav.style.position = "absolute";
