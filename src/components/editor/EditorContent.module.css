@@ -91,13 +91,29 @@
     object-fit: cover;
   }
 
+  .galleryCaption {
+    display: block;
+    white-space: pre-line;
+    margin-top: 4px;
+    font-weight: var(--caption-weight) !important;
+    font-style: var(--caption-style) !important;
+    font-size: var(--caption-size) !important;
+    line-height: var(--caption-line-height) !important;
+    letter-spacing: var(--caption-letter-spacing) !important;
+    color: var(--black);
+  }
+
   .galleryItemCaption {
     display: block;
-    font-weight: var(--caption-weight);
-    font-style: var(--caption-style);
-    font-size: var(--caption-size);
-    line-height: var(--caption-line-height);
-    letter-spacing: var(--caption-letter-spacing);
+    font-weight: var(--caption-weight) !important;
+    font-style: var(--caption-style) !important;
+    font-size: var(--caption-size) !important;
+    line-height: var(--caption-line-height) !important;
+    letter-spacing: var(--caption-letter-spacing) !important;
     color: var(--black);
+  }
+
+  .galleryItem:first-child .galleryItemCaption {
+    padding-left: 10px;
   }
 }

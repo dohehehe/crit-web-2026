@@ -302,7 +302,6 @@
 
 .root[data-locale="en"] .quoteCaption,
 .root[data-locale="en"] :global(.cdx-quote__caption) {
-  font-family: "Libre Caslon Text", serif;
   font-weight: var(--body-en-serif-1201-weight);
   font-style: var(--body-en-serif-1201-style);
   font-size: var(--body-en-serif-1201-size);
@@ -714,11 +713,11 @@
 
   .imageCaption,
   .root :global(.image-tool__caption) {
-    font-weight: var(--caption-weight);
-    font-style: var(--caption-style);
-    font-size: var(--caption-size);
-    line-height: var(--caption-line-height);
-    letter-spacing: var(--caption-letter-spacing);
+    font-weight: var(--caption-weight) !important;
+    font-style: var(--caption-style) !important;
+    font-size: var(--caption-size) !important;
+    line-height: var(--caption-line-height) !important;
+    letter-spacing: var(--caption-letter-spacing) !important;
     color: var(--black);
   }
 
@@ -743,5 +742,14 @@
     font-size: var(--mobile-caption-en-size);
     line-height: var(--mobile-caption-en-line-height);
     letter-spacing: var(--mobile-caption-en-letter-spacing);
+  }
+
+  .root[data-locale="en"] .quoteCaption,
+  .root[data-locale="en"] :global(.cdx-quote__caption) {
+    font-weight: var(--mobile-body-en-serif-weight);
+    font-style: var(--mobile-body-en-serif-style);
+    font-size: var(--mobile-body-en-serif-size);
+    line-height: var(--mobile-body-en-serif-line-height);
+    letter-spacing: var(--mobile-body-en-serif-letter-spacing);
   }
 }

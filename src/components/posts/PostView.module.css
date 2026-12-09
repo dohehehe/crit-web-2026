@@ -445,6 +445,7 @@
   color: inherit;
   margin-top: 0px;
   margin-bottom: 60px;
+  border-top: 1px solid var(--black);
 }
 
 .banner {
@@ -649,7 +650,7 @@
   }
 
   .asideTagTitle {
-    padding-top: 6px;
+    padding-top: 0px;
   }
 
   .asideTitle {
