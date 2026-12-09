@@ -49,7 +49,7 @@
   }
 
   .list {
-    row-gap: 40px;
+    row-gap: 48px;
     grid-template-columns: minmax(0, 1fr);
   }
 }
