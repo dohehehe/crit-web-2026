@@ -21,12 +21,12 @@
 }
 
 .thumbnailCaption {
-  margin: 4px 0 0 10px;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 20px;
-  letter-spacing: 0%;
-  margin-bottom: 20px;
+  margin: 4px 0 22px 8px;
+  font-weight: var(--caption-1201-weight);
+  font-style: var(--caption-1201-style);
+  font-size: var(--caption-1201-size);
+  line-height: var(--caption-1201-line-height);
+  letter-spacing: var(--caption-1201-letter-spacing);
 }
 
 .thumbnailCaptionWithSwitch {
@@ -121,6 +121,7 @@
   font-weight: 600;
   line-height: 26.4px;
   letter-spacing: 0%;
+  font-family: Pretendard;
 }
 
 .langueSwitchButtonEn {
@@ -133,6 +134,7 @@
   font-weight: 500;
   line-height: 26.4px;
   letter-spacing: 0%;
+  font-family: Pretendard;
 }
 
 .langueSwitchButtonActive {
@@ -200,10 +202,14 @@
   /* gap: 3px; */
 }
 
+.aside > :nth-last-child(2) {
+  margin-bottom: 66px;
+}
+
 .asideItem {
   display: flex;
   gap: 5px;
-  padding: 12px 24px;
+  padding: 9px 24px 10px;
   border-top: 1px solid var(--black);
   align-items: flex-start;
 }
@@ -221,6 +227,11 @@
 .asideTitle {
   width: calc((100vw - 48px - 900px) / 2);
   line-height: 29px;
+  font-weight: var(--menu-en-1201-weight);
+  font-style: var(--menu-en-1201-style);
+  font-size: var(--menu-en-1201-size);
+  line-height: var(--menu-en-1201-line-height);
+  letter-spacing: var(--menu-en-1201-letter-spacing);
 }
 
 .asideIssueTitle {
@@ -231,7 +242,7 @@
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  padding: 0;
+  padding: 3px 0;
   border: none;
   background: none;
   color: inherit;
@@ -255,11 +266,15 @@
   text-underline-offset: 35%;
 }
 
+.asideTagTitle {
+  padding-top: 4px;
+}
+
 .tagList {
   margin: 0;
   display: flex;
   list-style: none;
-  gap: 10px 20px;
+  gap: 10px 22px;
   max-width: 900px;
   flex-grow: 1;
   flex-wrap: wrap;
@@ -267,11 +282,12 @@
 
 .tagItem {
   margin: 0;
-  font-weight: 500;
-  font-size: 26px;
-  line-height: 36px;
-  letter-spacing: 0%;
   flex-shrink: 0;
+  font-weight: var(--tag-row-1201-weight);
+  font-style: var(--tag-row-1201-style);
+  font-size: var(--tag-row-1201-size);
+  line-height: var(--tag-row-1201-line-height);
+  letter-spacing: var(--tag-row-1201-letter-spacing);
 }
 
 .tagCategory a {
@@ -295,6 +311,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  margin-bottom: 30px;
 }
 
 .authorNameList {
@@ -385,12 +402,49 @@
   color: inherit;
 }
 
+.issuePostTitle {
+  font-weight: var(--thumb-title-1201-weight);
+  font-style: var(--thumb-title-1201-style);
+  font-size: var(--thumb-title-1201-size);
+  line-height: var(--thumb-title-1201-line-height);
+  letter-spacing: var(--thumb-title-1201-letter-spacing);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.issuePostTitle::after {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 24px;
+  flex-shrink: 0;
+  clip-path: polygon(100% 0, 100% 100%, 0 50%);
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.issuePostItem:hover .issuePostTitle::after,
+.issuePostItem:focus-visible .issuePostTitle::after {
+  opacity: 1;
+}
+
+.issuePostAuthor {
+  font-weight: var(--body-17-5-1201-weight);
+  font-style: var(--body-17-5-1201-style);
+  font-size: var(--body-17-5-1201-size);
+  line-height: var(--body-17-5-1201-line-height);
+  letter-spacing: var(--body-17-5-1201-letter-spacing);
+}
+
 .bannerLink {
   display: block;
   width: 100%;
   text-decoration: none;
   color: inherit;
-  margin-top: 60px;
+  margin-top: 0px;
+  margin-bottom: 60px;
 }
 
 .banner {
@@ -403,6 +457,10 @@
 .bannerImage {
   object-fit: cover;
   object-position: left top;
+}
+
+.asideItemIssue {
+  /* padding-bottom: 66px; */
 }
 
 @media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
@@ -480,10 +538,15 @@
 
   .thumbnailCaption {
     margin-bottom: 16px;
+    font-weight: var(--caption-weight);
+    font-style: var(--caption-style);
+    font-size: var(--caption-size);
+    line-height: var(--caption-line-height);
+    letter-spacing: var(--caption-letter-spacing);
   }
 
   .thumbnailCaptionWithSwitch {
-    margin-bottom: 23px;
+    margin-bottom: 27px;
   }
 
   .header {
@@ -568,7 +631,11 @@
   }
 
   .bannerLink {
-    margin-top: 100px;
+    margin-bottom: 32px;
+  }
+
+  .aside > :nth-last-child(2) {
+    margin-bottom: 100px;
   }
 
   .asideItem {
@@ -577,9 +644,25 @@
     gap: 11.32px;
   }
 
+  .asideButton {
+    padding: 0;
+  }
+
+  .asideTagTitle {
+    padding-top: 6px;
+  }
+
+  .asideTitle {
+    font-weight: var(--menu-en-weight);
+    font-style: var(--menu-en-style);
+    font-size: var(--menu-en-size);
+    line-height: var(--menu-en-line-height);
+    letter-spacing: var(--menu-en-letter-spacing);
+  }
+
   .asideItemIssue {
     padding-top: 6px;
-    padding-bottom: 0px;
+    /* padding-bottom: 100px; */
   }
 
   .tagList {
@@ -589,14 +672,15 @@
 
   .tagItem {
     font-family: Pretendard;
-    font-weight: 500;
-    font-size: 22px;
-    line-height: 24px;
-    letter-spacing: 0%;
+    font-weight: var(--mobile-tag-row-weight);
+    font-style: var(--mobile-tag-row-style);
+    font-size: var(--mobile-tag-row-size);
+    line-height: var(--mobile-tag-row-line-height);
+    letter-spacing: var(--mobile-tag-row-letter-spacing);
   }
 
   .issuePostList {
-    margin-top: 22px;
+    margin-top: 19px;
   }
 
   .authorContainer {
@@ -636,5 +720,25 @@
     margin-top: 4.68px;
     margin-bottom: 4.68px;
     border: solid 0.96px var(--gray-65);
+  }
+
+  .issuePostTitle {
+    font-weight: var(--thumb-title-weight);
+    font-style: var(--thumb-title-style);
+    font-size: var(--thumb-title-size);
+    line-height: var(--thumb-title-line-height);
+    letter-spacing: var(--thumb-title-letter-spacing);
+  }
+
+  .issuePostTitle::after {
+    display: none;
+  }
+
+  .issuePostAuthor {
+    font-weight: var(--mobile-body-16-weight);
+    font-style: var(--mobile-body-16-style);
+    font-size: var(--mobile-body-16-size);
+    line-height: var(--mobile-body-16-line-height);
+    letter-spacing: var(--mobile-body-16-letter-spacing);
   }
 }

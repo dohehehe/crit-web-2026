@@ -19,7 +19,7 @@ function SubmitButton() {
   return (
     <button
       type="submit"
-      className={`tag-keyword ${styles.submit}`}
+      className={`${styles.button} ${styles.submit}`}
       disabled={pending}
     >
       {pending ? "가입 중…" : "가입하기"}
@@ -45,14 +45,14 @@ export function SubscriptionForm({ intro = null }) {
 
   return (
     <div className={styles.page}>
-      <header className={`${styles.header} ${styles.subscriptionHeader}`}>
-        <h1 className={`menu-kr ${styles.subscriptionTitle}`}>구독 회원 가입</h1>
+      <header className={styles.header}>
+        <h1 className={styles.title}>구독 회원 가입</h1>
         {intro}
       </header>
 
       <form className={styles.form} action={formAction}>
         <label className={styles.field}>
-          <span className="caption">이름</span>
+          <span className={styles.fieldTitle}>이름</span>
           <input
             className={styles.input}
             type="text"
@@ -63,7 +63,7 @@ export function SubscriptionForm({ intro = null }) {
         </label>
 
         <label className={styles.field}>
-          <span className="caption">이메일</span>
+          <span className={styles.fieldTitle}>이메일</span>
           <input
             className={styles.input}
             type="email"
@@ -74,7 +74,7 @@ export function SubscriptionForm({ intro = null }) {
         </label>
 
         <label className={styles.field}>
-          <span className="caption">비밀번호</span>
+          <span className={styles.fieldTitle}>비밀번호</span>
           <input
             className={styles.input}
             type="password"
@@ -86,7 +86,7 @@ export function SubscriptionForm({ intro = null }) {
         </label>
 
         <label className={styles.field}>
-          <span className="caption">비밀번호 확인</span>
+          <span className={styles.fieldTitle}>비밀번호 확인</span>
           <input
             className={styles.input}
             type="password"
@@ -105,7 +105,7 @@ export function SubscriptionForm({ intro = null }) {
               name="privacyConsent"
               required
             />
-            <span className={`p ${styles.checkboxLabel}`}>
+            <span className={styles.checkboxLabel}>
               <Link
                 href="/privacy"
                 className={styles.checkboxLink}
@@ -124,21 +124,21 @@ export function SubscriptionForm({ intro = null }) {
               type="checkbox"
               name="newsletterConsent"
             />
-            <span className={`p ${styles.checkboxLabel}`}>
+            <span className={styles.checkboxLabel}>
               뉴스레터 및 이벤트 소식 수신에 동의합니다
             </span>
           </label>
         </div>
 
         {state?.error ? (
-          <p className={`p ${styles.error}`} role="alert">
+          <p className={styles.error} role="alert">
             {state.error}
           </p>
         ) : null}
 
         <div className={styles.actions}>
           <SubmitButton />
-          <p className={`tag-keyword gray-65 ${styles.footerLink}`}>
+          <p className={`${styles.button} ${styles.footerLink}`}>
             <Link href="/login">로그인하기</Link>
           </p>
         </div>

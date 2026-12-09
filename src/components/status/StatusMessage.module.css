@@ -1,11 +1,27 @@
 @import "../../app/breakpoints.css";
 
 .section {
-  padding: 60px 24px 0;
+  padding: 66px 24px 0;
+}
+
+.title {
+  font-weight: var(--thumb-title-1201-weight);
+  font-style: var(--thumb-title-1201-style);
+  font-size: var(--thumb-title-1201-size);
+  line-height: var(--thumb-title-1201-line-height);
+  letter-spacing: var(--thumb-title-1201-letter-spacing);
 }
 
 @media (max-width: var(--breakpoint-tablet)) {
   .section {
-    padding: 60px 10px 0;
+    padding: 40px 10px 0;
+  }
+
+  .title {
+    font-weight: var(--thumb-title-weight);
+    font-style: var(--thumb-title-style);
+    font-size: var(--thumb-title-size);
+    line-height: var(--thumb-title-line-height);
+    letter-spacing: var(--thumb-title-letter-spacing);
   }
 }

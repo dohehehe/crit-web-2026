@@ -36,7 +36,7 @@
 
 .infoList {
   display: flex;
-  gap: 17px;
+  gap: 14px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -95,7 +95,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .labelEn,
   .labelKr {
     transition: none;
@@ -146,7 +145,6 @@
 }
 
 @media (max-width: var(--breakpoint-tablet)) and (min-width: calc(var(--breakpoint-mobile) + 1px)) {
-
   .infoPanel.open .labelEn,
   .infoPanel.open .labelKr {
     position: static;
@@ -172,5 +170,9 @@
   .infoPanel {
     margin-left: unset;
     align-items: flex-start;
+  }
+
+  .infoPanel.open {
+    gap: 36px;
   }
 }

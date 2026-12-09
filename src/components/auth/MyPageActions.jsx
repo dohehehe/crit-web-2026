@@ -11,7 +11,11 @@ function LogoutSubmit() {
   const { pending } = useFormStatus();
 
   return (
-    <button type="submit" className={`tag-keyword ${styles.actionButton}`} disabled={pending}>
+    <button
+      type="submit"
+      className={`${styles.button} ${styles.actionButton}`}
+      disabled={pending}
+    >
       {pending ? "로그아웃 중…" : "로그아웃"}
     </button>
   );
@@ -43,7 +47,7 @@ export function MyPageActions() {
         </form>
         <button
           type="button"
-          className={`tag-keyword ${styles.actionButton} ${styles.unsubscribe}`}
+          className={`${styles.button} ${styles.actionButton} ${styles.unsubscribe}`}
           onClick={() => setShowUnsubscribeConfirm(true)}
           disabled={pending}
         >
@@ -51,7 +55,7 @@ export function MyPageActions() {
         </button>
       </div>
       {error ? (
-        <p className={`caption ${styles.actionError}`} role="alert">
+        <p className={styles.actionError} role="alert">
           {error}
         </p>
       ) : null}

@@ -14,7 +14,7 @@ function SubmitButton() {
   return (
     <button
       type="submit"
-      className={`tag-keyword ${styles.submit}`}
+      className={`${styles.button} ${styles.submit}`}
       disabled={pending}
     >
       {pending ? "로그인 중…" : "로그인하기"}
@@ -37,16 +37,16 @@ export function LoginForm({ registered, passwordReset, nextPath }) {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <h1 className="menu-kr">로그인</h1>
+        <h1 className={styles.title}>로그인</h1>
 
         {registered ? (
-          <p className={`p ${styles.success}`} role="status">
+          <p className={styles.success} role="status">
             회원가입이 완료되었습니다. 로그인해 주세요.
           </p>
         ) : null}
 
         {passwordReset ? (
-          <p className={`p ${styles.success}`} role="status">
+          <p className={styles.success} role="status">
             비밀번호가 변경되었습니다. 새 비밀번호로 로그인해 주세요.
           </p>
         ) : null}
@@ -55,7 +55,7 @@ export function LoginForm({ registered, passwordReset, nextPath }) {
       <form className={styles.form} action={formAction}>
         {nextPath ? <input type="hidden" name="next" value={nextPath} /> : null}
         <label className={styles.field}>
-          <span className="tag-keyword">이메일</span>
+          <span className={styles.fieldTitle}>이메일</span>
           <input
             className={styles.input}
             type="email"
@@ -66,9 +66,7 @@ export function LoginForm({ registered, passwordReset, nextPath }) {
         </label>
 
         <label className={styles.field}>
-          <span className={styles.fieldLabelRow}>
-            <span className="tag-keyword">비밀번호</span>
-          </span>
+          <span className={styles.fieldTitle}>비밀번호</span>
           <input
             className={styles.input}
             type="password"
@@ -79,7 +77,7 @@ export function LoginForm({ registered, passwordReset, nextPath }) {
         </label>
 
         {state?.error ? (
-          <p className={`p ${styles.error}`} role="alert">
+          <p className={styles.error} role="alert">
             {state.error}
           </p>
         ) : null}
@@ -89,13 +87,13 @@ export function LoginForm({ registered, passwordReset, nextPath }) {
           <div className={styles.footerLink}>
             <Link
               href="/subscription"
-              className={`${styles.footerLinkButton} tag-keyword gray-65`}
+              className={`${styles.button} ${styles.footerLink}`}
             >
-              회원가입
+              구독 회원 가입
             </Link>
             <button
               type="button"
-              className={`${styles.footerLinkButton} tag-keyword gray-65`}
+              className={`${styles.button} ${styles.footerLink}`}
               onClick={() => setShowForgotPassword(true)}
             >
               비밀번호 찾기

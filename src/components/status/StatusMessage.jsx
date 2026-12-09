@@ -4,7 +4,7 @@ export function StatusMessage({ children }) {
   return (
     <main>
       <section className={styles.section}>
-        <h1 className="thumb-title">{children}</h1>
+        <h1 className={styles.title}>{children}</h1>
       </section>
     </main>
   );
