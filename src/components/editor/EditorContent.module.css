@@ -126,8 +126,8 @@
 
   .galleryItemCaption {
     display: block;
-    width: 100cqi;
-    min-width: 0;
+    width: 0;
+    min-width: min(100%, 100cqi);
     max-width: 100cqi;
     color: var(--black);
   }
