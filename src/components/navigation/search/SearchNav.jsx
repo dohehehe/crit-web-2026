@@ -21,7 +21,7 @@ export function SearchNav() {
 
   useEffect(() => {
     if (isSearchOpen) {
-      inputRef.current?.focus();
+      inputRef.current?.focus({ preventScroll: true });
     }
   }, [isSearchOpen]);
 

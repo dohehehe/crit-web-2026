@@ -273,7 +273,8 @@
     top: 0;
     right: 0;
     width: 100%;
-    height: 100dvh;
+    height: 100vh;
+    height: 100lvh;
     margin: 0;
     padding: 0;
     z-index: 200;
@@ -353,10 +354,14 @@
 
   .navContainer.open .navActions {
     /* box-shadow: inset 0 0 10px 10px green; */
-    position: fixed;
+    position: absolute;
     top: 10px;
     right: 10px;
+    left: 10px;
     z-index: 100;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
     margin-top: 0;
     margin-right: 0;
   }
