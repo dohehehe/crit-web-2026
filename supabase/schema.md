@@ -2,7 +2,7 @@
 
 > Auto-generated. Run `npm run supabase:schema` to refresh.
 
-- Updated: 2026-11-22T07:34:29.121Z
+- Updated: 2026-12-09T18:33:49.399Z
 - Tables: 16
 
 ## `authors`
@@ -48,6 +48,7 @@
 | `created_at` | timestamp with time zone | yes | now() |  |
 | `description` | jsonb | no |  |  |
 | `id` | uuid | yes | gen_random_uuid() | PK |
+| `link_url` | text | no |  |  |
 | `name` | text | no |  |  |
 | `name_en` | text | no |  |  |
 | `order` | numeric | no |  |  |
@@ -70,7 +71,7 @@
 
 | Column | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `cover_img` | jsonb | no |  | `{ url, caption_kr, author_id }` |
+| `cover_img` | jsonb | no |  |  |
 | `created_at` | timestamp with time zone | yes | now() |  |
 | `description` | jsonb | no |  |  |
 | `file_url` | text | no |  |  |
