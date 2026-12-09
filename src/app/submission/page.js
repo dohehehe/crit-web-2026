@@ -25,7 +25,7 @@ export default async function SubmissionPage() {
   const submissionText = await getSubmissionText();
 
   return (
-    <main>
+    <main className={styles.main}>
       <div className={styles.page}>
         <header className={styles.header}>
           <h1 className={styles.title}>투고 안내</h1>
