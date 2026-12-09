@@ -294,6 +294,12 @@
   --mobile-tag-row-size: 22px;
   --mobile-tag-row-line-height: 24px;
   --mobile-tag-row-letter-spacing: 0;
+
+  --mobile-body-en-serif-weight: 400;
+  --mobile-body-en-serif-style: regular;
+  --mobile-body-en-serif-size: 15.25px;
+  --mobile-body-en-serif-line-height: 22px;
+  --mobile-body-en-serif-letter-spacing: 0.015em;
 }
 
 /* Tablet (480px ~ 1020px): desktop typography applies until overrides are added */
