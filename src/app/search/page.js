@@ -43,7 +43,10 @@ export default async function SearchPage({ searchParams }) {
   let tagLabel = null;
 
   if (hasTag) {
-    [posts, tagLabel] = await Promise.all([searchByTag(tag), getSearchTagLabel(tag)]);
+    [posts, tagLabel] = await Promise.all([
+      searchByTag(tag),
+      getSearchTagLabel(tag),
+    ]);
   } else if (hasQuery) {
     ({ posts, authors } = await searchByQuery(trimmedQuery));
   }
@@ -53,30 +56,30 @@ export default async function SearchPage({ searchParams }) {
 
   return (
     <main className={styles.main}>
-
       {!hasQuery && !hasTag ? (
-        <header className={`thumb-title ${styles.header}`}>
+        <header className={styles.header}>
           <span>검색어를 입력하세요.</span>
         </header>
       ) : hasResults ? (
         <>
           {resultLabel ? (
-            <header className={`thumb-title ${styles.header}`}>
+            <header className={styles.header}>
               <span>Search Result for: {resultLabel}</span>
             </header>
           ) : null}
 
           <div className={styles.results}>
             {authors.length > 0 ? <PostSearchList entries={authors} /> : null}
-            {posts.length > 0 ? <PostList posts={posts} showSectionLabel /> : null}
+            {posts.length > 0 ? (
+              <PostList posts={posts} showSectionLabel />
+            ) : null}
           </div>
         </>
       ) : (
-        <header className={`thumb-title ${styles.header}`}>
+        <header className={styles.header}>
           <span>검색 결과가 없습니다.</span>
         </header>
       )}
-
     </main>
   );
 }
