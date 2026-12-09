@@ -152,6 +152,11 @@
 
 }
 
+.editorNameLink {
+  color: inherit;
+  text-decoration: none;
+}
+
 .editorNameEn {
   margin: 0;
   color: var(--gray-65);

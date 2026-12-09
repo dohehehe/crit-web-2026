@@ -10,7 +10,7 @@ import { normalizeBlocks } from "@/lib/editorjs/normalizeBlocks";
 import EditorClient from "@/components/admin/shared/editor/EditorClient";
 import styles from "@/components/admin/shared/post-form.module.css";
 
-const EDITOR_SELECT = "id,name,name_en,description,order";
+const EDITOR_SELECT = "id,name,name_en,link_url,description,order";
 const LIST_HREF = infoListHref("editors");
 
 function parseContent(content) {
@@ -37,6 +37,7 @@ function emptyForm() {
   return {
     name: "",
     name_en: "",
+    link_url: "",
     order: "",
   };
 }
@@ -45,6 +46,7 @@ function editorToForm(editor) {
   return {
     name: editor.name ?? "",
     name_en: editor.name_en ?? "",
+    link_url: editor.link_url ?? "",
     order: editor.order == null ? "" : String(editor.order),
   };
 }
@@ -105,6 +107,7 @@ function EditorsFormFields({ mode, editorId, initialValues, initialContent }) {
     const payload = {
       name: form.name.trim() || null,
       name_en: form.name_en.trim() || null,
+      link_url: form.link_url.trim() || null,
       order: parseOrder(form.order),
       description,
     };
@@ -167,6 +170,17 @@ function EditorsFormFields({ mode, editorId, initialValues, initialContent }) {
             type="text"
             value={form.name_en}
             onChange={(event) => updateField("name_en", event.target.value)}
+          />
+        </label>
+
+        <label className={styles.field}>
+          <span className="caption">링크</span>
+          <input
+            className={styles.input}
+            type="url"
+            value={form.link_url}
+            onChange={(event) => updateField("link_url", event.target.value)}
+            placeholder="https://"
           />
         </label>
 
