@@ -59,7 +59,7 @@ export function ForgotPasswordForm({ onBack }) {
           <SubmitButton />
           <button
             type="button"
-            className={`${styles.button} ${styles.textButton}`}
+            className={`${styles.button} ${styles.footerLink}`}
             onClick={onBack}
           >
             로그인으로 돌아가기

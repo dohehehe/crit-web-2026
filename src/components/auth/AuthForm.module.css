@@ -68,7 +68,6 @@
   flex-direction: column;
   gap: 12px;
   margin-top: 10px;
-  margin-bottom: 10px;
 }
 
 .checkboxField {
@@ -128,6 +127,7 @@
   flex-direction: column;
   gap: 12px;
   align-items: flex-start;
+  margin-top: 12px;
 }
 
 .button {
@@ -231,7 +231,6 @@
   }
 
   .checkboxFields {
-    margin-bottom: 12px;
     margin-top: 12px;
     gap: 12px;
   }
@@ -255,6 +254,7 @@
   }
 
   .actions {
+    margin-top: 12px;
     gap: 10px;
   }
 

@@ -53,14 +53,23 @@ const NAVIGATION_SUB_ITEMS = [
   INFO_NAV_ITEMS.find((item) => item.href === "/notice"),
   INFO_NAV_ITEMS.find((item) => item.href === "/submission"),
   INFO_NAV_ITEMS.find((item) => item.href === "/subscription"),
+  INFO_NAV_ITEMS.find((item) => item.href === "/login"),
   MYPAGE_NAV_ITEM,
   PRIVACY_NAV_ITEM,
 ];
 
 export function getNavigationSubTitle(pathname) {
-  const item = NAVIGATION_SUB_ITEMS.find(
-    (entry) => entry && isInfoNavActive(pathname, entry.href)
-  );
+  const item = NAVIGATION_SUB_ITEMS.find((entry) => {
+    if (!entry) {
+      return false;
+    }
+
+    if (entry.href === "/login") {
+      return pathname === "/login";
+    }
+
+    return isInfoNavActive(pathname, entry.href);
+  });
 
   return item?.activeLabel ?? null;
 }
