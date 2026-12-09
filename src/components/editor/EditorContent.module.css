@@ -1,5 +1,7 @@
 .galleryBlock {
   margin: 0;
+  min-width: 0;
+  max-width: 100%;
   word-break: break-all;
 }
 
@@ -86,6 +88,10 @@
 }
 
 @media (max-width: var(--breakpoint-mobile)) {
+  .galleryViewportWrap {
+    container-type: inline-size;
+  }
+
   .galleryTrack {
     min-height: 200px;
   }
@@ -114,12 +120,15 @@
     font-size: var(--caption-size) !important;
     line-height: var(--caption-line-height) !important;
     letter-spacing: var(--caption-letter-spacing) !important;
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
   }
 
   .galleryItemCaption {
     display: block;
+    width: 100cqi;
+    min-width: 0;
+    max-width: 100cqi;
     color: var(--black);
   }
 
