@@ -404,6 +404,26 @@
   font-size: var(--thumb-title-1201-size);
   line-height: var(--thumb-title-1201-line-height);
   letter-spacing: var(--thumb-title-1201-letter-spacing);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.issuePostTitle::after {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 24px;
+  flex-shrink: 0;
+  clip-path: polygon(100% 0, 100% 100%, 0 50%);
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.issuePostItem:hover .issuePostTitle::after,
+.issuePostItem:focus-visible .issuePostTitle::after {
+  opacity: 1;
 }
 
 .issuePostAuthor {
@@ -700,6 +720,10 @@
     font-size: var(--thumb-title-size);
     line-height: var(--thumb-title-line-height);
     letter-spacing: var(--thumb-title-letter-spacing);
+  }
+
+  .issuePostTitle::after {
+    display: none;
   }
 
   .issuePostAuthor {
