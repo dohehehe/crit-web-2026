@@ -82,7 +82,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .labelEn,
   .labelKr {
     transition: none;
@@ -94,13 +93,12 @@
     text-align: left;
   }
 
-
   .sectionList.menuOpen .list {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     flex-wrap: nowrap;
-    gap: 4px;
+    gap: 3px;
   }
 
   .sectionList.menuOpen .list a {
@@ -120,7 +118,6 @@
 }
 
 @media (max-width: var(--breakpoint-tablet)) and (min-width: calc(var(--breakpoint-mobile) + 1px)) {
-
   .sectionList.menuOpen .labelEn,
   .sectionList.menuOpen .labelKr {
     position: static;
