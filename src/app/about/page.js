@@ -88,10 +88,16 @@ export default async function AboutPage() {
               className={`${styles.section} ${styles.manifesto}${visibleEditors.length === 0 && !hasAuthors ? ` ${styles.manifestoLast}` : ""}`}
               aria-labelledby="about-manifesto-heading"
             >
-              <h2 id="about-manifesto-heading" className={`${styles.sectionTitle} ${styles.manifestoTitle}`}>
+              <h2
+                id="about-manifesto-heading"
+                className={`${styles.sectionTitle} ${styles.manifestoTitle}`}
+              >
                 Crit.Manifesto
               </h2>
-              <EditorContent contents={manifestoText} proseStyles={manifestoProseStyles} />
+              <EditorContent
+                contents={manifestoText}
+                proseStyles={manifestoProseStyles}
+              />
             </section>
           ) : null}
 
@@ -101,18 +107,41 @@ export default async function AboutPage() {
               className={`${styles.section} ${styles.editors}${hasIntro ? "" : ` ${styles.editorsFirst}`}`}
               aria-labelledby="about-editors-heading"
             >
-              <h2 id="about-editors-heading" className={`${styles.sectionTitle} ${styles.editorsTitle}`}>
+              <h2
+                id="about-editors-heading"
+                className={`${styles.sectionTitle} ${styles.editorsTitle}`}
+              >
                 Editors
               </h2>
               <ul className={styles.editorList}>
-                {visibleEditors.map((editor) => (
-                  <li key={editor.id} className={styles.editor}>
-                    <h3 className={styles.editorName}>{editorHeading(editor)}</h3>
-                    {editor.description ? (
-                      <EditorContent contents={editor.description} proseStyles={editorsProseStyles} />
-                    ) : null}
-                  </li>
-                ))}
+                {visibleEditors.map((editor) => {
+                  const heading = editorHeading(editor);
+
+                  return (
+                    <li key={editor.id} className={styles.editor}>
+                      <h3 className={styles.editorName}>
+                        {editor.linkUrl ? (
+                          <a
+                            href={editor.linkUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.editorNameLink}
+                          >
+                            {heading}
+                          </a>
+                        ) : (
+                          heading
+                        )}
+                      </h3>
+                      {editor.description ? (
+                        <EditorContent
+                          contents={editor.description}
+                          proseStyles={editorsProseStyles}
+                        />
+                      ) : null}
+                    </li>
+                  );
+                })}
               </ul>
             </section>
           ) : null}
@@ -123,13 +152,19 @@ export default async function AboutPage() {
               className={`${styles.section} ${styles.authors}${hasIntro || visibleEditors.length > 0 ? "" : ` ${styles.authorsFirst}`}`}
               aria-labelledby="about-authors-heading"
             >
-              <h2 id="about-authors-heading" className={`${styles.sectionTitle} ${styles.authorsTitle}`}>
+              <h2
+                id="about-authors-heading"
+                className={`${styles.sectionTitle} ${styles.authorsTitle}`}
+              >
                 Contributors
               </h2>
               <ul className={styles.authorList}>
                 {authors.map((author) => (
                   <li key={author.id}>
-                    <Link href={getAuthorPath(author)} className={styles.authorLink}>
+                    <Link
+                      href={getAuthorPath(author)}
+                      className={styles.authorLink}
+                    >
                       {author.name}
                     </Link>
                   </li>
@@ -147,10 +182,22 @@ export default async function AboutPage() {
             </h2>
             <ul className={styles.creditsList}>
               <li className={styles.creditsItem}>
-                <a href="https://frontdoor.kr/" target="_blank" title="Design: front-door">Design: front-door</a>
+                <a
+                  href="https://frontdoor.kr/"
+                  target="_blank"
+                  title="Design: front-door"
+                >
+                  Design: front-door
+                </a>
               </li>
               <li className={styles.creditsItem}>
-                <a href="https://www.linkedin.com/in/dohee-kwak-521650172/" target="_blank" title="Web Development: Dohee Kwak">Web Development: Dohee Kwak</a>
+                <a
+                  href="https://www.doheekwak.com"
+                  target="_blank"
+                  title="Web Development: Dohee Kwak"
+                >
+                  Web Development: Dohee Kwak
+                </a>
               </li>
             </ul>
           </section>
@@ -162,7 +209,6 @@ export default async function AboutPage() {
           표시할 소개가 없습니다.
         </p>
       ) : null}
-
     </main>
   );
 }
