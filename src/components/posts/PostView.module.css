@@ -33,7 +33,6 @@
   margin-bottom: 36px;
 }
 
-
 .thumbnailImage {
   display: block;
   width: 100%;
@@ -150,7 +149,6 @@
   letter-spacing: var(--title-h1-1201-letter-spacing);
 }
 
-
 .subtitle {
   margin-bottom: 16px;
   font-weight: var(--thumb-title-1201-weight);
@@ -217,9 +215,8 @@
 
 :global(html.channelBackground) .date,
 :global(html:has([data-channel-section])) .date {
-  color: #8C8C8C;
+  color: #8c8c8c;
 }
-
 
 .asideTitle {
   width: calc((100vw - 48px - 900px) / 2);
@@ -347,13 +344,11 @@
   letter-spacing: var(--tag-row-1201-letter-spacing);
 }
 
-
 .authorCardInfo {
   display: flex;
   flex-direction: row;
   gap: 32px;
 }
-
 
 .authorCardImage {
   width: 100px;
@@ -367,12 +362,9 @@
   border: solid 1.07px var(--gray-65);
 }
 
-
-
 .authorCardDescription {
   margin: 0;
 }
-
 
 .issuePostList {
   margin: 0;
@@ -383,7 +375,6 @@
   flex-direction: column;
   gap: 12px;
 }
-
 
 .issuePostItem {
   display: flex;
@@ -434,10 +425,9 @@
 }
 
 @media (max-width: 1255px) {
-
   .aside {
-    margin: 0 -10px;
-    width: unset;
+    margin: 0 -24px;
+    width: 100vw;
   }
 
   .asideItem {
@@ -448,6 +438,11 @@
     align-items: center;
     /* max-width: 800px;
     margin: 0 auto; */
+  }
+
+  .asideButton {
+    max-width: 900px;
+    width: 100%;
   }
 
   .asideTitle {
@@ -467,6 +462,14 @@
 
   .issuePostList {
     margin-top: 30px;
+    max-width: 900px;
+    width: 100%;
+  }
+}
+
+@media (max-width: var(--breakpoint-tablet)) {
+  .aside {
+    margin: 0 -10px;
   }
 }
 
@@ -483,7 +486,8 @@
     margin-bottom: 23px;
   }
 
-  .header {}
+  .header {
+  }
 
   .langueSwitch {
     margin-top: 5px;
@@ -518,7 +522,6 @@
     letter-spacing: 1%;
     word-break: keep-all;
   }
-
 
   .subtitle {
     font-weight: var(--thumb-title-weight);
@@ -612,7 +615,6 @@
     letter-spacing: 0%;
   }
 
-
   .authorCardLink {
     gap: 12px;
   }
@@ -635,7 +637,4 @@
     margin-bottom: 4.68px;
     border: solid 0.96px var(--gray-65);
   }
-
-
-
 }

@@ -91,6 +91,12 @@
   --footer-line-height: 20px;
   --footer-letter-spacing: 0;
 
+  --footer-bold-weight: 700;
+  --footer-bold-style: bold;
+  --footer-bold-size: 14px;
+  --footer-bold-line-height: 18px;
+  --footer-bold-letter-spacing: 0;
+
   --caption-weight: 400;
   --caption-style: normal;
   --caption-size: 14px;
@@ -135,14 +141,14 @@
 
   --title-h1-1201-weight: 600;
   --title-h1-1201-style: semi-bold;
-  --title-h1-1201-size: 57px;
-  --title-h1-1201-line-height: 68px;
+  --title-h1-1201-size: 52px;
+  --title-h1-1201-line-height: 62px;
   --title-h1-1201-letter-spacing: 0.01em;
 
   --title-section-1201-weight: 600;
   --title-section-1201-style: semi-bold;
-  --title-section-1201-size: 57px;
-  --title-section-1201-line-height: 57px;
+  --title-section-1201-size: 52px;
+  --title-section-1201-line-height: 52px;
   --title-section-1201-letter-spacing: 0.01em;
 
   --title-lead-1201-weight: 600;
@@ -299,7 +305,12 @@ body {
 
 body {
   min-height: 100%;
-  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-family:
+    "Pretendard",
+    -apple-system,
+    BlinkMacSystemFont,
+    system-ui,
+    sans-serif;
   font-size: var(--p-size);
   font-weight: var(--p-weight);
   font-style: var(--p-style);
