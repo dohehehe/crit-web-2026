@@ -205,7 +205,7 @@
 .asideItem {
   display: flex;
   gap: 5px;
-  padding: 12px 24px;
+  padding: 9px 24px 10px;
   border-top: 1px solid var(--black);
   align-items: flex-start;
 }
@@ -223,6 +223,11 @@
 .asideTitle {
   width: calc((100vw - 48px - 900px) / 2);
   line-height: 29px;
+  font-weight: var(--menu-en-1201-weight);
+  font-style: var(--menu-en-1201-style);
+  font-size: var(--menu-en-1201-size);
+  line-height: var(--menu-en-1201-line-height);
+  letter-spacing: var(--menu-en-1201-letter-spacing);
 }
 
 .asideIssueTitle {
@@ -233,7 +238,7 @@
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  padding: 0;
+  padding: 3px 0;
   border: none;
   background: none;
   color: inherit;
@@ -257,11 +262,15 @@
   text-underline-offset: 35%;
 }
 
+.asideTagTitle {
+  padding-top: 4px;
+}
+
 .tagList {
   margin: 0;
   display: flex;
   list-style: none;
-  gap: 10px 20px;
+  gap: 10px 22px;
   max-width: 900px;
   flex-grow: 1;
   flex-wrap: wrap;
@@ -269,11 +278,12 @@
 
 .tagItem {
   margin: 0;
-  font-weight: 500;
-  font-size: 26px;
-  line-height: 36px;
-  letter-spacing: 0%;
   flex-shrink: 0;
+  font-weight: var(--tag-row-1201-weight);
+  font-style: var(--tag-row-1201-style);
+  font-size: var(--tag-row-1201-size);
+  line-height: var(--tag-row-1201-line-height);
+  letter-spacing: var(--tag-row-1201-letter-spacing);
 }
 
 .tagCategory a {
@@ -297,6 +307,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  margin-bottom: 30px;
 }
 
 .authorNameList {
@@ -385,6 +396,22 @@
   border: none;
   background: none;
   color: inherit;
+}
+
+.issuePostTitle {
+  font-weight: var(--thumb-title-1201-weight);
+  font-style: var(--thumb-title-1201-style);
+  font-size: var(--thumb-title-1201-size);
+  line-height: var(--thumb-title-1201-line-height);
+  letter-spacing: var(--thumb-title-1201-letter-spacing);
+}
+
+.issuePostAuthor {
+  font-weight: var(--body-17-5-1201-weight);
+  font-style: var(--body-17-5-1201-style);
+  font-size: var(--body-17-5-1201-size);
+  line-height: var(--body-17-5-1201-line-height);
+  letter-spacing: var(--body-17-5-1201-letter-spacing);
 }
 
 .bannerLink {
@@ -589,6 +616,22 @@
     gap: 11.32px;
   }
 
+  .asideButton {
+    padding: 0;
+  }
+
+  .asideTagTitle {
+    padding-top: 6px;
+  }
+
+  .asideTitle {
+    font-weight: var(--menu-en-weight);
+    font-style: var(--menu-en-style);
+    font-size: var(--menu-en-size);
+    line-height: var(--menu-en-line-height);
+    letter-spacing: var(--menu-en-letter-spacing);
+  }
+
   .asideItemIssue {
     padding-top: 6px;
     padding-bottom: 100px;
@@ -601,14 +644,15 @@
 
   .tagItem {
     font-family: Pretendard;
-    font-weight: 500;
-    font-size: 22px;
-    line-height: 24px;
-    letter-spacing: 0%;
+    font-weight: var(--mobile-tag-row-weight);
+    font-style: var(--mobile-tag-row-style);
+    font-size: var(--mobile-tag-row-size);
+    line-height: var(--mobile-tag-row-line-height);
+    letter-spacing: var(--mobile-tag-row-letter-spacing);
   }
 
   .issuePostList {
-    margin-top: 22px;
+    margin-top: 19px;
   }
 
   .authorContainer {
@@ -648,5 +692,21 @@
     margin-top: 4.68px;
     margin-bottom: 4.68px;
     border: solid 0.96px var(--gray-65);
+  }
+
+  .issuePostTitle {
+    font-weight: var(--thumb-title-weight);
+    font-style: var(--thumb-title-style);
+    font-size: var(--thumb-title-size);
+    line-height: var(--thumb-title-line-height);
+    letter-spacing: var(--thumb-title-letter-spacing);
+  }
+
+  .issuePostAuthor {
+    font-weight: var(--mobile-body-16-weight);
+    font-style: var(--mobile-body-16-style);
+    font-size: var(--mobile-body-16-size);
+    line-height: var(--mobile-body-16-line-height);
+    letter-spacing: var(--mobile-body-16-letter-spacing);
   }
 }

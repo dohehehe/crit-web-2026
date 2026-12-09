@@ -248,12 +248,13 @@ export function PostView({ post, issue, issuePosts = [], banner = null }) {
           </section>
         ) : null}
       </article>
+
       <aside className={styles.aside}>
         {isJournal && issue?.fileUrl ? (
-          <div className={`${styles.asideItem} menu-en`}>
+          <div className={styles.asideItem}>
             <IssuePdfLink
               fileUrl={issue.fileUrl}
-              className={`${styles.asideButton} menu-en`}
+              className={`${styles.asideTitle} ${styles.asideButton} `}
             >
               PDF Download
             </IssuePdfLink>
@@ -262,7 +263,7 @@ export function PostView({ post, issue, issuePosts = [], banner = null }) {
 
         {authors.length > 0 ? (
           <div className={styles.asideItem}>
-            <div className={`${styles.asideTitle} menu-en`}>
+            <div className={styles.asideTitle}>
               {authors.length > 1 ? "Authors" : "Author"}
             </div>
             <AuthorAside authors={authors} locale={activeLocale} />
@@ -271,7 +272,7 @@ export function PostView({ post, issue, issuePosts = [], banner = null }) {
 
         {contributors.length > 0 ? (
           <div className={styles.asideItem}>
-            <div className={`${styles.asideTitle} menu-en`}>
+            <div className={styles.asideTitle}>
               {contributors.length > 1 ? "Contributors" : "Contributor"}
             </div>
             <AuthorAside authors={contributors} locale={activeLocale} />
@@ -279,8 +280,10 @@ export function PostView({ post, issue, issuePosts = [], banner = null }) {
         ) : null}
 
         {hasTags ? (
-          <div className={`${styles.asideItem} menu-en`}>
-            <div className={`${styles.asideTitle} menu-en`}>Tag</div>
+          <div className={styles.asideItem}>
+            <div className={`${styles.asideTitle} ${styles.asideTagTitle}`}>
+              Tag
+            </div>
             <ul className={styles.tagList}>
               {category ? (
                 <li
@@ -303,9 +306,7 @@ export function PostView({ post, issue, issuePosts = [], banner = null }) {
 
         {isJournal && issue ? (
           <div className={`${styles.asideItem} ${styles.asideItemIssue}`}>
-            <div
-              className={`${styles.asideTitle} menu-en ${styles.asideIssueTitle}`}
-            >
+            <div className={`${styles.asideTitle} ${styles.asideIssueTitle}`}>
               {issue.issueNumber ? (
                 <Link href={getJournalCritIssuePath(issue.issueNumber)}>
                   Issue {issue.issueNumber} <br /> From This Issue
@@ -320,13 +321,13 @@ export function PostView({ post, issue, issuePosts = [], banner = null }) {
                       href={getPostPath(issuePost, {
                         issueNumber: issue.issueNumber,
                       })}
-                      className={`${styles.issuePostItem}`}
+                      className={styles.issuePostItem}
                     >
-                      <span className={`${styles.issuePostTitle} thumb-title`}>
+                      <span className={styles.issuePostTitle}>
                         {issuePost.title}
                       </span>
                       {formatAuthorNames(issuePost) ? (
-                        <span className={`${styles.issuePostAuthor} p`}>
+                        <span className={styles.issuePostAuthor}>
                           {formatAuthorNames(issuePost)}
                         </span>
                       ) : null}
