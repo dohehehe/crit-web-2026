@@ -139,7 +139,7 @@
 @media (max-width: var(--breakpoint-tablet)) {
   .header {
     padding: 6px 10px;
-    padding-bottom: 0px;
+    /* padding-bottom: 0px; */
     top: -126px;
   }
 
