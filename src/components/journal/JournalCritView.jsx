@@ -28,9 +28,7 @@ export function JournalCritView({ issue, posts, otherIssues = [] }) {
               Issue {issue.issueNumber}
             </span>
           ) : null}
-          {issue.title ? (
-            <h1 className={styles.title}>{issue.title}</h1>
-          ) : null}
+          {issue.title ? <h1 className={styles.title}>{issue.title}</h1> : null}
         </header>
 
         <section className={styles.media}>
@@ -61,13 +59,6 @@ export function JournalCritView({ issue, posts, otherIssues = [] }) {
               ) : null}
             </figure>
           ) : null}
-          {issue.fileUrl ? (
-            <div className={styles.download}>
-              <IssuePdfLink fileUrl={issue.fileUrl} className="tag-keyword">
-                PDF 다운로드
-              </IssuePdfLink>
-            </div>
-          ) : null}
         </section>
 
         {issue.contents ? (
@@ -86,9 +77,7 @@ export function JournalCritView({ issue, posts, otherIssues = [] }) {
                     href={getPostPath(post, { issueNumber: issue.issueNumber })}
                     className={`${styles.postLink}`}
                   >
-                    <span className={styles.postTitle}>
-                      {post.title}
-                    </span>
+                    <span className={styles.postTitle}>{post.title}</span>
                     {formatAuthorNames(post) ? (
                       <span className={styles.author}>
                         {formatAuthorNames(post)}
@@ -101,6 +90,14 @@ export function JournalCritView({ issue, posts, otherIssues = [] }) {
           </section>
         ) : null}
       </article>
+
+      {issue.fileUrl ? (
+        <div className={styles.download}>
+          <IssuePdfLink fileUrl={issue.fileUrl} className={styles.downloadLink}>
+            PDF Download
+          </IssuePdfLink>
+        </div>
+      ) : null}
 
       {otherIssues.length ? (
         <aside className={styles.aside} aria-label="다른 이슈">

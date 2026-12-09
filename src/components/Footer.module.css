@@ -3,13 +3,42 @@
 .footer {
   padding: 100px 24px 20px;
   color: var(--black);
-  transition: background-color 0.4s ease, color 0.4s ease;
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
   align-items: flex-start;
-  column-gap: 20px;
-  row-gap: 16px;
+  gap: 0 24px;
+  font-weight: var(--footer-weight);
+  font-size: var(--footer-size);
+  line-height: var(--footer-line-height);
+  letter-spacing: var(--footer-letter-spacing);
+  font-style: var(--footer-style);
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-areas:
+    "intro intro website privacy funding"
+    "intro intro website social funding";
+}
+
+.footerIntro {
+  grid-area: intro;
+}
+
+.footerWebsite {
+  grid-area: website;
+}
+
+.footerPrivacy {
+  grid-area: privacy;
+}
+
+.footerSocial {
+  grid-area: social;
+}
+
+.footerFunding {
+  grid-area: funding;
 }
 
 .footerJournal {
@@ -22,26 +51,19 @@
   color: var(--white);
 }
 
-
-.footerLeft {
-  font-size: 14px;
-  color: inherit;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
 .footerTitle {
-  font-weight: 700;
-  line-height: 18px;
+  font-weight: var(--footer-bold-weight);
+  font-size: var(--footer-bold-size);
+  line-height: var(--footer-bold-line-height);
+  letter-spacing: var(--footer-bold-letter-spacing);
+  font-style: var(--footer-bold-style);
 }
-
-.footerLeftBottom {}
 
 .footerLogo {
   display: block;
   width: 60px;
   height: 32px;
+  margin-top: 12px;
   flex-shrink: 0;
   background-color: currentColor;
   mask-image: url("/arko-logo.svg");
@@ -54,25 +76,11 @@
   -webkit-mask-position: left center;
 }
 
-
-.footerRight {
-  color: inherit;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  height: 100%;
-}
-
-.footerRightBottom {
-  display: flex;
-  align-items: flex-start;
-}
-
 .socialLinks {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-left: auto;
+  margin-top: 16px;
 }
 
 .socialLink {
@@ -108,94 +116,39 @@
   height: 17.11px;
 }
 
-
 @media (max-width: var(--breakpoint-tablet)) {
   .footer {
     padding: 100px 10px 20px;
-    word-break: keep-all;
     position: relative;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px 24px;
+    grid-template-areas:
+      "intro intro privacy"
+      "intro intro website"
+      "funding funding social";
   }
 
-  .footerJournal {
-    padding-left: 10px;
-    padding-right: 10px;
-  }
-
-  .footerLeft {
-    height: unset;
-    justify-content: unset;
-    gap: 24px;
-  }
-
-  .footerLeftBottom {
-    margin-top: 0;
-  }
-
-  .footerLogo {
-    margin-top: 0;
-  }
-
-  .footerRight {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .footerRightBottom {
-    flex-direction: column;
-    gap: 12px;
+  .footerFunding {
+    margin-top: 10px;
   }
 
   .socialLinks {
-    margin-left: 0;
+    margin-top: 0px;
   }
 }
 
 @media (max-width: var(--breakpoint-mobile)) {
-
   .footer {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding-bottom: 16px;
-    padding-top: 32px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 12px;
+    grid-template-areas:
+      "intro intro"
+      "website funding"
+      "privacy funding"
+      "social funding";
   }
 
-  .footerLogo {
-    /* margin-top: 24px; */
+  .footerFunding {
+    margin-top: 0px;
   }
-
-  .footerRight {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    word-break: keep-all;
-    position: relative;
-  }
-
-  .footerRightItem {
-    word-break: keep-all;
-  }
-
-  .footerLeftBottom {}
-
-  .footerRight {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
-  .footerRightCompany {
-    order: 2;
-  }
-
-  /* 
-  .footerRight :nth-child(2) {
-    position: absolute;
-    top: 0;
-    right: 0;
-  } */
-
-  /* .footerRight :last-child {
-    order: 2;
-  } */
 }

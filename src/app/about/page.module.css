@@ -103,7 +103,6 @@
   flex-direction: column;
   gap: 36px;
   scroll-margin-top: 96px;
-  padding-bottom: 14px;
 }
 
 .sectionTitle {
@@ -140,17 +139,16 @@
 .editor {
   display: flex;
   flex-direction: column;
-  gap: 10px;
 }
 
 .editorName {
   margin: 0;
   word-break: keep-all;
-  font-weight: var(--tag-row-1201-weight);
-  font-style: var(--tag-row-1201-style);
-  font-size: var(--tag-row-1201-size);
-  line-height: var(--tag-row-1201-line-height);
-  letter-spacing: var(--tag-row-1201-letter-spacing);
+  font-weight: var(--body-19-5-bold-1201-weight);
+  font-style: var(--body-19-5-bold-1201-style);
+  font-size: var(--body-19-5-bold-1201-size);
+  line-height: var(--body-19-5-bold-1201-line-height);
+  letter-spacing: var(--body-19-5-bold-1201-letter-spacing);
 
 }
 
@@ -167,21 +165,52 @@
 }
 
 .authorList {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .authorLink {
-  font-weight: var(--tag-row-1201-weight);
-  font-style: var(--tag-row-1201-style);
-  font-size: var(--tag-row-1201-size);
-  line-height: var(--tag-row-1201-line-height);
-  letter-spacing: var(--tag-row-1201-letter-spacing);
+  font-weight: var(--body-19-5-bold-1201-weight);
+  font-style: var(--body-19-5-bold-1201-style);
+  font-size: var(--body-19-5-bold-1201-size);
+  line-height: var(--body-19-5-bold-1201-line-height);
+  letter-spacing: var(--body-19-5-bold-1201-letter-spacing);
 }
+
+
+.creditsSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.creditsTitle {
+  font-weight: var(--body-19-5-bold-1201-weight);
+  font-style: var(--body-19-5-bold-1201-style);
+  font-size: var(--body-19-5-bold-1201-size);
+  line-height: var(--body-19-5-bold-1201-line-height);
+  letter-spacing: var(--body-19-5-bold-1201-letter-spacing);
+}
+
+.creditsList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.creditsItem {
+  font-weight: var(--body-19-5-1201-weight);
+  font-style: var(--body-19-5-1201-style);
+  font-size: var(--body-19-5-1201-size);
+  line-height: var(--body-19-5-1201-line-height);
+  letter-spacing: var(--body-19-5-1201-letter-spacing);
+}
+
 
 @media (max-width: var(--breakpoint-tablet)) {
   .main {
@@ -243,7 +272,6 @@
     font-weight: 600;
     font-style: SemiBold;
     font-size: 17.5px;
-    leading-trim: NONE;
     line-height: 17.5px;
     letter-spacing: 2%;
 
@@ -269,34 +297,37 @@
     gap: 28px;
   }
 
-  .editor {
-    gap: 8px;
-  }
-
   .editorName {
-    font-family: Pretendard;
-    font-weight: 500;
-    font-style: Medium;
-    font-size: 22px;
-    line-height: 24px;
-    letter-spacing: 0%;
-    text-transform: capitalize;
+    font-weight: var(--mobile-body-16-bold-weight);
+    font-style: var(--mobile-body-16-bold-style);
+    font-size: var(--mobile-body-16-bold-size);
+    line-height: var(--mobile-body-16-bold-line-height);
+    letter-spacing: var(--mobile-body-16-bold-letter-spacing);
   }
 
-  .authorList {
-    gap: 12px;
-    grid-template-columns: repeat(2, 1fr);
-  }
 
   .authorLink {
-    font-family: Pretendard;
-    font-weight: 500;
-    font-style: Medium;
-    font-size: 22px;
-    leading-trim: NONE;
-    line-height: 24px;
-    letter-spacing: 0%;
-    text-transform: capitalize;
+    font-weight: var(--mobile-body-16-bold-weight);
+    font-style: var(--mobile-body-16-bold-style);
+    font-size: var(--mobile-body-16-bold-size);
+    line-height: var(--mobile-body-16-bold-line-height);
+    letter-spacing: var(--mobile-body-16-bold-letter-spacing);
   }
 
+
+  .creditsTitle {
+    font-weight: var(--mobile-body-16-bold-weight);
+    font-style: var(--mobile-body-16-bold-style);
+    font-size: var(--mobile-body-16-bold-size);
+    line-height: var(--mobile-body-16-bold-line-height);
+    letter-spacing: var(--mobile-body-16-bold-letter-spacing);
+  }
+
+  .creditsItem {
+    font-weight: var(--mobile-body-16-weight);
+    font-style: var(--mobile-body-16-style);
+    font-size: var(--mobile-body-16-size);
+    line-height: var(--mobile-body-16-line-height);
+    letter-spacing: var(--mobile-body-16-letter-spacing);
+  }
 }
