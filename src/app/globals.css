@@ -91,6 +91,12 @@
   --footer-line-height: 20px;
   --footer-letter-spacing: 0;
 
+  --footer-bold-weight: 700;
+  --footer-bold-style: bold;
+  --footer-bold-size: 14px;
+  --footer-bold-line-height: 18px;
+  --footer-bold-letter-spacing: 0;
+
   --caption-weight: 400;
   --caption-style: normal;
   --caption-size: 14px;
@@ -299,7 +305,12 @@ body {
 
 body {
   min-height: 100%;
-  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-family:
+    "Pretendard",
+    -apple-system,
+    BlinkMacSystemFont,
+    system-ui,
+    sans-serif;
   font-size: var(--p-size);
   font-weight: var(--p-weight);
   font-style: var(--p-style);
