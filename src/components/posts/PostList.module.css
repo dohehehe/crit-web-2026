@@ -6,6 +6,7 @@
   min-width: 0;
   max-width: 100%;
   overflow-x: clip;
+  margin-bottom: 110px;
 }
 
 .list {
@@ -21,7 +22,7 @@
   /* box-shadow: inset 0 0 10px 10px red; */
 }
 
-.list>li {
+.list > li {
   min-width: 0;
 }
 
@@ -43,6 +44,10 @@
 }
 
 @media (max-width: var(--breakpoint-mobile)) {
+  .frame {
+    margin-bottom: 100px;
+  }
+
   .list {
     row-gap: 40px;
     grid-template-columns: minmax(0, 1fr);

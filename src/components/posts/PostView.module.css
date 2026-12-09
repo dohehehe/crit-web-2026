@@ -392,7 +392,8 @@
   width: 100%;
   text-decoration: none;
   color: inherit;
-  margin-top: 60px;
+  margin-top: 0px;
+  margin-bottom: 60px;
 }
 
 .banner {
@@ -405,6 +406,10 @@
 .bannerImage {
   object-fit: cover;
   object-position: left top;
+}
+
+.asideItemIssue {
+  padding-bottom: 66px;
 }
 
 @media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
