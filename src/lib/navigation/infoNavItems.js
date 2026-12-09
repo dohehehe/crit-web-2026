@@ -32,6 +32,12 @@ export const MYPAGE_NAV_ITEM = {
   activeLabel: "내 정보",
 };
 
+const PRIVACY_NAV_ITEM = {
+  href: "/privacy",
+  label: "Privacy",
+  activeLabel: "개인정보 수집 및 이용 동의",
+};
+
 export function getInfoNavItems(isLoggedIn) {
   return INFO_NAV_ITEMS.map((item) => {
     if (item.href === "/login") {
@@ -48,6 +54,7 @@ const NAVIGATION_SUB_ITEMS = [
   INFO_NAV_ITEMS.find((item) => item.href === "/submission"),
   INFO_NAV_ITEMS.find((item) => item.href === "/subscription"),
   MYPAGE_NAV_ITEM,
+  PRIVACY_NAV_ITEM,
 ];
 
 export function getNavigationSubTitle(pathname) {

@@ -181,6 +181,12 @@
   --body-17-5-1201-line-height: 29px;
   --body-17-5-1201-letter-spacing: 0.02em;
 
+  --body-17-5-bold-weight: 700;
+  --body-17-5-bold-style: bold;
+  --body-17-5-bold-size: 17.5px;
+  --body-17-5-bold-line-height: 29px;
+  --body-17-5-bold-letter-spacing: 0.04em;
+
   --caption-1201-weight: 400;
   --caption-1201-style: regular;
   --caption-1201-size: 15.5px;
