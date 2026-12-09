@@ -12,7 +12,7 @@ export const INFO_NAV_ITEMS = [
   {
     href: "/submission",
     label: "Submission",
-    activeLabel: "투고",
+    activeLabel: "투고 안내",
   },
   {
     href: "/subscription",
@@ -52,7 +52,7 @@ const NAVIGATION_SUB_ITEMS = [
 
 export function getNavigationSubTitle(pathname) {
   const item = NAVIGATION_SUB_ITEMS.find(
-    (entry) => entry && isInfoNavActive(pathname, entry.href),
+    (entry) => entry && isInfoNavActive(pathname, entry.href)
   );
 
   return item?.activeLabel ?? null;
