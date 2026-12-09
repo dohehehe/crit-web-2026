@@ -11,5 +11,6 @@
 }
 
 @media (max-width: var(--breakpoint-mobile)) {
-  .main {}
+  .main {
+  }
 }

@@ -3,16 +3,11 @@
 .root {
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: 0px;
 }
 
-.rootCompact {
-  gap: 2px;
-}
-
-.root>*:first-child {
+.root > *:first-child {
   margin-top: 0;
-
 }
 
 .root :global(#editorjs),
@@ -75,18 +70,18 @@
 .root[data-locale="ko"] :global(blockquote) {
   margin: 0;
   word-break: keep-all;
-  font-weight: var(--p-new-weight);
-  font-style: var(--p-new-style);
-  font-size: var(--p-new-size);
-  line-height: var(--p-new-line-height);
-  letter-spacing: var(--p-new-letter-spacing);
+  font-weight: var(--body-17-5-1201-weight);
+  font-style: var(--body-17-5-1201-style);
+  font-size: var(--body-17-5-1201-size);
+  line-height: var(--body-17-5-1201-line-height);
+  letter-spacing: var(--body-17-5-1201-letter-spacing);
 
   &:global(b) {
-    font-weight: var(--p-new-bold-weight);
-    font-style: var(--p-new-bold-style);
-    font-size: var(--p-new-bold-size);
-    line-height: var(--p-new-bold-line-height);
-    letter-spacing: var(--p-new-bold-letter-spacing);
+    font-weight: var(--body-17-5-bold-weight);
+    font-style: var(--body-17-5-bold-style);
+    font-size: var(--body-17-5-bold-size);
+    line-height: var(--body-17-5-bold-line-height);
+    letter-spacing: var(--body-17-5-bold-letter-spacing);
   }
 }
 
@@ -108,7 +103,8 @@
   }
 
   &:global(.image-gallery__item-caption),
-  &:global(.image-gallery__caption) {}
+  &:global(.image-gallery__caption) {
+  }
 }
 
 .root[data-locale="en"] :global(figcaption) {
@@ -134,9 +130,6 @@
   letter-spacing: var(--new-p-en-serif-letter-spacing);
 }
 
-
-
-
 .root :global(.ce-header),
 .root :global(.cdx-quote),
 .root :global(.cdx-quote__caption),
@@ -148,19 +141,19 @@
   margin: 0;
 }
 
-.listBlock[data-text-align="center"]>.list,
-.listBlock[data-text-align="right"]>.list {
+.listBlock[data-text-align="center"] > .list,
+.listBlock[data-text-align="right"] > .list {
   width: fit-content;
   max-width: 100%;
   list-style-position: inside;
   padding-left: 0;
 }
 
-.listBlock[data-text-align="center"]>.list {
+.listBlock[data-text-align="center"] > .list {
   margin-inline: auto;
 }
 
-.listBlock[data-text-align="right"]>.list {
+.listBlock[data-text-align="right"] > .list {
   margin-left: auto;
 }
 
@@ -188,7 +181,7 @@
   align-items: start;
 }
 
-.checklistItem>.list {
+.checklistItem > .list {
   grid-column: 2;
   margin-top: 4px;
 }
@@ -232,7 +225,7 @@
 .header[data-text-align="justify"],
 .quote[data-text-align="justify"],
 .listBlock[data-text-align="justify"],
-.listBlock[data-text-align="justify"]>.list,
+.listBlock[data-text-align="justify"] > .list,
 .root :global([data-text-align="justify"]),
 .root :global([data-text-align="justify"] .cdx-quote__text),
 .root :global([data-text-align="justify"] .cdx-quote__caption),
@@ -414,8 +407,6 @@
   background: none;
 }
 
-
-
 .root :global(i),
 .root :global(em) {
   font-style: italic;
@@ -468,17 +459,13 @@
   padding-left: 4px;
 }
 
-.root :global(.image-gallery__item-caption[contenteditable="true"]:empty::before),
+.root
+  :global(.image-gallery__item-caption[contenteditable="true"]:empty::before),
 .root :global(.image-gallery__caption[contenteditable="true"]:empty::before) {
   color: var(--gray-65);
 }
 
 @media (max-width: var(--breakpoint-mobile)) {
-
-  .root {
-    gap: 0px;
-  }
-
   .quote,
   .root :global(.cdx-quote) {
     margin: 0;
@@ -516,18 +503,18 @@
   .root[data-locale="ko"] :global(blockquote) {
     margin: 0;
     word-break: keep-all;
-    font-weight: var(--p-new-weight);
-    font-style: var(--p-new-style);
-    font-size: var(--p-size);
-    line-height: var(--p-line-height);
-    letter-spacing: var(--p-letter-spacing);
+    font-weight: var(--mobile-body-16-weight);
+    font-style: var(--mobile-body-16-style);
+    font-size: var(--mobile-body-16-size);
+    line-height: var(--mobile-body-16-line-height);
+    letter-spacing: var(--mobile-body-16-letter-spacing);
 
     &:global(b) {
-      font-weight: var(--p-new-bold-weight);
-      font-style: var(--p-new-bold-style);
-      font-size: var(--p-bold-size);
-      line-height: var(--p-bold-line-height);
-      letter-spacing: var(--p-bold-letter-spacing);
+      font-weight: var(--mobile-body-16-bold-weight);
+      font-style: var(--mobile-body-16-bold-style);
+      font-size: var(--mobile-body-16-bold-size);
+      line-height: var(--mobile-body-16-bold-line-height);
+      letter-spacing: var(--mobile-body-16-bold-letter-spacing);
     }
   }
 
@@ -569,7 +556,4 @@
     line-height: var(--mobile-new-p-en-serif-line-height);
     letter-spacing: var(--mobile-new-p-en-serif-letter-spacing);
   }
-
-
-
 }

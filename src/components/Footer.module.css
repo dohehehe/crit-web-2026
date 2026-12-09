@@ -1,7 +1,7 @@
 @import "../app/breakpoints.css";
 
 .footer {
-  padding: 100px 24px 20px;
+  padding: 0px 24px 20px;
   color: var(--black);
   transition:
     background-color 0.4s ease,
@@ -139,6 +139,7 @@
 
 @media (max-width: var(--breakpoint-mobile)) {
   .footer {
+    padding-top: 0;
     grid-template-columns: repeat(2, 1fr);
     gap: 16px 12px;
     grid-template-areas:

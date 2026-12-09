@@ -14,9 +14,9 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
+  gap: 8px;
   width: 100%;
-  padding: 6px 0px;
+  padding: 8px 0px;
   color: inherit;
   font: inherit;
   text-align: left;
@@ -29,13 +29,18 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 24px;
+  gap: 26px;
 }
 
 .date {
   flex-shrink: 0;
   color: var(--black);
-  width: 272px;
+  width: 270px;
+  font-weight: var(--tag-keyword-1201-weight);
+  font-style: var(--tag-keyword-1201-style);
+  font-size: var(--tag-keyword-1201-size);
+  line-height: var(--tag-keyword-1201-line-height);
+  letter-spacing: var(--tag-keyword-1201-letter-spacing);
 }
 
 .meta {
@@ -51,11 +56,11 @@
   flex-shrink: 0;
   color: var(--white);
   background-color: var(--black);
-  padding: 3px 4px;
+  padding: 4px;
   font-weight: 400;
-  font-size: 14px;
-  line-height: 14px;
-  letter-spacing: 0;
+  font-size: 15.5px;
+  line-height: 15px;
+  letter-spacing: 0.03em;
 }
 
 .title {
@@ -64,8 +69,12 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-weight: var(--body-19-5-bold-1201-weight);
+  font-style: var(--body-19-5-bold-1201-style);
+  font-size: var(--body-19-5-bold-1201-size);
+  line-height: var(--body-19-5-bold-1201-line-height);
+  letter-spacing: var(--body-19-5-bold-1201-letter-spacing);
 }
-
 
 .panel {
   display: none;
@@ -79,7 +88,7 @@
   padding: 0;
   margin-left: 296px;
   padding-top: 12px;
-  padding-bottom: 36px;
+  padding-bottom: 40px;
   max-width: 800px;
 }
 
@@ -139,7 +148,6 @@
 }
 
 @media (max-width: var(--breakpoint-mobile)) {
-
   .trigger {
     padding: 10px 0 14px;
     gap: 14px;
@@ -151,19 +159,34 @@
     gap: 8px;
   }
 
+  .badge {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 14px;
+    letter-spacing: 0;
+    padding: 3px 4px;
+  }
+
   .title {
     white-space: normal;
-    font-weight: var(--menu-kr-weight);
-    font-style: var(--menu-kr-style);
-    font-size: var(--menu-kr-size);
-    line-height: var(--menu-kr-line-height);
-    letter-spacing: var(--menu-kr-letter-spacing);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 29px;
+    letter-spacing: 0;
+  }
+
+  .date {
+    font-weight: var(--tag-keyword-weight);
+    font-style: var(--tag-keyword-style);
+    font-size: var(--tag-keyword-size);
+    line-height: var(--tag-keyword-line-height);
+    letter-spacing: var(--tag-keyword-letter-spacing);
   }
 
   .body {
     margin-left: 0;
     max-width: unset;
     padding-top: 12px;
-    padding-bottom: 22px;
+    padding-bottom: 24px;
   }
 }

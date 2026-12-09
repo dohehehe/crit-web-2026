@@ -1,0 +1,17 @@
+@import "../breakpoints.css";
+
+.main {
+  padding: 66px 24px 110px;
+}
+
+@media (max-width: var(--breakpoint-tablet)) {
+  .main {
+    padding: 66px 10px 110px;
+  }
+}
+
+@media (max-width: var(--breakpoint-mobile)) {
+  .main {
+    padding: 40px 10px 100px;
+  }
+}

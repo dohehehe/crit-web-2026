@@ -1,7 +1,7 @@
 @import "../breakpoints.css";
 
 .main {
-  padding: 0 10px;
+  padding: 0 10px 110px;
 }
 
 .page {
@@ -32,6 +32,6 @@
   }
 
   .page {
-    padding: 40px 0px 0px;
+    padding: 40px 0px 100px;
   }
 }

@@ -1,15 +1,20 @@
 @import "../breakpoints.css";
 
 .main {
-  padding: 10px 24px 48px;
+  padding: 66px 24px 48px;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 
 .header {
-  margin: 60px 0 12px;
   display: flex;
   gap: 20px;
+  font-weight: var(--thumb-title-1201-weight);
+  font-style: var(--thumb-title-1201-style);
+  font-size: var(--thumb-title-1201-size);
+  line-height: var(--thumb-title-1201-line-height);
+  letter-spacing: var(--thumb-title-1201-letter-spacing);
+  margin-bottom: 12px;
 }
 
 .heading {
@@ -33,13 +38,16 @@
 
 @media (max-width: var(--breakpoint-tablet)) {
   .main {
-    padding: 10px 10px 48px;
+    padding: 52px 10px 0px;
   }
 }
 
 @media (max-width: var(--breakpoint-mobile)) {
-  .main {
-    padding: 10px 10px 48px;
+  .header {
+    font-weight: var(--thumb-title-weight);
+    font-style: var(--thumb-title-style);
+    font-size: var(--thumb-title-size);
+    line-height: var(--thumb-title-line-height);
+    letter-spacing: var(--thumb-title-letter-spacing);
   }
-
 }

@@ -13,6 +13,7 @@
 
 .dialog {
   width: 100%;
+  text-align: center;
   max-width: 440px;
   background: var(--white);
   border: 1px solid var(--black);

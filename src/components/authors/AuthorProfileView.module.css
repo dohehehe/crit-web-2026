@@ -3,12 +3,12 @@
 .page {
   display: flex;
   flex-direction: column;
-  padding-top: 60px;
-  gap: 72px;
+  padding-top: 66px;
+  gap: 80px;
 }
 
 .profileSection {
-  max-width: 800px;
+  max-width: 900px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -17,16 +17,16 @@
 
 .profileTitleContainer {
   display: flex;
-  gap: 24px;
+  gap: 26px;
   flex-grow: 1;
   align-items: center;
-  padding: 12px 0;
 }
 
 .profileImage {
   display: block;
-  width: 100px;
-  height: 100px;
+  width: 110px;
+  height: 110px;
+  margin: 6px 0;
   border-radius: 50%;
   object-fit: cover;
   border: 1.07px solid var(--gray-65);
@@ -35,32 +35,27 @@
 .profileTitle {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .name {
-  font-family: Pretendard;
-  font-weight: 500;
-  font-style: Medium;
-  font-size: 26px;
-  leading-trim: NONE;
-  line-height: 26px;
-  letter-spacing: 0%;
-  text-transform: capitalize;
-
+  font-weight: var(--tag-row-1201-weight);
+  font-style: var(--tag-row-1201-style);
+  font-size: var(--tag-row-1201-size);
+  line-height: var(--tag-row-1201-line-height);
+  letter-spacing: var(--tag-row-1201-letter-spacing);
 }
 
 .emailLink {
-  font-family: Pretendard;
-  font-weight: 500;
-  font-style: Medium;
-  font-size: 16px;
-  leading-trim: NONE;
-  line-height: 16px;
-  letter-spacing: 3%;
+  font-weight: var(--tag-keyword-1201-weight);
+  font-style: var(--tag-keyword-1201-style);
+  font-size: var(--tag-keyword-1201-size);
+  line-height: var(--tag-keyword-1201-line-height);
+  letter-spacing: var(--tag-keyword-1201-letter-spacing);
 }
 
-.postsSection {}
+.postsSection {
+}
 
 .emptyPosts {
   margin: 0;
@@ -88,10 +83,11 @@
   .profileImage {
     width: 90px;
     height: 90px;
+    margin: 0;
   }
 
   .profileTitle {
-    padding: 0 12px;
+    padding: 2px 12px 0;
     gap: 4px;
   }
 
@@ -100,7 +96,6 @@
     font-weight: 500;
     font-style: Medium;
     font-size: 26px;
-    leading-trim: NONE;
     line-height: 26px;
     letter-spacing: 0%;
     text-transform: capitalize;

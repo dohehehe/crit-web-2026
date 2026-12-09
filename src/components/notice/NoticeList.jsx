@@ -56,7 +56,7 @@ export function NoticeList({ notices }) {
             >
               <div className={styles.heading}>
                 <time
-                  className={`tag-keyword ${styles.date}`}
+                  className={styles.date}
                   dateTime={notice.date ?? undefined}
                 >
                   {formatNoticeDate(notice.date)}
@@ -66,7 +66,7 @@ export function NoticeList({ notices }) {
                   {notice.isPrimary ? (
                     <span className={styles.badge}>공지</span>
                   ) : null}
-                  <span className={`p-bold ${styles.title}`}>
+                  <span className={styles.title}>
                     {notice.title ?? "제목 없음"}
                   </span>
                 </span>
@@ -85,17 +85,11 @@ export function NoticeList({ notices }) {
                       proseStyles={noticeProseStyles}
                     />
                   ) : (
-                    <p className={`caption gray-65 ${styles.emptyBody}`}>
-                      등록된 내용이 없습니다.
-                    </p>
+                    <p className={styles.emptyBody}>등록된 내용이 없습니다.</p>
                   )}
                 </div>
               </div>
-
-
             </button>
-
-
           </li>
         );
       })}

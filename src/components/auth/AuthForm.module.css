@@ -1,10 +1,9 @@
 @import "../../app/breakpoints.css";
 
 .page {
-  max-width: 800px;
   width: 100%;
+  max-width: 900px;
   margin: 0 auto;
-  padding: 60px 24px 100px;
   display: flex;
   flex-direction: column;
 }
@@ -12,39 +11,50 @@
 .header {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 28px;
+  gap: 32px;
+  margin-bottom: 66px;
 }
 
-.subscriptionHeader {
-  gap: 28px;
+.title {
+  font-weight: 700;
+  font-style: bold;
+  font-size: 24px;
+  line-height: 26px;
+  letter-spacing: 0;
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 32px;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+}
+
+.fieldTitle {
+  font-weight: var(--tag-keyword-1201-weight);
+  font-style: var(--tag-keyword-1201-style);
+  font-size: var(--tag-keyword-1201-size);
+  line-height: var(--tag-keyword-1201-line-height);
+  letter-spacing: var(--tag-keyword-1201-letter-spacing);
 }
 
 .input {
   width: 100%;
-  padding: 10px 0px;
+  padding-bottom: 4px;
   border: none;
   border-bottom: 1px solid var(--black);
   background: var(--white);
   color: var(--black);
   font: inherit;
-  height: 28px;
-  font-size: 23px;
-  line-height: 24px;
-  letter-spacing: 2%;
-  font-weight: 300 !important;
+  font-size: 26.5px;
+  line-height: 26px;
+  letter-spacing: 0.02em;
+  font-weight: 400;
   font-family: "Pretendard", sans-serif;
 }
 
@@ -53,13 +63,11 @@
   outline-offset: 0;
 }
 
-
 .checkboxFields {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  margin-top: 12px;
-  margin-bottom: 12px;
+  gap: 12px;
+  margin-top: 10px;
 }
 
 .checkboxField {
@@ -69,8 +77,8 @@
 }
 
 .checkboxInput {
-  width: 16px;
-  height: 16px;
+  width: 17.6px;
+  height: 17.6px;
   border: 1px solid var(--black);
   appearance: none;
   cursor: pointer;
@@ -89,10 +97,21 @@
   text-underline-offset: 35%;
   text-decoration-thickness: 1px;
   cursor: pointer;
+  text-decoration-color: var(--crit-orange);
+  font-weight: var(--tag-category-1201-weight);
+  font-style: var(--tag-category-1201-style);
+  font-size: var(--tag-category-1201-size);
+  line-height: var(--tag-category-1201-line-height);
+  letter-spacing: var(--tag-category-1201-letter-spacing);
 }
 
 .checkboxLabel {
   flex: 1;
+  font-weight: var(--tag-keyword-1201-weight);
+  font-style: var(--tag-keyword-1201-style);
+  font-size: var(--tag-keyword-1201-size);
+  line-height: var(--tag-keyword-1201-line-height);
+  letter-spacing: var(--tag-keyword-1201-letter-spacing);
 }
 
 .error {
@@ -106,8 +125,19 @@
 .actions {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   align-items: flex-start;
+  margin-top: 12px;
+}
+
+.button {
+  font-weight: var(--tag-keyword-1201-weight);
+  font-style: var(--tag-keyword-1201-style);
+  font-size: var(--tag-keyword-1201-size);
+  line-height: var(--tag-keyword-1201-line-height);
+  letter-spacing: var(--tag-keyword-1201-letter-spacing);
+  border: none;
+  background: none;
 }
 
 .submit {
@@ -124,26 +154,12 @@
   cursor: not-allowed;
 }
 
-/* .submit:not(:disabled):hover {
-  color: var(--crit-orange);
-} */
-
 .footerLink {
   display: flex;
-  gap: 10px;
-  align-items: center;
-}
-
-.footerLink button {
-  border: none;
-  background: none;
+  gap: 12px;
   color: var(--gray-65);
   cursor: pointer;
 }
-
-/* .footerLinkButton:hover {
-  color: var(--crit-orange);
-} */
 
 .fieldLabelRow {
   display: flex;
@@ -151,11 +167,6 @@
   justify-content: space-between;
   gap: 12px;
 }
-
-
-/* .inlineLink:hover {
-  color: var(--crit-orange);
-} */
 
 .textButton {
   padding: 0;
@@ -181,22 +192,21 @@
   font-weight: 400;
 }
 
-
 .editorProse-module__2RCLSW__root {
   gap: 2px;
 }
 
 @media (max-width: var(--breakpoint-mobile)) {
-  .subscriptionTitle {
+  .title {
     display: none;
-  }
-
-  .page {
-    padding: 8px 10px 60px;
   }
 
   .header {
     margin-bottom: 40px;
+  }
+
+  .form {
+    gap: 28px;
   }
 
   .field {
@@ -205,15 +215,58 @@
     gap: 8px;
   }
 
+  .fieldTitle {
+    font-weight: var(--tag-keyword-weight);
+    font-style: var(--tag-keyword-style);
+    font-size: var(--tag-keyword-size);
+    line-height: var(--tag-keyword-line-height);
+    letter-spacing: var(--tag-keyword-letter-spacing);
+  }
+
+  .input {
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 24px;
+    letter-spacing: 0.02em;
+  }
+
   .checkboxFields {
-    margin-bottom: 0px;
+    margin-top: 12px;
+    gap: 12px;
+  }
+
+  .checkboxField {
+    gap: 8px;
+  }
+
+  .checkboxInput {
+    width: 16px;
+    height: 16px;
+  }
+
+  .checkboxLabel,
+  .checkboxLink {
+    font-weight: var(--tag-keyword-weight);
+    font-style: var(--tag-keyword-style);
+    font-size: var(--tag-keyword-size);
+    line-height: var(--tag-keyword-line-height);
+    letter-spacing: var(--tag-keyword-letter-spacing);
   }
 
   .actions {
-    padding-top: 12px;
+    margin-top: 12px;
+    gap: 10px;
   }
 
   .content {
     gap: 26px;
+  }
+
+  .button {
+    font-weight: var(--tag-keyword-weight);
+    font-style: var(--tag-keyword-style);
+    font-size: var(--tag-keyword-size);
+    line-height: var(--tag-keyword-line-height);
+    letter-spacing: var(--tag-keyword-letter-spacing);
   }
 }
