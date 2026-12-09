@@ -11,7 +11,7 @@
   gap: 2px;
 }
 
-.root>*:first-child {
+.root > *:first-child {
   margin-top: 0;
 }
 
@@ -81,7 +81,6 @@
   letter-spacing: var(--body-en-serif-1201-letter-spacing);
 }
 
-
 .root h2,
 .root :global(h2.ce-header) {
   font-weight: var(--thumb-title-1201-weight);
@@ -129,8 +128,6 @@
   letter-spacing: var(--body-kr-serif-bold-1201-letter-spacing);
 }
 
-
-
 .root[data-locale="en"] h3,
 .root[data-locale="en"] :global(h3.ce-header) {
   margin-bottom: -40px;
@@ -140,7 +137,6 @@
   line-height: var(--body-en-bold-1201-line-height);
   letter-spacing: var(--body-en-bold-1201-letter-spacing);
 }
-
 
 .root h4,
 .root :global(h4.ce-header) {
@@ -194,7 +190,6 @@
   }
 } */
 
-
 /* 
 .root[data-locale="en"] :global([style*="Libre Caslon Text"]) {
   font-weight: var(--new-p-en-serif-weight);
@@ -209,19 +204,19 @@
   margin: 0;
 }
 
-.listBlock[data-text-align="center"]>.list,
-.listBlock[data-text-align="right"]>.list {
+.listBlock[data-text-align="center"] > .list,
+.listBlock[data-text-align="right"] > .list {
   width: fit-content;
   max-width: 100%;
   list-style-position: inside;
   padding-left: 0;
 }
 
-.listBlock[data-text-align="center"]>.list {
+.listBlock[data-text-align="center"] > .list {
   margin-inline: auto;
 }
 
-.listBlock[data-text-align="right"]>.list {
+.listBlock[data-text-align="right"] > .list {
   margin-left: auto;
 }
 
@@ -243,7 +238,7 @@
   align-items: start;
 }
 
-.checklistItem>.list {
+.checklistItem > .list {
   grid-column: 2;
   margin-top: 4px;
 }
@@ -286,7 +281,7 @@
 .header[data-text-align="justify"],
 .quote[data-text-align="justify"],
 .listBlock[data-text-align="justify"],
-.listBlock[data-text-align="justify"]>.list,
+.listBlock[data-text-align="justify"] > .list,
 .root :global([data-text-align="justify"]),
 .root :global([data-text-align="justify"] .cdx-quote__text),
 .root :global([data-text-align="justify"] .cdx-quote__caption),
@@ -303,6 +298,16 @@
   font-size: var(--body-19-5-1201-size);
   line-height: var(--body-19-5-1201-line-height);
   letter-spacing: var(--body-19-5-1201-letter-spacing);
+}
+
+.root[data-locale="en"] .quoteCaption,
+.root[data-locale="en"] :global(.cdx-quote__caption) {
+  font-family: "Libre Caslon Text", serif;
+  font-weight: var(--body-en-serif-1201-weight);
+  font-style: var(--body-en-serif-1201-style);
+  font-size: var(--body-en-serif-1201-size);
+  line-height: var(--body-en-serif-1201-line-height);
+  letter-spacing: var(--body-en-serif-1201-letter-spacing);
 }
 
 .imageBlock {
@@ -510,7 +515,8 @@
   padding-left: 4px;
 }
 
-.root :global(.image-gallery__item-caption[contenteditable="true"]:empty::before),
+.root
+  :global(.image-gallery__item-caption[contenteditable="true"]:empty::before),
 .root :global(.image-gallery__caption[contenteditable="true"]:empty::before) {
   color: var(--gray-65);
 }
@@ -634,7 +640,6 @@
     letter-spacing: var(--mobile-new-p-en-serif-letter-spacing);
   }
 
-
   .imagePortrait {
     width: 100%;
     margin: 0;
@@ -697,7 +702,6 @@
     line-height: var(--mobile-new-p-kr-line-height);
     letter-spacing: var(--mobile-new-p-kr-letter-spacing);
   }
-
 
   .root[data-locale="en"] :global([style*="Libre Caslon Text"]) {
     font-weight: var(--mobile-new-p-en-serif-weight);
