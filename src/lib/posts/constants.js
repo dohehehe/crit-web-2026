@@ -6,6 +6,7 @@ export const POST_LIST_SELECT = `
   thumnail_img,
   date,
   sort_order,
+  created_at,
   start_at,
   end_at,
   categories ( id, name, slug ),

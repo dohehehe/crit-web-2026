@@ -31,6 +31,7 @@ export function normalizePost(post) {
     thumbnailImg: getThumbnailUrl(post.thumnail_img) ?? "",
     date: post.date ?? null,
     sort_order: post.sort_order ?? null,
+    createdAt: post.created_at ?? null,
     startAt: post.start_at ?? null,
     endAt: post.end_at ?? null,
     category: post.categories ?? null,

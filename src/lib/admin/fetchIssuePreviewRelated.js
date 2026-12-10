@@ -1,5 +1,6 @@
 import { ADMIN_SCOPE } from "@/lib/api/constants";
 import { apiFetch } from "@/lib/api/fetcher";
+import { sortPostsBySortOrder } from "@/lib/admin/sortPostsBySortOrder";
 
 function parseIssueNumber(value) {
   const normalized = String(value ?? "").trim();
@@ -65,13 +66,13 @@ export async function fetchIssuePostsForPreview(issueId) {
     params: {
       scope: ADMIN_SCOPE,
       "eq.issue_id": issueId,
-      select: "id,title,slug,sort_order,post_author(authors(id,name)),post_contributor(authors(id,name))",
+      select: "id,title,slug,sort_order,created_at,post_author(authors(id,name)),post_contributor(authors(id,name))",
       order: "sort_order.asc",
       limit: 100,
     },
   });
 
-  return (data?.items ?? []).map(mapPostForPreview);
+  return sortPostsBySortOrder(data?.items ?? []).map(mapPostForPreview);
 }
 
 export async function fetchIssueFileUrlForPreview(issueId) {
@@ -98,11 +99,11 @@ export async function fetchIssuePreviewRelated({ issueId, issueNumber }) {
         params: {
           ...adminParams,
           "eq.issue_id": issueId,
-          select: "id,title,slug,sort_order,post_author(authors(id,name)),post_contributor(authors(id,name))",
+          select: "id,title,slug,sort_order,created_at,post_author(authors(id,name)),post_contributor(authors(id,name))",
           order: "sort_order.asc",
           limit: 100,
         },
-      }).then((data) => (data?.items ?? []).map(mapPostForPreview))
+      }).then((data) => sortPostsBySortOrder(data?.items ?? []).map(mapPostForPreview))
     : Promise.resolve([]);
 
   const issuesPromise = apiFetch("issues", {
