@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { api } from "@/lib/api/fetcher";
 import {
   buildIssueEditHref,
   buildPostCreateHref,
@@ -25,6 +26,46 @@ function formatActiveStatus(isActive) {
 
 export function AdminIssuesList({ issues, posts, sectionId, onPostsChanged }) {
   const [expandedIds, setExpandedIds] = useState(() => new Set());
+  const [repairedKey, setRepairedKey] = useState("");
+  const issueKey = issues.map((issue) => issue.id).join("|");
+  const sortReady = !issueKey || repairedKey === issueKey;
+  const onPostsChangedRef = useRef(onPostsChanged);
+
+  useEffect(() => {
+    onPostsChangedRef.current = onPostsChanged;
+  });
+
+  useEffect(() => {
+    if (!issueKey) {
+      return undefined;
+    }
+
+    let cancelled = false;
+
+    async function repairSortOrders() {
+      try {
+        const result = await api.post("admin/journal/sort-order", {
+          issueIds: issueKey.split("|"),
+        });
+
+        if (!cancelled && result?.updated > 0) {
+          await onPostsChangedRef.current?.();
+        }
+      } catch {
+        // 화살표 이동은 겹친 순서를 다시 매긴다.
+      } finally {
+        if (!cancelled) {
+          setRepairedKey(issueKey);
+        }
+      }
+    }
+
+    repairSortOrders();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [issueKey]);
 
   const postsByIssueId = useMemo(() => {
     const map = new Map();
@@ -109,10 +150,14 @@ export function AdminIssuesList({ issues, posts, sectionId, onPostsChanged }) {
                     </Link>
                   </div>
                 )}
-                <AdminJournalPostsTable
-                  posts={issuePosts}
-                  onPostsChanged={onPostsChanged}
-                />
+                {sortReady ? (
+                  <AdminJournalPostsTable
+                    posts={issuePosts}
+                    onPostsChanged={onPostsChanged}
+                  />
+                ) : (
+                  <p className={`${styles.empty} caption gray-65`}>순서 확인 중…</p>
+                )}
               </div>
             )}
           </li>

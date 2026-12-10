@@ -77,7 +77,7 @@ export function AdminJournalPostsTable({ posts, onPostsChanged }) {
   async function handleMove(index, direction) {
     const updates = getPostSortOrderUpdates(sortedPosts, index, direction);
 
-    if (!updates) {
+    if (!updates?.length) {
       return;
     }
 
