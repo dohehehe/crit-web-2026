@@ -2,7 +2,7 @@
 
 > Auto-generated. Run `npm run supabase:schema` to refresh.
 
-- Updated: 2026-12-09T18:33:49.399Z
+- Updated: 2026-12-10T10:44:07.956Z
 - Tables: 16
 
 ## `authors`
@@ -153,6 +153,7 @@
 | `end_at` | timestamp with time zone | no |  |  |
 | `id` | uuid | yes | gen_random_uuid() | PK |
 | `is_active` | boolean | no |  |  |
+| `is_primary` | boolean | no |  |  |
 | `issue_id` | uuid | no | gen_random_uuid() | FK → issues.id |
 | `section_id` | uuid | no | gen_random_uuid() | FK → sections.id |
 | `slug` | text | no |  |  |

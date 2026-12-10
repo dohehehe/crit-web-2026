@@ -40,7 +40,7 @@ export async function GET(request) {
   const offset = clampInt(searchParams.get("offset"), 0, 0, MAX_OFFSET);
 
   try {
-    const posts = await getPosts({ limit, offset });
+    const posts = await getPosts({ limit, offset, orderBy: "primary" });
 
     return jsonOk(posts, {
       headers: {

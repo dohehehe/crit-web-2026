@@ -16,7 +16,7 @@
 }
 
 .headerJournal {
-  top: calc(var(--header-sticky-top, -141px) + 10px);
+  top: calc(var(--header-sticky-top, -141px) + 7px);
   transition: none;
 }
 

@@ -1,3 +1,5 @@
+import { sanitizeCaptionHtml } from "@/lib/posts/captionHtml";
+
 export function getThumbnailUrl(value) {
   if (typeof value === "string") {
     return value.trim() || null;
@@ -27,7 +29,7 @@ export function serializeThumbnail({ url, captionKr = "", captionEn = "" }) {
 
   return {
     url: trimmedUrl,
-    caption_kr: captionKr.trim(),
-    caption_en: captionEn.trim(),
+    caption_kr: sanitizeCaptionHtml(captionKr),
+    caption_en: sanitizeCaptionHtml(captionEn),
   };
 }

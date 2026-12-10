@@ -54,6 +54,10 @@ export async function handleCreate(table, request) {
     const supabase = createAdminClient();
 
     if (table === "posts") {
+      if (body.is_primary == null) {
+        body = { ...body, is_primary: false };
+      }
+
       body = await resolvePostSortOrder(supabase, body);
     }
 

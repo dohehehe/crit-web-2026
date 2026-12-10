@@ -29,6 +29,23 @@
   letter-spacing: var(--caption-1201-letter-spacing);
 }
 
+.thumbnailCaption :global(i),
+.thumbnailCaption :global(em) {
+  font-style: italic;
+}
+
+.thumbnailCaption :global(a) {
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.thumbnailCaption :global(a:hover),
+.thumbnailCaption :global(a:focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .thumbnailCaptionWithSwitch {
   margin-bottom: 36px;
 }
