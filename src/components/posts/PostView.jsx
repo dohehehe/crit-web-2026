@@ -16,6 +16,7 @@ import {
 } from "@/lib/posts/formatAuthorNames";
 import { getAuthorPath } from "@/lib/routes/authors";
 import { IssuePdfLink } from "@/components/issues/IssuePdfLink";
+import { sanitizeCaptionHtml } from "@/lib/posts/captionHtml";
 import { formatPostDate } from "@/lib/posts/formatPostDate";
 import { getPostPath } from "@/lib/routes/posts";
 import styles from "./PostView.module.css";
@@ -160,11 +161,9 @@ export function PostView({ post, issue, issuePosts = [], banner = null }) {
   const title =
     activeLocale === "en" && post.slug?.trim() ? post.slug.trim() : post.title;
   const content = activeLocale === "en" ? post.contentEn : post.content;
-  const thumbnailCaption =
-    (activeLocale === "en"
-      ? post.thumbnailCaptionEn
-      : post.thumbnailCaptionKr
-    )?.trim() ?? "";
+  const thumbnailCaptionHtml = sanitizeCaptionHtml(
+    activeLocale === "en" ? post.thumbnailCaptionEn : post.thumbnailCaptionKr,
+  );
   const authors = getPostAuthors(post);
   const contributors = getPostContributors(post);
 
@@ -178,22 +177,21 @@ export function PostView({ post, issue, issuePosts = [], banner = null }) {
             <figure className={styles.thumbnail}>
               <Image
                 src={post.thumbnailImg}
-                alt={thumbnailCaption ? "" : (title ?? "")}
+                alt={thumbnailCaptionHtml ? "" : (title ?? "")}
                 width={0}
                 height={0}
                 className={styles.thumbnailImage}
                 priority
               />
-              {thumbnailCaption ? (
+              {thumbnailCaptionHtml ? (
                 <figcaption
                   className={`${styles.thumbnailCaption}${
                     hasEnglishContent
                       ? ` ${styles.thumbnailCaptionWithSwitch}`
                       : ""
                   }`}
-                >
-                  {thumbnailCaption}
-                </figcaption>
+                  dangerouslySetInnerHTML={{ __html: thumbnailCaptionHtml }}
+                />
               ) : null}
             </figure>
           </section>
