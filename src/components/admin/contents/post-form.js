@@ -29,6 +29,7 @@ import {
   mergePostIntoIssuePosts,
   writePostPreviewRecord,
 } from "@/lib/admin/postPreview";
+import { CaptionInput } from "@/components/admin/shared/caption/CaptionInput";
 import EditorClient from "@/components/admin/shared/editor/EditorClient";
 import { AuthorInput } from "@/components/admin/shared/author/AuthorInput";
 import { KeywordInput } from "@/components/admin/shared/keyword/KeywordInput";
@@ -311,7 +312,7 @@ function PostFormFields({
       workshop_url: form.workshop_url.trim() || null,
       start_at: fromDatetimeLocalValue(form.start_at),
       end_at: fromDatetimeLocalValue(form.end_at),
-      ...(isEdit ? {} : { is_active: false }),
+      ...(isEdit ? {} : { is_active: false, is_primary: false }),
     };
 
     try {
@@ -658,28 +659,24 @@ function PostFormFields({
               className={styles.thumbnailPreview}
             />
           ) : null}
-          <label className={styles.field}>
+          <div className={styles.field}>
             <span className="caption">캡션</span>
-            <input
-              className={styles.input}
-              type="text"
+            <CaptionInput
+              ariaLabel="캡션"
               value={form.thumbnail_caption_kr}
-              onChange={(event) =>
-                updateField("thumbnail_caption_kr", event.target.value)
-              }
+              onChange={(next) => updateField("thumbnail_caption_kr", next)}
+              disabled={isBusy}
             />
-          </label>
-          <label className={styles.field}>
+          </div>
+          <div className={styles.field}>
             <span className="caption">영문 캡션</span>
-            <input
-              className={styles.input}
-              type="text"
+            <CaptionInput
+              ariaLabel="영문 캡션"
               value={form.thumbnail_caption_en}
-              onChange={(event) =>
-                updateField("thumbnail_caption_en", event.target.value)
-              }
+              onChange={(next) => updateField("thumbnail_caption_en", next)}
+              disabled={isBusy}
             />
-          </label>
+          </div>
           {thumbnailError && (
             <p className={`${styles.error} caption`}>{thumbnailError}</p>
           )}

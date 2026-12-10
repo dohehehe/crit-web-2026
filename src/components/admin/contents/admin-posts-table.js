@@ -10,6 +10,10 @@ function formatActiveStatus(isActive) {
   return isActive ? "공개" : "비공개";
 }
 
+function boolMapFromPosts(posts, field) {
+  return Object.fromEntries(posts.map((post) => [post.id, Boolean(post[field])]));
+}
+
 function namesFrom(rows) {
   return (rows ?? []).map((row) => row.authors?.name).filter(Boolean);
 }
@@ -41,30 +45,34 @@ function formatPostDate(date) {
 export function AdminPostsTable({ posts }) {
   const { mutate } = useApiMutation("PATCH");
   const [activeById, setActiveById] = useState({});
-  const [pendingIds, setPendingIds] = useState(() => new Set());
+  const [primaryById, setPrimaryById] = useState({});
+  const [pendingKeys, setPendingKeys] = useState(() => new Set());
   const sortedPosts = useMemo(() => sortPostsByDateDesc(posts), [posts]);
 
   useEffect(() => {
-    setActiveById(
-      Object.fromEntries(sortedPosts.map((post) => [post.id, Boolean(post.is_active)]))
-    );
+    setActiveById(boolMapFromPosts(sortedPosts, "is_active"));
+    setPrimaryById(boolMapFromPosts(sortedPosts, "is_primary"));
   }, [sortedPosts]);
 
-  async function handleToggle(postId) {
-    const current = activeById[postId] ?? false;
+  async function handleToggle(postId, field) {
+    const isPrimaryField = field === "is_primary";
+    const valuesById = isPrimaryField ? primaryById : activeById;
+    const setValuesById = isPrimaryField ? setPrimaryById : setActiveById;
+    const current = valuesById[postId] ?? false;
     const next = !current;
+    const pendingKey = `${postId}:${field}`;
 
-    setActiveById((prev) => ({ ...prev, [postId]: next }));
-    setPendingIds((prev) => new Set(prev).add(postId));
+    setValuesById((prev) => ({ ...prev, [postId]: next }));
+    setPendingKeys((prev) => new Set(prev).add(pendingKey));
 
     try {
-      await mutate(`posts/${postId}`, { is_active: next });
+      await mutate(`posts/${postId}`, { [field]: next });
     } catch {
-      setActiveById((prev) => ({ ...prev, [postId]: current }));
+      setValuesById((prev) => ({ ...prev, [postId]: current }));
     } finally {
-      setPendingIds((prev) => {
+      setPendingKeys((prev) => {
         const nextPending = new Set(prev);
-        nextPending.delete(postId);
+        nextPending.delete(pendingKey);
         return nextPending;
       });
     }
@@ -89,6 +97,9 @@ export function AdminPostsTable({ posts }) {
               작성자
             </th>
             <th scope="col" className="caption">
+              대표
+            </th>
+            <th scope="col" className="caption">
               공개
             </th>
           </tr>
@@ -96,7 +107,9 @@ export function AdminPostsTable({ posts }) {
         <tbody>
           {sortedPosts.map((post) => {
             const isActive = activeById[post.id] ?? Boolean(post.is_active);
-            const isPending = pendingIds.has(post.id);
+            const isPrimary = primaryById[post.id] ?? Boolean(post.is_primary);
+            const isActivePending = pendingKeys.has(`${post.id}:is_active`);
+            const isPrimaryPending = pendingKeys.has(`${post.id}:is_primary`);
 
             return (
               <tr key={post.id}>
@@ -108,14 +121,24 @@ export function AdminPostsTable({ posts }) {
                 </td>
                 <td className="p">{formatPostAuthors(post)}</td>
                 <td className="p">
+                  <input
+                    type="checkbox"
+                    className={styles.primaryCheck}
+                    checked={isPrimary}
+                    disabled={isPrimaryPending}
+                    aria-label={`${post.title ?? "게시물"} 홈 상단 표시`}
+                    onChange={() => handleToggle(post.id, "is_primary")}
+                  />
+                </td>
+                <td className="p">
                   <button
                     type="button"
                     role="switch"
                     aria-checked={isActive}
                     aria-label={`${post.title ?? "게시물"} ${formatActiveStatus(isActive)}`}
                     className={`${styles.toggle} ${isActive ? styles.toggleOn : styles.toggleOff}`}
-                    disabled={isPending}
-                    onClick={() => handleToggle(post.id)}
+                    disabled={isActivePending}
+                    onClick={() => handleToggle(post.id, "is_active")}
                   >
                     <span className={styles.toggleTrack}>
                       <span className={styles.toggleThumb} />

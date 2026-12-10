@@ -18,6 +18,13 @@ function applyOrder(query, orderBy) {
       .order("created_at", { ascending: true });
   }
 
+  if (orderBy === "primary") {
+    return query
+      .order("is_primary", { ascending: false, nullsFirst: false })
+      .order("date", { ascending: false, nullsFirst: false })
+      .order("id", { ascending: false });
+  }
+
   return query
     .order("date", { ascending: false, nullsFirst: false })
     .order("id", { ascending: false });

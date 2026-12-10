@@ -1,0 +1,92 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toolbar,
+.linkRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolButton {
+  min-width: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--black);
+  background: var(--white);
+  color: var(--black);
+  cursor: pointer;
+}
+
+.toolButton:hover:not(:disabled) {
+  background: var(--black);
+  color: var(--white);
+}
+
+.toolButton[aria-pressed="true"] {
+  background: var(--crit-orange);
+  border-color: var(--crit-orange);
+  color: var(--white);
+}
+
+.toolButton:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.italicLabel {
+  font-style: italic;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.editor,
+.linkInput {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid var(--gray-65);
+  background: var(--white);
+  color: var(--black);
+  font: inherit;
+}
+
+.linkInput {
+  flex: 1;
+  min-width: 180px;
+  min-height: 0;
+}
+
+.editor {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.editor:focus,
+.linkInput:focus {
+  outline: 2px solid var(--crit-orange);
+  outline-offset: 0;
+  border-color: var(--crit-orange);
+}
+
+.editor[contenteditable="false"] {
+  opacity: 0.6;
+}
+
+.editor :global(i),
+.editor :global(em) {
+  font-style: italic;
+}
+
+.editor :global(a) {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.error {
+  flex-basis: 100%;
+  color: var(--crit-orange);
+}

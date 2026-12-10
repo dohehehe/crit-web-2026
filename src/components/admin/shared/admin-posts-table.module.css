@@ -80,6 +80,19 @@
   color: var(--gray-65);
 }
 
+.primaryCheck {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--crit-orange);
+  cursor: pointer;
+}
+
+.primaryCheck:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
 .dateCell {
   white-space: nowrap;
   color: var(--gray-65);
