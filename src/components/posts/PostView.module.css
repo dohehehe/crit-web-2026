@@ -451,7 +451,7 @@
 .banner {
   position: relative;
   width: 100%;
-  aspect-ratio: 3 / 1;
+  aspect-ratio: 375 / 118;
   overflow: hidden;
 }
 
