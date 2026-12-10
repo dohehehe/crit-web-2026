@@ -10,7 +10,7 @@ export const revalidate = 60;
 
 export default async function Home() {
   const [posts, popups] = await Promise.all([
-    getPosts({ limit: HOME_POST_PAGE_SIZE + 1 }),
+    getPosts({ limit: HOME_POST_PAGE_SIZE + 1, orderBy: "primary" }),
     getActiveNoticePopups().catch(() => []),
   ]);
   const initialPosts = posts.slice(0, HOME_POST_PAGE_SIZE);

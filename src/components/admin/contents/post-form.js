@@ -312,7 +312,7 @@ function PostFormFields({
       workshop_url: form.workshop_url.trim() || null,
       start_at: fromDatetimeLocalValue(form.start_at),
       end_at: fromDatetimeLocalValue(form.end_at),
-      ...(isEdit ? {} : { is_active: false }),
+      ...(isEdit ? {} : { is_active: false, is_primary: false }),
     };
 
     try {

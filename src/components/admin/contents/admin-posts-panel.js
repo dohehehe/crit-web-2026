@@ -123,18 +123,18 @@ export function AdminPostsPanel({ sectionId = null }) {
 
   const postsParams = useMemo(() => {
     const base = {
-      select: "id,title,date,is_active,issue_id,post_author(authors(name)),post_contributor(authors(name))",
+      select: "id,title,date,is_active,is_primary,issue_id,post_author(authors(name)),post_contributor(authors(name))",
       order: "date.desc",
       limit: 100,
       "eq.section_id": selectedSectionId,
     };
 
     if (sectionUsesWorkshopStatusTabs(sectionMode)) {
-      base.select = "id,title,date,is_active,issue_id,post_author(authors(name)),post_contributor(authors(name)),start_at,end_at";
+      base.select = "id,title,date,is_active,is_primary,issue_id,post_author(authors(name)),post_contributor(authors(name)),start_at,end_at";
     }
 
     if (sectionUsesIssuePostSortOrder(sectionMode)) {
-      base.select = "id,title,date,is_active,issue_id,post_author(authors(name)),post_contributor(authors(name)),sort_order,created_at";
+      base.select = "id,title,date,is_active,is_primary,issue_id,post_author(authors(name)),post_contributor(authors(name)),sort_order,created_at";
       base.order = "sort_order.asc";
     }
 

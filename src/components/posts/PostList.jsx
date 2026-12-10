@@ -22,12 +22,13 @@ export function PostList({
   showWorkshopDate = false,
   showChannelFeatured = false,
   channelGrayscaleHover = false,
+  preserveOrder = false,
 }) {
   if (!posts?.length) {
     return <PreparingMessage />;
   }
 
-  const orderedPosts = [...posts].sort(compareByDateDesc);
+  const orderedPosts = preserveOrder ? posts : [...posts].sort(compareByDateDesc);
   const featuredPost = showChannelFeatured ? orderedPosts[0] : null;
   const listPosts = showChannelFeatured ? orderedPosts.slice(1) : orderedPosts;
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T18:33:49.399Z",
+  "generatedAt": "2026-12-10T10:44:07.956Z",
   "projectUrl": null,
   "tables": [
     {
@@ -690,6 +690,13 @@
         },
         {
           "name": "is_active",
+          "type": "boolean",
+          "required": false,
+          "default": null,
+          "notes": []
+        },
+        {
+          "name": "is_primary",
           "type": "boolean",
           "required": false,
           "default": null,
