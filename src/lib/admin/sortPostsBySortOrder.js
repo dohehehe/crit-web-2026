@@ -21,16 +21,83 @@ function compareSortOrder(postA, postB, indexA, indexB) {
     return 1;
   }
 
+  const createdAtCompare = compareText(
+    postA.created_at ?? postA.createdAt,
+    postB.created_at ?? postB.createdAt
+  );
+
+  if (createdAtCompare !== 0) {
+    return createdAtCompare;
+  }
+
+  const idCompare = compareText(postA.id, postB.id);
+
+  if (idCompare !== 0) {
+    return idCompare;
+  }
+
   return indexA - indexB;
 }
 
-function normalizeSortOrder(value) {
+function compareText(valueA, valueB) {
+  if (valueA == null && valueB == null) {
+    return 0;
+  }
+
+  if (valueA == null) {
+    return 1;
+  }
+
+  if (valueB == null) {
+    return -1;
+  }
+
+  if (valueA === valueB) {
+    return 0;
+  }
+
+  return valueA < valueB ? -1 : 1;
+}
+
+export function normalizeSortOrder(value) {
   if (value == null || value === "") {
     return null;
   }
 
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : null;
+}
+
+export function hasAmbiguousSortOrder(posts) {
+  const seen = new Set();
+
+  for (const post of posts) {
+    const order = normalizeSortOrder(post.sort_order);
+
+    if (order == null || seen.has(order)) {
+      return true;
+    }
+
+    seen.add(order);
+  }
+
+  return false;
+}
+
+export function getSequentialSortOrderUpdates(posts) {
+  const sorted = sortPostsBySortOrder(posts);
+
+  if (!hasAmbiguousSortOrder(sorted)) {
+    return [];
+  }
+
+  return sorted.flatMap((post, index) => {
+    if (normalizeSortOrder(post.sort_order) === index) {
+      return [];
+    }
+
+    return [{ id: post.id, sort_order: index }];
+  });
 }
 
 export function getPostSortOrderUpdates(posts, index, direction) {
@@ -41,16 +108,25 @@ export function getPostSortOrderUpdates(posts, index, direction) {
     return null;
   }
 
-  const withOrders = sorted.map((post, orderIndex) => ({
-    id: post.id,
-    sort_order: normalizeSortOrder(post.sort_order) ?? orderIndex * 10,
-  }));
+  const reordered = [...sorted];
+  const [moved] = reordered.splice(index, 1);
+  reordered.splice(targetIndex, 0, moved);
 
-  const current = withOrders[index];
-  const adjacent = withOrders[targetIndex];
+  if (hasAmbiguousSortOrder(sorted)) {
+    return reordered.map((post, orderIndex) => ({
+      id: post.id,
+      sort_order: orderIndex,
+    }));
+  }
 
   return [
-    { id: current.id, sort_order: adjacent.sort_order },
-    { id: adjacent.id, sort_order: current.sort_order },
+    {
+      id: sorted[index].id,
+      sort_order: normalizeSortOrder(sorted[targetIndex].sort_order),
+    },
+    {
+      id: sorted[targetIndex].id,
+      sort_order: normalizeSortOrder(sorted[index].sort_order),
+    },
   ];
 }

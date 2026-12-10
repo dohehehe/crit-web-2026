@@ -4,6 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { shouldApplyActiveFilter } from "@/lib/api/constants";
 import { jsonError, jsonOk } from "@/lib/api/response";
 import { applyListQuery, parseListQuery } from "@/lib/api/query";
+import { resolvePostSortOrder } from "@/lib/posts/issueSortOrder";
 
 function mapSupabaseError(error) {
   if (error.code === "PGRST116") {
@@ -49,8 +50,12 @@ export async function handleList(table, request) {
 
 export async function handleCreate(table, request) {
   try {
-    const body = await request.json();
+    let body = await request.json();
     const supabase = createAdminClient();
+
+    if (table === "posts") {
+      body = await resolvePostSortOrder(supabase, body);
+    }
 
     const { data, error } = await supabase
       .from(table)
@@ -94,8 +99,12 @@ export async function handleGetOne(table, id, request) {
 
 export async function handleUpdate(table, id, request) {
   try {
-    const body = await request.json();
+    let body = await request.json();
     const supabase = createAdminClient();
+
+    if (table === "posts") {
+      body = await resolvePostSortOrder(supabase, body, id);
+    }
 
     const { data, error } = await supabase
       .from(table)

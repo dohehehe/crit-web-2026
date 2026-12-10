@@ -134,7 +134,7 @@ export function AdminPostsPanel({ sectionId = null }) {
     }
 
     if (sectionUsesIssuePostSortOrder(sectionMode)) {
-      base.select = "id,title,date,is_active,issue_id,post_author(authors(name)),post_contributor(authors(name)),sort_order";
+      base.select = "id,title,date,is_active,issue_id,post_author(authors(name)),post_contributor(authors(name)),sort_order,created_at";
       base.order = "sort_order.asc";
     }
 

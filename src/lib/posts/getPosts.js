@@ -8,11 +8,14 @@ import {
   POST_LIST_SELECT,
 } from "@/lib/posts/constants";
 import { normalizePostDetail, normalizePosts } from "@/lib/posts/normalizePost";
+import { repairIssuePostSortOrders } from "@/lib/posts/issueSortOrder";
 import { slugMatchPattern, toPostPathSegment } from "@/lib/routes/slugPath";
 
 function applyOrder(query, orderBy) {
   if (orderBy === "sort_order") {
-    return query.order("sort_order", { ascending: true, nullsFirst: false });
+    return query
+      .order("sort_order", { ascending: true, nullsFirst: false })
+      .order("created_at", { ascending: true });
   }
 
   return query
@@ -33,6 +36,14 @@ export const getPosts = cache(async (options = {}) => {
   const safeLimit = Math.max(1, Number(limit) || DEFAULT_POST_LIST_LIMIT);
   const safeOffset = Math.max(0, Number(offset) || 0);
   const supabase = createAdminClient();
+
+  if (issueId && orderBy === "sort_order") {
+    try {
+      await repairIssuePostSortOrders(supabase, issueId);
+    } catch (error) {
+      console.error("Failed to repair issue post sort order:", error);
+    }
+  }
 
   let query = supabase
     .from("posts")
