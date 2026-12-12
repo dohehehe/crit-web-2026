@@ -166,6 +166,7 @@
   font-size: var(--title-h1-1201-size);
   line-height: var(--title-h1-1201-line-height);
   letter-spacing: var(--title-h1-1201-letter-spacing);
+  word-break: keep-all;
 }
 
 .subtitle {
@@ -175,6 +176,7 @@
   font-size: var(--thumb-title-1201-size);
   line-height: var(--thumb-title-1201-line-height);
   letter-spacing: var(--thumb-title-1201-letter-spacing);
+  word-break: keep-all;
 }
 
 .infoContainer {
@@ -461,14 +463,13 @@
   text-decoration: none;
   color: inherit;
   margin-top: 0px;
-  margin-bottom: 60px;
-  border-top: 1px solid var(--black);
+  margin-bottom: -40px;
 }
 
 .banner {
   position: relative;
   width: 100%;
-  aspect-ratio: 375 / 118;
+  aspect-ratio: 375 / 98;
   overflow: hidden;
 }
 
@@ -649,7 +650,7 @@
   }
 
   .bannerLink {
-    margin-bottom: 32px;
+    margin-bottom: -68px;
   }
 
   .aside > :nth-last-child(2) {

@@ -260,7 +260,7 @@
   .header {
     /* position: fixed; */
     left: 0;
-    top: var(--header-sticky-top, -68px);
+    top: var(--header-sticky-top, -78px);
     margin-left: 0;
     padding-top: 6px;
     padding-bottom: 0px;
@@ -390,7 +390,7 @@
 
   .navigationSub {
     display: block;
-    margin-top: 5px;
+    margin-top: 15px;
     padding-bottom: 10px;
   }
 

@@ -27,7 +27,7 @@
 
 .aside,
 .asideSpacer {
-  width: 206px;
+  width: 181.9px;
   flex-shrink: 0;
 }
 
@@ -126,7 +126,6 @@
   scroll-margin-top: 96px;
 }
 
-
 .editorList {
   display: flex;
   flex-direction: column;
@@ -149,7 +148,6 @@
   font-size: var(--body-19-5-bold-1201-size);
   line-height: var(--body-19-5-bold-1201-line-height);
   letter-spacing: var(--body-19-5-bold-1201-letter-spacing);
-
 }
 
 .editorNameLink {
@@ -186,7 +184,6 @@
   letter-spacing: var(--body-19-5-bold-1201-letter-spacing);
 }
 
-
 .creditsSection {
   display: flex;
   flex-direction: column;
@@ -215,7 +212,6 @@
   line-height: var(--body-19-5-1201-line-height);
   letter-spacing: var(--body-19-5-1201-letter-spacing);
 }
-
 
 @media (max-width: var(--breakpoint-tablet)) {
   .main {
@@ -279,7 +275,6 @@
     font-size: 17.5px;
     line-height: 17.5px;
     letter-spacing: 2%;
-
   }
 
   .contentArticle {
@@ -310,7 +305,6 @@
     letter-spacing: var(--mobile-body-16-bold-letter-spacing);
   }
 
-
   .authorLink {
     font-weight: var(--mobile-body-16-bold-weight);
     font-style: var(--mobile-body-16-bold-style);
@@ -318,7 +312,6 @@
     line-height: var(--mobile-body-16-bold-line-height);
     letter-spacing: var(--mobile-body-16-bold-letter-spacing);
   }
-
 
   .creditsTitle {
     font-weight: var(--mobile-body-16-bold-weight);
