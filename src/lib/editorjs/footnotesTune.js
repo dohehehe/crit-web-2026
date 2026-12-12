@@ -106,7 +106,67 @@ function registerFootnotesTune(tune) {
 
 function unregisterFootnotesTune(tune) {
   activeFootnotesTunes.delete(tune);
+
+  if (activeFootnotesTunes.size === 0) {
+    footnoteContentById.clear();
+  }
+
   scheduleGlobalFootnoteRenumber();
+}
+
+// Editor.js moves the <sup> into the next block on Enter, and copies only its
+// HTML on Backspace merge. The note text lives on the tune, so keep it by id
+// and attach it again wherever that marker lands.
+const footnoteContentById = new Map();
+
+function rememberFootnote(note) {
+  if (!note?.id) {
+    return;
+  }
+
+  footnoteContentById.set(note.id, note.content ?? "");
+}
+
+function footnoteContentFor(id, savedItem) {
+  const candidates = [];
+
+  if (id) {
+    for (const tune of activeFootnotesTunes) {
+      for (const note of tune.notes || []) {
+        if (note?.id === id) {
+          candidates.push(note.content ?? "");
+        }
+      }
+    }
+
+    if (footnoteContentById.has(id)) {
+      candidates.push(footnoteContentById.get(id));
+    }
+  }
+
+  if (typeof savedItem?.content === "string") {
+    candidates.push(savedItem.content);
+  }
+
+  return candidates.find((content) => content) ?? "";
+}
+
+function footnoteDataForContent(contentRoot, savedData) {
+  const saved = Array.isArray(savedData) ? savedData : [];
+  const savedById = new Map(
+    saved.filter((item) => item?.id).map((item) => [item.id, item]),
+  );
+
+  return getFootnoteElements(contentRoot).map((sup, index) => {
+    const id = sup.dataset.id || undefined;
+    const savedItem = id ? savedById.get(id) : undefined;
+
+    return {
+      id,
+      content: footnoteContentFor(id, savedItem),
+      superscript: Number.parseInt(sup.textContent || "", 10) || index + 1,
+    };
+  });
 }
 
 function getRangeInWrapper(wrapper) {
@@ -192,6 +252,46 @@ export async function loadFootnotesTune() {
       this.lastInsertRange = null;
       this.menuInsertRange = null;
       this.handleSelectionCapture = null;
+      this.adoptingFootnote = false;
+      this.bindPopoverPersistence();
+    }
+
+    bindPopoverPersistence() {
+      const popover = this.popover;
+
+      if (!popover || popover.footnoteContentBound) {
+        return;
+      }
+
+      popover.footnoteContentBound = true;
+      const originalClose = popover.close.bind(popover);
+
+      popover.textarea?.addEventListener("input", () => {
+        const note = popover.currentNote;
+
+        if (!note) {
+          return;
+        }
+
+        note.content = popover.textarea.innerHTML;
+        rememberFootnote(note);
+      });
+
+      popover.close = (shouldRemoveNote = false) => {
+        const note = popover.currentNote;
+        originalClose(shouldRemoveNote);
+
+        if (!note) {
+          return;
+        }
+
+        if (shouldRemoveNote) {
+          footnoteContentById.delete(note.id);
+          return;
+        }
+
+        rememberFootnote(note);
+      };
     }
 
     rememberSelectionRange() {
@@ -241,8 +341,10 @@ export async function loadFootnotesTune() {
 
     wrap(pluginsContent) {
       this.notes = [];
+      this.data = footnoteDataForContent(pluginsContent, this.data);
       const wrapped = super.wrap(pluginsContent);
       this.notes = detachNotesFromStaticPool(BaseFootnotesTune, this.wrapper);
+      this.notes.forEach(rememberFootnote);
       this.syncNotesFromDom();
       this.bindSelectionCapture();
       registerFootnotesTune(this);
@@ -254,17 +356,71 @@ export async function loadFootnotesTune() {
 
       return this.notes
         .filter((note) => supElements.includes(note.node))
-        .map((note) => note.save());
+        .map((note) => {
+          rememberFootnote(note);
+          return note.save();
+        });
     }
 
     insertNote(newNote) {
+      rememberFootnote(newNote);
       const noteByNode = new Map(this.notes.map((note) => [note.node, note]));
       noteByNode.set(newNote.node, newNote);
 
       this.notes = getFootnoteElements(this.wrapper)
-        .map((sup) => noteByNode.get(sup))
+        .map((sup) => noteByNode.get(sup) ?? this.adoptFootnoteElement(sup))
         .filter(Boolean);
       this.updateIndices();
+    }
+
+    adoptFootnoteElement(sup) {
+      const parent = sup.parentNode;
+
+      if (!parent) {
+        return null;
+      }
+
+      const next = sup.nextSibling;
+      const holder = document.createElement("div");
+      const previousData = this.data;
+      const id = sup.dataset.id || undefined;
+
+      this.adoptingFootnote = true;
+      this.observer?.disconnect();
+      holder.appendChild(sup);
+      this.data = [
+        {
+          id,
+          content: footnoteContentFor(id, null),
+          superscript: Number.parseInt(sup.textContent || "", 10) || 1,
+        },
+      ];
+
+      try {
+        BaseFootnotesTune.prototype.hydrate.call(this, holder);
+      } finally {
+        this.data = previousData;
+        parent.insertBefore(sup, next);
+        this.observer?.observe(this.wrapper, {
+          childList: true,
+          subtree: true,
+        });
+        queueMicrotask(() => {
+          this.adoptingFootnote = false;
+        });
+      }
+
+      const pooled = Array.isArray(BaseFootnotesTune.notes)
+        ? BaseFootnotesTune.notes
+        : [];
+      const note = pooled.find((entry) => entry.node === sup) ?? null;
+
+      if (note) {
+        BaseFootnotesTune.notes = pooled.filter((entry) => entry !== note);
+        rememberFootnote(note);
+      }
+
+      return note;
     }
 
     updateIndices() {
@@ -272,6 +428,10 @@ export async function loadFootnotesTune() {
     }
 
     contentDidMutated(mutationsList) {
+      if (this.adoptingFootnote) {
+        return;
+      }
+
       const footnotesChanged = mutationsList.some((record) => {
         const added = Array.from(record.addedNodes).some(
           (node) => node.nodeName === "SUP",
@@ -297,8 +457,9 @@ export async function loadFootnotesTune() {
       );
 
       this.notes = getFootnoteElements(this.wrapper)
-        .map((sup) => noteByNode.get(sup))
+        .map((sup) => noteByNode.get(sup) ?? this.adoptFootnoteElement(sup))
         .filter(Boolean);
+      this.notes.forEach(rememberFootnote);
     }
 
     destroy() {
