@@ -166,6 +166,7 @@
   font-size: var(--title-h1-1201-size);
   line-height: var(--title-h1-1201-line-height);
   letter-spacing: var(--title-h1-1201-letter-spacing);
+  word-break: keep-all;
 }
 
 .subtitle {
@@ -175,6 +176,7 @@
   font-size: var(--thumb-title-1201-size);
   line-height: var(--thumb-title-1201-line-height);
   letter-spacing: var(--thumb-title-1201-letter-spacing);
+  word-break: keep-all;
 }
 
 .infoContainer {

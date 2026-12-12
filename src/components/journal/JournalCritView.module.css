@@ -6,7 +6,7 @@
 
 .mainOrange {
   position: relative;
-  min-height: unset;
+  min-height: 100vh;
   background-color: var(--crit-orange);
 }
 
