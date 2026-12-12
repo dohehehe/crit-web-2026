@@ -461,8 +461,6 @@
   text-decoration: none;
   color: inherit;
   margin-top: 0px;
-  margin-bottom: 60px;
-  border-top: 1px solid var(--black);
 }
 
 .banner {
@@ -649,7 +647,7 @@
   }
 
   .bannerLink {
-    margin-bottom: 32px;
+    /* margin-bottom: 32px; */
   }
 
   .aside > :nth-last-child(2) {

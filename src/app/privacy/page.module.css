@@ -1,5 +1,5 @@
 .main {
-  padding: 66px 24px 110px;
+  padding: 66px 24px 10px;
 }
 
 .page {
@@ -46,7 +46,7 @@
 
 @media (max-width: var(--breakpoint-mobile)) {
   .main {
-    padding: 40px 10px 100px;
+    padding: 40px 10px 0px;
   }
 
   .header {
