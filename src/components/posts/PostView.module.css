@@ -461,12 +461,13 @@
   text-decoration: none;
   color: inherit;
   margin-top: 0px;
+  margin-bottom: -40px;
 }
 
 .banner {
   position: relative;
   width: 100%;
-  aspect-ratio: 375 / 118;
+  aspect-ratio: 375 / 98;
   overflow: hidden;
 }
 
@@ -647,7 +648,7 @@
   }
 
   .bannerLink {
-    /* margin-bottom: 32px; */
+    margin-bottom: -68px;
   }
 
   .aside > :nth-last-child(2) {
