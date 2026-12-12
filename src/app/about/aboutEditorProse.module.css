@@ -10,9 +10,8 @@
   gap: 2px;
 }
 
-.root>*:first-child {
+.root > *:first-child {
   margin-top: 0;
-
 }
 
 .root :global(#editorjs),
@@ -97,19 +96,20 @@
   margin: 0;
 }
 
-.listBlock[data-text-align="center"]>.list,
-.listBlock[data-text-align="right"]>.list {
+.listBlock[data-text-align="center"] > .list,
+.listBlock[data-text-align="right"] > .list {
   width: fit-content;
   max-width: 100%;
   list-style-position: inside;
   padding-left: 0;
+  margin-left: -3px;
 }
 
-.listBlock[data-text-align="center"]>.list {
+.listBlock[data-text-align="center"] > .list {
   margin-inline: auto;
 }
 
-.listBlock[data-text-align="right"]>.list {
+.listBlock[data-text-align="right"] > .list {
   margin-left: auto;
 }
 
@@ -136,7 +136,7 @@
   align-items: start;
 }
 
-.checklistItem>.list {
+.checklistItem > .list {
   grid-column: 2;
   margin-top: 4px;
 }
@@ -180,7 +180,7 @@
 .header[data-text-align="justify"],
 .quote[data-text-align="justify"],
 .listBlock[data-text-align="justify"],
-.listBlock[data-text-align="justify"]>.list,
+.listBlock[data-text-align="justify"] > .list,
 .root :global([data-text-align="justify"]),
 .root :global([data-text-align="justify"] .cdx-quote__text),
 .root :global([data-text-align="justify"] .cdx-quote__caption),
@@ -332,7 +332,6 @@
 }
 
 @media (min-width: calc(var(--breakpoint-mobile) + 1px)) {
-
   .root :global(.footnote-ref a:hover),
   .root :global(sup[data-tune="footnotes"] a:hover) {
     text-decoration: underline;
@@ -407,7 +406,8 @@
   padding-left: 4px;
 }
 
-.root :global(.image-gallery__item-caption[contenteditable="true"]:empty::before),
+.root
+  :global(.image-gallery__item-caption[contenteditable="true"]:empty::before),
 .root :global(.image-gallery__caption[contenteditable="true"]:empty::before) {
   color: var(--gray-65);
 }

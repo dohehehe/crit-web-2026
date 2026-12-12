@@ -6,7 +6,7 @@
 
 .mainOrange {
   position: relative;
-  min-height: unset;
+  min-height: 100vh;
   background-color: var(--crit-orange);
 }
 
@@ -161,7 +161,7 @@
   display: grid;
   padding-left: 24px;
   grid-template-columns: minmax(0, 1fr) minmax(0, 900px) minmax(0, 1fr);
-  padding-bottom: 100px;
+  /* padding-bottom: 100px; */
 }
 
 .download {

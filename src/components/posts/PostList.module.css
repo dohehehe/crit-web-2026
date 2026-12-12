@@ -6,7 +6,7 @@
   min-width: 0;
   max-width: 100%;
   overflow-x: clip;
-  margin-bottom: 110px;
+  margin-bottom: 10px;
 }
 
 .list {
@@ -45,7 +45,7 @@
 
 @media (max-width: var(--breakpoint-mobile)) {
   .frame {
-    margin-bottom: 100px;
+    /* margin-bottom: 100px; */
   }
 
   .list {
