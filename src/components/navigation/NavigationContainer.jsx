@@ -17,6 +17,7 @@ export function NavigationContainer({
   const { isOpen, isSearchOpen } = useNavigationMenu();
   const isNavOpen = isOpen || isSearchOpen;
   const navRef = useRef(null);
+  const placeNavRef = useRef(null);
   const isSearchOpenRef = useRef(isSearchOpen);
   isSearchOpenRef.current = isSearchOpen;
 
@@ -36,18 +37,17 @@ export function NavigationContainer({
     let locked = false;
 
     let placing = false;
-    let menuPinned = false;
-    const frameHeight = window.innerHeight;
+    let menuHeight = window.innerHeight;
+    let searchFrameHeight = 0;
+    let appliedFrame = "";
     const previousScrollBehavior = html.style.scrollBehavior;
 
     const placeNav = () => {
-      if (placing || !nav || !media.matches) {
+      if (!nav || !media.matches) {
         return;
       }
 
-      const searchActive = isSearchOpenRef.current;
-
-      if (!searchActive && menuPinned) {
+      if (placing) {
         return;
       }
 
@@ -55,20 +55,71 @@ export function NavigationContainer({
 
       const header = nav.closest("header");
       const viewport = window.visualViewport;
-      const offsetTop = searchActive ? (viewport?.offsetTop ?? 0) : 0;
-      const offsetLeft = searchActive ? (viewport?.offsetLeft ?? 0) : 0;
+      const searchActive = isSearchOpenRef.current;
+      const layoutHeight = window.innerHeight;
+      const visualHeight = viewport?.height ?? layoutHeight;
+      const offsetTop = viewport?.offsetTop ?? 0;
+      const offsetLeft = viewport?.offsetLeft ?? 0;
+      // Layout viewport minus the visible viewport. The on-screen keyboard
+      // opens this gap; the address bar usually resizes innerHeight instead.
+      const covered = Math.max(0, layoutHeight - offsetTop - visualHeight);
+
+      let height = layoutHeight;
+      let top = 0;
+      let left = 0;
+      let width = "100%";
+
+      if (searchActive) {
+        if (!searchFrameHeight) {
+          searchFrameHeight = menuHeight;
+        }
+
+        if (covered < 16) {
+          searchFrameHeight = layoutHeight;
+          menuHeight = layoutHeight;
+        }
+
+        height = searchFrameHeight;
+        top = offsetTop;
+        left = offsetLeft;
+      } else {
+        searchFrameHeight = 0;
+
+        if (covered >= 16 || Math.abs(offsetTop) >= 16) {
+          height = visualHeight;
+          top = offsetTop;
+          left = offsetLeft;
+        } else {
+          height = layoutHeight;
+        }
+
+        menuHeight = height;
+      }
+
+      if (top !== 0 || left !== 0) {
+        width = `${Math.round(viewport?.width ?? window.innerWidth)}px`;
+      }
+
+      const frame = `${Math.round(height)}|${Math.round(top)}|${Math.round(left)}|${width}`;
+
+      if (frame === appliedFrame) {
+        placing = false;
+        return;
+      }
+
+      appliedFrame = frame;
 
       if (header) {
         header.style.position = "fixed";
         header.style.right = "auto";
         header.style.bottom = "auto";
-        header.style.width = "100%";
+        header.style.width = width;
         header.style.margin = "0px";
         header.style.padding = "0px";
         header.style.zIndex = "200";
-        header.style.left = `${offsetLeft}px`;
-        header.style.top = `${offsetTop}px`;
-        header.style.height = `${frameHeight}px`;
+        header.style.left = `${Math.round(left)}px`;
+        header.style.top = `${Math.round(top)}px`;
+        header.style.height = `${Math.round(height)}px`;
       }
 
       nav.style.position = "absolute";
@@ -79,7 +130,6 @@ export function NavigationContainer({
       nav.style.width = "100%";
       nav.style.height = "100%";
       nav.style.marginTop = "0px";
-      menuPinned = !searchActive;
       placing = false;
     };
 
@@ -159,9 +209,18 @@ export function NavigationContainer({
 
     const onTouchMove = (event) => {
       const nav = navRef.current;
+      let node = event.target instanceof Element ? event.target : null;
 
-      if (nav?.contains(event.target) && nav.scrollHeight > nav.clientHeight + 1) {
-        return;
+      while (node && nav?.contains(node)) {
+        if (node.scrollHeight > node.clientHeight + 1) {
+          const overflowY = getComputedStyle(node).overflowY;
+
+          if (overflowY === "auto" || overflowY === "scroll") {
+            return;
+          }
+        }
+
+        node = node.parentElement;
       }
 
       event.preventDefault();
@@ -180,6 +239,7 @@ export function NavigationContainer({
       unlock();
     };
 
+    placeNavRef.current = placeNav;
     onMediaChange();
     media.addEventListener("change", onMediaChange);
     window.visualViewport?.addEventListener("resize", placeNav);
@@ -187,6 +247,7 @@ export function NavigationContainer({
     window.addEventListener("resize", placeNav);
 
     return () => {
+      placeNavRef.current = null;
       media.removeEventListener("change", onMediaChange);
       document.removeEventListener("touchmove", onTouchMove);
       window.visualViewport?.removeEventListener("resize", placeNav);
@@ -196,6 +257,10 @@ export function NavigationContainer({
       unlock();
     };
   }, [isNavOpen]);
+
+  useLayoutEffect(() => {
+    placeNavRef.current?.();
+  }, [isSearchOpen]);
 
   return (
     <nav
