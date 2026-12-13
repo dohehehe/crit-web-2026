@@ -337,6 +337,7 @@
     padding: 10px;
     display: flex;
     flex-direction: column;
+    justify-content: flex-end;
     overflow: hidden;
     overscroll-behavior: none;
     margin-bottom: 0;
@@ -361,6 +362,7 @@
     position: absolute;
     top: 10px;
     right: 10px;
+    bottom: auto;
     left: 10px;
     z-index: 100;
     display: flex;
@@ -382,21 +384,19 @@
 
   .navContainer.open .navContent {
     display: flex;
-    flex: 1 1 auto;
+    flex: 0 1 auto;
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
+    width: 100%;
+    max-height: 100%;
     min-height: 0;
+    margin-top: 0;
     gap: 60px;
-    padding-top: 36px;
     padding-bottom: 60px;
     overflow-y: auto;
     overscroll-behavior: none;
     animation: mobileNavIn 160ms ease;
-  }
-
-  .navContainer.open .navContent > :first-child {
-    margin-top: auto;
   }
 
   .navigationSub {
