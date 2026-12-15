@@ -85,7 +85,11 @@
 }
 
 .checkboxInput:checked {
-  background: var(--black);
+  background-color: var(--black);
+  background-image: url("/check.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 11px 11px;
 }
 
 .checkboxField input {

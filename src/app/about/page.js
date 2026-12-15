@@ -192,7 +192,7 @@ export default async function AboutPage() {
               </li>
               <li className={styles.creditsItem}>
                 <a
-                  href="https://www.doheekwak.com"
+                  href="https://www.instagram.com/dheeeep"
                   target="_blank"
                   title="Web Development: Dohee Kwak"
                 >
