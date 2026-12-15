@@ -118,7 +118,7 @@
 .header {
   display: flex;
   flex-direction: column;
-  margin-bottom: 66px;
+  margin-bottom: 8px;
 }
 
 .langueSwitch {
@@ -207,6 +207,7 @@
 }
 
 .contents {
+  margin-top: 34px;
   margin-bottom: 66px;
 }
 
@@ -647,6 +648,7 @@
 
   .contents {
     margin-bottom: 60px;
+    margin-top: 28px;
   }
 
   .bannerLink {
